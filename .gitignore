@@ -1,0 +1,39 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets and local configuration (never commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Raw datasets, model weights, inference runtimes
+data/raw/
+*.gguf
+*.safetensors
+runtime/
+
+# Local state, caches, private logs
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+cache/
+logs/
+reports/live/
+runs/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

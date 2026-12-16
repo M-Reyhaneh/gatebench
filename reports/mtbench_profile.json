@@ -1,0 +1,126 @@
+{
+  "profile": {
+    "answer_chars_all_assistant_turns": {
+      "max": 8733,
+      "mean": 1736.299,
+      "median": 1323.0,
+      "min": 14,
+      "n": 6710
+    },
+    "canonical_label_counts": {
+      "FIRST": 1342,
+      "SECOND": 1233,
+      "TIE": 780
+    },
+    "data_quality": {
+      "duplicate_votes_same_judge_same_item": 1,
+      "inconsistent_answer_texts_per_question_model": 0,
+      "inconsistent_examples": []
+    },
+    "item_majority": {
+      "label_counts": {
+        "FIRST": 671,
+        "SECOND": 591,
+        "TIE": 350
+      },
+      "no_unique_majority": 202,
+      "rule": "unique plurality over {FIRST, SECOND, TIE}; shared top count = no majority"
+    },
+    "items": {
+      "by_turn": {
+        "1": 910,
+        "2": 904
+      },
+      "items_per_question": {
+        "max": 30,
+        "mean": 22.675,
+        "median": 22.0,
+        "min": 16,
+        "n": 80
+      },
+      "items_with_votes_in_both_orders": 582,
+      "n": 1814,
+      "votes_per_item": {
+        "max": 7,
+        "mean": 1.85,
+        "median": 2.0,
+        "min": 1,
+        "n": 1814
+      },
+      "votes_per_item_histogram": {
+        "1": 853,
+        "2": 561,
+        "3": 271,
+        "4": 92,
+        "5": 25,
+        "6": 10,
+        "7": 2
+      }
+    },
+    "judges": {
+      "by_group": {
+        "author": 7,
+        "expert": 58
+      },
+      "n": 65,
+      "rows_by_group": {
+        "author": 687,
+        "expert": 2668
+      },
+      "votes_per_judge": {
+        "max": 205,
+        "mean": 51.615,
+        "median": 44,
+        "min": 4,
+        "n": 65
+      }
+    },
+    "models": [
+      "alpaca-13b",
+      "claude-v1",
+      "gpt-3.5-turbo",
+      "gpt-4",
+      "llama-13b",
+      "vicuna-13b-v1.2"
+    ],
+    "multi_vote_items": {
+      "n": 961,
+      "pairwise_vote_agreement": {
+        "agreeing_pairs": 1552,
+        "rate": 0.6554,
+        "total_pairs": 2368
+      },
+      "unanimous": 575
+    },
+    "questions": {
+      "max_id": 160,
+      "min_id": 81,
+      "n": 80
+    },
+    "raw_winner_counts": {
+      "model_a": 1293,
+      "model_b": 1282,
+      "tie": 780
+    },
+    "rows": 3355,
+    "rows_by_turn": {
+      "1": 1689,
+      "2": 1666
+    },
+    "rows_in_reverse_canonical_order": 1787,
+    "units": {
+      "item": "canonical (question_id, sorted model pair, turn)",
+      "row": "one human vote"
+    }
+  },
+  "provenance": {
+    "dataset": "lmsys/mt_bench_human_judgments",
+    "file": "data/human-00000-of-00001-25f4910818759289.parquet",
+    "license": "cc-by-4.0",
+    "retrieved_at": "2026-12-03T12:39:02+00:00",
+    "revision": "f7d2896d2cc5d80f8b55c2bbc722613555233c25",
+    "sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+    "size_bytes": 738612,
+    "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/resolve/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/human-00000-of-00001-25f4910818759289.parquet"
+  }
+}

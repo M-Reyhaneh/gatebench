@@ -1,0 +1,66 @@
+# GateBench — Progress
+
+Single source of truth for resuming work across sessions. Update after every reviewed task.
+Status values: `planned`, `in-progress`, `review` (done, awaiting user review), `done-verified`, `blocked`.
+
+## Current position
+- Gate: **P3-0 complete (2026-12-03)**; current gate **P3-1** (judge adapter + runner/cache); plan formally approved via ExitPlanMode (the first call was interrupted by a session restart; 1.1–1.2 had been implemented under "continue")
+- Current task: **P3-1.4 resumable runner + run report + CLI**, status `review`
+- Next task (after approval): P3-1.5 OpenAI-compatible adapter (loopback-only, MockTransport tests)
+
+## P3-0 tasks
+| ID | Task | Owner | Status | Evidence |
+|---|---|---|---|---|
+| 0.1 | Scaffold, docs, uv environment, contract enums | Claude | done-verified | 15 tests passed; ruff clean; user said "continue" (2026-12-03) |
+| 0.2 | MT-Bench ingestion at pinned revision, sha256, profile report | Claude | done-verified | 41 tests passed; sha256 matches HF LFS oid; user said "continue" |
+| 0.3 | `docs/PROTOCOL.md`: aggregation, ties, split, metrics, bootstrap, call budget | User decides / Claude drafts | done-verified | Protocol v0.2, all sections approved by the user ("continue"); category manifest (FastChat b494d0c6) |
+| 0.4 | Group split by `question_id` + leakage tests + frozen split manifest | Claude | done-verified | 58 tests passed; `mtbench_split.json` sha256 b4c8d237…; user said "continue" |
+| 0.5 | Metrics (agreement, kappa, macro-F1, confusion, cluster bootstrap) + hand-computed tests | Pair | done-verified | 105 tests passed; scikit-learn oracle agrees; user said "continue" |
+| 0.6 | Deterministic baselines evaluated on dev only | Claude | done-verified | 121 tests passed; `reports/baselines_dev.md`; user said "continue" (paired comparison added as PROTOCOL v0.3) |
+| 0.7 | `docs/OPERATIONAL_CONTRACT.md` + fictional support policy v0 | User decides / Claude drafts | done-verified | 142 tests passed; `data/track_b/policy_v0.md`; `support_contracts.py`; 3 synthetic example cases (draft) |
+
+## P3-1 tasks
+| ID | Task | Owner | Status | Evidence |
+|---|---|---|---|---|
+| 1.1 | Verdict schema (`verdict-v1`) + safe parser + evidence-quote check | Claude | done-verified | 172 tests passed; user said "continue" |
+| 1.2 | Judge interface, FakeJudge, versioned prompts | Claude | done-verified | 198 tests passed; prompt `mtbench-pairwise-v1`; rendered prompts max 15,849 chars (none over the 32k cap) |
+| 1.3 | SQLite response cache with bypass | Claude | done-verified | 221 tests passed; 13 key-invalidation cases; checksum corruption → miss + replace |
+| 1.4 | Resumable runner with call cap; FAKE-labelled offline run | Claude | review | 238 tests passed; `gatebench judge run --subset smoke --fake-mode always-a` → FAKE banner, swap consistency 0/5; test subset refused (exit 3) |
+| 1.5 | OpenAI-compatible adapter (loopback-only, bounded retries) | Claude | planned | |
+| 1.6 | Live dev smoke (10 calls) | User + Claude | blocked: needs download approval and a server started by the user | |
+
+## Later gates (planned; see brief section 10)
+P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
+
+## Decisions log
+| Date | Decision | Record |
+|---|---|---|
+| 2026-12-03 | Revised GateBench plan approved (planning report) | session plan |
+| 2026-12-03 | Local runtime: llama.cpp `llama-server` (CPU), not Ollama | ADR-001 (model choice pending user confirmation) |
+| 2026-12-03 | Persistence: stdlib `sqlite3`, no ORM unless needed | ADR-002 |
+| 2026-12-03 | Python 3.12 via uv, project-local `.venv` | ADR-003 |
+| 2026-12-03 | Track B contract v0.2 + ACME policy v0 approved; judge-only critical findings → ESCALATE (never FAIL alone) | OPERATIONAL_CONTRACT.md |
+| 2026-12-03 | Gate P3-0 closed: evidence = protocol v0.3, frozen split, metrics, dev baselines, Track B contract, 142 tests | this file |
+| 2026-12-03 | scikit-learn is a dev-only dependency, used as a metric test oracle; runtime metrics stay numpy-only | plan section 3 |
+| 2026-12-03 | Protocol D1–D5: canonical items, unique-majority ground truth, keep single-vote items, dedupe duplicate vote, 32/48 question split stratified by category | PROTOCOL.md v0.1 |
+
+## Inputs for P3-0.3 (from the profile, 2026-12-03)
+- 3,355 votes, 80 questions (ids 81-160), 1,814 canonical items (910 turn-1, 904 turn-2), 65 judges (7 author, 58 expert).
+- 853 items have a single vote. 202 items have no unique majority. Raw human-human pairwise agreement on multi-vote items is 0.655 (3-class, not chance-corrected).
+- Item-majority labels: FIRST 671 / SECOND 591 / TIE 350. Ties make up ~23% of votes.
+- One duplicate vote (author_0, q128, claude-v1 vs gpt-3.5-turbo, turn 1): TIE in both presentation orders, so consistent. The keep/dedupe rule is still to be decided.
+- The conversations in turn-1 rows contain both turns, so the judge input must be truncated to turn 1.
+
+## Dev baseline findings (P3-0.6, 2026-12-03; dev only, LOQO)
+- B2 model-strength prior: agreement 0.641 [0.588, 0.688], kappa 0.408. This is close to the raw human-human rate (0.655) without reading any answer, so the judge must beat it to show answer-level value.
+- B1 length heuristic: agreement 0.549, kappa 0.297, r = 1.2. This is a strong verbosity signal in the human labels.
+- B0 predicts FIRST. Canonical (alphabetical) order correlates with model strength, so FIRST is the dev majority (267/641).
+- On the 64-item dev_eval subset, the CIs are about ±0.12 wide. An unpaired comparison of judge vs B2 will be underpowered. Proposal for P3-2 (needs approval): add a paired question-cluster bootstrap CI for the judge − baseline difference on the same items.
+
+## Blockers and open items
+- **Git not initialized.** `git init` was blocked by the tool permission classifier. The user must run it or allow it.
+- **Disk:** resolved. The user freed space and D: had 81 GB free on 2026-12-03. Downloading the model (~2.5 GB) and the runtime (24 MB) still needs explicit approval.
+- **Not verified:** inference speed on this CPU (estimate ~1–1.5 min/call); Docker (Docker Desktop is likely unsupported on Win10 20H2); remote CI (never run).
+
+## Environment snapshot (2026-12-03)
+Win10 Pro 20H2 (19042) · i7-8650U 4C/8T · 7.8 GB RAM · Intel UHD 620 · Python 3.12.16 (uv-managed) · uv 0.13.7 · git 2.54.
