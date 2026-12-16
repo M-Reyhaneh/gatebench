@@ -1,6 +1,6 @@
 # ADR-001: Local inference runtime and judge model
 
-- Status: runtime **accepted** (2026-12-03); judge model **proposed**, pending user confirmation before download
+- Status: runtime **accepted** (2026-12-03); judge model **superseded by ADR-004** (2026-12-16), not downloaded
 - Context date: 2026-12-03
 
 ## Context

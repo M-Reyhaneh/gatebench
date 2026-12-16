@@ -38,6 +38,9 @@ P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/
 | 2026-12-03 | Revised GateBench plan approved (planning report) | session plan |
 | 2026-12-03 | Local runtime: llama.cpp `llama-server` (CPU), not Ollama | ADR-001 (model choice pending user confirmation) |
 | 2026-12-03 | Persistence: stdlib `sqlite3`, no ORM unless needed | ADR-002 |
+| 2026-12-16 | Remote OpenAI-compatible provider (OpenRouter; Groq/GitHub Models fallback), $15 cap | ADR-004 |
+| 2026-12-16 | Track B approved: minimal checks + `decide()`, ~400 lines, cut order | ADR-005 |
+| 2026-12-16 | Git initialised locally; frozen items listed | `docs/BACKLOG.md` |
 | 2026-12-03 | Python 3.12 via uv, project-local `.venv` | ADR-003 |
 | 2026-12-03 | Track B contract v0.2 + ACME policy v0 approved; judge-only critical findings → ESCALATE (never FAIL alone) | OPERATIONAL_CONTRACT.md |
 | 2026-12-03 | Gate P3-0 closed: evidence = protocol v0.3, frozen split, metrics, dev baselines, Track B contract, 142 tests | this file |
