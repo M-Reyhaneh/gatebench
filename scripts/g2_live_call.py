@@ -3,7 +3,9 @@
 Usage: uv run python scripts/g2_live_call.py
 
 Reads LLM_BASE_URL, LLM_MODEL and LLM_API_KEY from .env. Makes exactly one provider attempt
-(max_retries=0) so a failure does not use up the free daily quota. The call record (without
+(max_retries=0) so a failure does not use up the free daily quota. The attempt goes through
+the dollar budget (stage G3): it is refused before sending if the cap would be exceeded, and
+its cost is recorded in runs/cost_ledger.sqlite. The call record (without
 the key) is written to reports/live/, which is git-ignored.
 """
 
@@ -15,7 +17,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-from gatebench.cli import MANIFEST_PATH, RAW_PATH, SPLIT_PATH
+from gatebench.budget import BudgetedJudge, BudgetExceeded, CostLedger, render_summary
+from gatebench.cli import COST_LEDGER_PATH, MANIFEST_PATH, RAW_PATH, SPLIT_PATH
 from gatebench.data import mtbench
 from gatebench.env import load_env, provider_settings
 from gatebench.judges.base import GenerationSettings, JudgeRequest, call_judge
@@ -68,15 +71,24 @@ def main() -> int:
 
     provider = urlparse(settings.base_url).hostname or "unknown"
     print(f"REAL CALL -> {provider} model={settings.model} item={item.item_id}")
-    with OpenAICompatibleJudge(
-        base_url=settings.base_url,
-        model=settings.model,
-        api_key=settings.api_key,
-        provider=provider,
-        send_seed=settings.send_seed,
-    ) as judge:
+    with (
+        OpenAICompatibleJudge(
+            base_url=settings.base_url,
+            model=settings.model,
+            api_key=settings.api_key,
+            provider=provider,
+            send_seed=settings.send_seed,
+        ) as judge,
+        CostLedger(COST_LEDGER_PATH) as ledger,
+    ):
         recorder = _KeepMeta(judge)
-        call = call_judge(recorder, request, max_retries=0)
+        try:
+            # Unknown price: UnknownPriceError. Over the cap: BudgetExceeded, before sending.
+            call = call_judge(BudgetedJudge(recorder, ledger), request, max_retries=0)
+        except BudgetExceeded as exc:
+            print(f"REFUSED before sending: {exc}")
+            return 2
+        budget_summary = ledger.summary()
 
     record = {**call_to_dict(call), "provider_meta": recorder.meta}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -88,6 +100,8 @@ def main() -> int:
     print(f"latency_ms={call.latency_ms}")
     print(f"tokens in/out={call.prompt_tokens}/{call.completion_tokens}")
     print(f"wrote {out}")
+    print(f"--- budget ({COST_LEDGER_PATH}) ---")
+    print(render_summary(budget_summary))
     print("--- raw model output (untrusted) ---")
     print(call.raw_text if call.raw_text is not None else f"<none> {call.outcome.detail}")
     return 0 if call.raw_text is not None else 1

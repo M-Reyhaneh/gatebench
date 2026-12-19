@@ -11,6 +11,7 @@ from pathlib import Path
 from gatebench import split
 from gatebench.baseline_report import render_markdown as render_baselines
 from gatebench.baseline_report import run_dev_baselines
+from gatebench.budget import HARD_CAP_USD, CostLedger, render_summary, usd
 from gatebench.cache import JudgeCache
 from gatebench.data import mtbench
 from gatebench.data.profile import profile_votes, render_markdown
@@ -18,6 +19,7 @@ from gatebench.evaluation import SealedSplitError, build_records
 from gatebench.judges.fake import FakeJudge
 from gatebench.judges.prompts import load_template
 from gatebench.judges.verdict import VERDICT_SCHEMA_VERSION
+from gatebench.pricing import NANO_PER_USD
 from gatebench.run_report import FAKE_BANNER, summarize_run
 from gatebench.run_report import render_markdown as render_run
 from gatebench.runner import RunSpec, RunStore, execute_run, items_for_subset
@@ -29,6 +31,7 @@ CATEGORIES_PATH = Path("data/manifests/mtbench_categories.json")
 SPLIT_PATH = Path("data/manifests/mtbench_split.json")
 RUNS_DIR = Path("runs")
 RUN_DB_PATH = RUNS_DIR / "runs.sqlite"
+COST_LEDGER_PATH = RUNS_DIR / "cost_ledger.sqlite"
 FAKE_CACHE_PATH = Path("cache/fake_judge_cache.sqlite")  # fake outputs never share the live cache
 REPORT_DIR = Path("reports")
 
@@ -191,6 +194,17 @@ def cmd_judge_run(args: argparse.Namespace) -> int:
     return 0 if result.status == "completed" else 4
 
 
+def cmd_budget_report(args: argparse.Namespace) -> int:
+    """Print the cumulative cost from the persistent ledger (read only)."""
+    if not COST_LEDGER_PATH.exists():
+        print(f"No cost ledger yet ({COST_LEDGER_PATH}); no live attempt has been made.")
+        print(f"Budget cap: {usd(int(HARD_CAP_USD * NANO_PER_USD))}")
+        return 0
+    with CostLedger(COST_LEDGER_PATH) as ledger:
+        print(render_summary(ledger.summary()))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gatebench")
     sub = parser.add_subparsers(dest="group", required=True)
@@ -222,6 +236,11 @@ def build_parser() -> argparse.ArgumentParser:
     jr.add_argument("--bypass-cache", action="store_true")
     jr.add_argument("--resamples", type=int, default=2000)
     jr.set_defaults(func=cmd_judge_run)
+    budget = sub.add_parser("budget", help="dollar budget")
+    budget_sub = budget.add_subparsers(dest="command", required=True)
+    budget_sub.add_parser("report", help="cumulative cost from the ledger").set_defaults(
+        func=cmd_budget_report
+    )
     return parser
 
 

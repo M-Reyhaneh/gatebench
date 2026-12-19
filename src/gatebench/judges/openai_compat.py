@@ -142,5 +142,6 @@ class OpenAICompatibleJudge:
                 "served_model": data.get("model"),  # may differ from the requested ID
                 "finish_reason": choice.get("finish_reason"),
                 "upstream_provider": data.get("provider"),
+                "total_tokens": usage.get("total_tokens"),  # can include thinking tokens
             },
         )

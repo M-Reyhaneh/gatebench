@@ -7,6 +7,8 @@ are retried on resume, within the caps.
 
 Caps: the per-run cap counts every provider attempt (fake or live, retries included; cache
 hits cost nothing). The global Track A cap (protocol section 5) counts live attempts only.
+The dollar cap lives in budget.py (BudgetedJudge); when it refuses an attempt the run stops
+with status `budget_capped`.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from dataclasses import asdict, dataclass, field, fields
 from datetime import UTC, datetime
 from pathlib import Path
 
+from gatebench.budget import BudgetExceeded
 from gatebench.cache import JudgeCache, call_with_cache
 from gatebench.contracts import OutcomeStatus
 from gatebench.data.mtbench import HumanVote, ItemKey, Message, item_conversations
@@ -240,7 +243,7 @@ def run_fingerprint(spec: RunSpec, judge: Judge, template: PromptTemplate) -> st
 @dataclass(frozen=True)
 class RunResult:
     run_id: str
-    status: str  # completed | incomplete | capped
+    status: str  # completed | incomplete | capped | budget_capped
     resumed: bool
     calls: list[dict]
 
@@ -285,18 +288,24 @@ def execute_run(
             json_schema=schema,
             repeat=rep,
         )
-        call = call_with_cache(
-            judge,
-            request,
-            cache,
-            bypass=spec.bypass_cache,
-            sleep=sleep,
-            clock=clock,
-            max_retries=max(0, min(spec.max_retries, remaining - 1)),
-        )
+        try:
+            call = call_with_cache(
+                judge,
+                request,
+                cache,
+                bypass=spec.bypass_cache,
+                sleep=sleep,
+                clock=clock,
+                max_retries=max(0, min(spec.max_retries, remaining - 1)),
+            )
+        except BudgetExceeded:
+            # Raised before sending. Earlier failed attempts of this unit are in the cost
+            # ledger but not in attempts_used, because the unit has no call record.
+            status = "budget_capped"
+            break
         store.record(spec.run_id, call)
 
-    if status != "capped" and store.open_units(spec.run_id):
+    if status not in ("capped", "budget_capped") and store.open_units(spec.run_id):
         status = "incomplete"  # execution errors remain; resume to retry them
     store.set_status(spec.run_id, status)
     return RunResult(spec.run_id, status, resumed, store.calls(spec.run_id))
