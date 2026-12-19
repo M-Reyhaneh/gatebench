@@ -18,4 +18,9 @@ expanding the current stage.
 - Judge drift monitoring
 
 ## Ideas
-- (none yet)
+- (G3) Tighter input bound with the provider's token-counting endpoint, if the byte bound ever
+  blocks real work.
+- (G3) Verify against official docs or a live test whether `max_tokens` bounds Gemini thinking
+  tokens; consider sending a thinking budget explicitly.
+- (G3) Add price rows for OpenRouter models (verified, dated) before switching back to it.
+- (G3) Count budget-refused retries in the runner's `attempts_used`.

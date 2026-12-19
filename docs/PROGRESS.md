@@ -51,6 +51,34 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
     observed parse failures are stage G4.
   - Full record: `reports/live/g2_live_call_20261219T072337Z.json` (local, git-ignored).
 
+## Plan stage G3 — cost tracking and budget cap (2026-12-19, status `review`; the Tutor marks stages done)
+- User decisions (2026-12-19): A input tokens bounded by UTF-8 bytes + fixed overhead (no
+  tokenizer); B Gemini recorded at the Paid Tier price as an upper bound although the Free Tier
+  bills $0; C no reported usage → charge the full worst case; D the G2 live script goes through
+  the budget too.
+- `pricing.py`: verified price table keyed by (provider host, model). Only row:
+  `gemini-3.5-flash-lite` Paid Tier $0.30 input / $2.50 output (incl. thinking) per 1M tokens,
+  read on https://aistudio.google.com/docs/pricing on 2026-12-19 (the page has no update date).
+  Unlisted model → `UnknownPriceError`, live call refused. Money is integer nano-USD.
+- `budget.py`: persistent `runs/cost_ledger.sqlite` (git-ignored). `BudgetedJudge` reserves the
+  worst case (input bound × input price + max_tokens × output price) under `BEGIN IMMEDIATE`
+  before every attempt, retries included; over the $15 cap → `BudgetExceeded`, nothing sent.
+  After the attempt the row is settled from usage (`total_tokens − prompt_tokens` when larger,
+  to cover thinking tokens); unsettled reservations keep counting (crash-safe, conservative).
+  Attempt ids are unique, so reserving or settling twice changes nothing.
+- Runner: `BudgetExceeded` stops the run with status `budget_capped` (resumable). The call-count
+  caps are unchanged and independent of the dollar cap.
+- CLI: `gatebench budget report` (read only; does not create the ledger).
+- Tests: MockTransport and FakeJudge only. 292 passed. Done test:
+  `test_over_cap_call_is_refused_before_any_http_request` (0 HTTP requests). Mutation check:
+  moving the reservation after the HTTP call makes that test fail (`assert 1 == 0`).
+- No real call was made in G3. The ledger is empty; the 3 G2 calls predate it and are not in it.
+- Assumed, not verified: that `max_tokens` on Gemini's OpenAI layer also bounds thinking tokens.
+  If not, a call can cost more than its reservation; such rows are flagged
+  `exceeded_reservation` and shown in the report.
+- Known gap: when a unit's retry is refused by the budget, its earlier failed attempts are in the
+  cost ledger but not in the runner's `attempts_used`.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
