@@ -191,11 +191,34 @@ def test_retryable_error_then_success():
 def test_retries_are_bounded():
     judge = FakeJudge(lambda req, attempt: FakeStep(error="timeout"))
     rec = Recorder()
-    call = call_judge(judge, make_request(), max_retries=2, base_backoff_s=1, sleep=rec)
+    call = call_judge(
+        judge, make_request(), max_retries=2, base_backoff_s=1, sleep=rec, rand=lambda: 1.0
+    )
     assert call.outcome.status is OutcomeStatus.EXECUTION_ERROR
     assert (call.attempts, call.error_category) == (3, "timeout")
-    assert rec.waits == [1, 2]
+    assert rec.waits == [1, 2]  # rand=1.0 pins the jitter to the upper bound
     assert call.outcome.preference is None
+
+
+def test_backoff_is_jittered_below_the_exponential_bound():
+    judge = FakeJudge(lambda req, attempt: FakeStep(error="timeout"))
+    rec = Recorder()
+    draws = iter([0.25, 0.5])
+    call_judge(judge, make_request(), base_backoff_s=4, sleep=rec, rand=lambda: next(draws))
+    assert rec.waits == [1.0, 4.0]  # 4*1*0.25, 4*2*0.5
+
+
+def test_retry_after_is_a_floor_for_jittered_backoff():
+    def script(req, attempt):
+        return (
+            FakeStep(error="rate_limited", retry_after_s=3)
+            if attempt == 0
+            else FakeStep(text=verdict_text("A"))
+        )
+
+    rec = Recorder()
+    call_judge(FakeJudge(script), make_request(), base_backoff_s=10, sleep=rec, rand=lambda: 0.0)
+    assert rec.waits == [3]
 
 
 def test_retry_after_is_capped():

@@ -6,6 +6,7 @@ input limits and outcome classification happen here, the same way for every prov
 
 from __future__ import annotations
 
+import random
 import time
 import uuid
 from collections.abc import Callable
@@ -138,11 +139,16 @@ def call_judge(
     base_backoff_s: float = 2.0,
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], float] = time.perf_counter,
+    rand: Callable[[], float] = random.random,
 ) -> JudgeCall:
-    """Execute one request with bounded retries. Never raises for provider failures."""
+    """Execute one request with bounded retries. Never raises for provider failures.
+
+    Backoff uses "full jitter": a uniform random wait in [0, base * 2**(attempt-1)], so many
+    clients that failed together do not retry in lockstep. Retry-After (capped) is a floor.
+    """
     info = judge.model_info()
     started, t0 = _now(), clock()
-    attempts, raw, error_category = 0, None, None
+    attempts, raw, error_category, error_message = 0, None, None, ""
     outcome: JudgeOutcome
     parsed = None
 
@@ -157,18 +163,18 @@ def call_judge(
                 raw = judge.complete(request)
                 break
             except JudgeError as exc:
-                error_category = exc.category
+                error_category, error_message = exc.category, str(exc)
                 if not exc.retryable or attempts > max_retries:
                     raw = None
                     break
-                wait = base_backoff_s * 2 ** (attempts - 1)
+                wait = base_backoff_s * 2 ** (attempts - 1) * rand()
                 if exc.retry_after_s is not None:
                     wait = max(wait, min(exc.retry_after_s, MAX_RETRY_AFTER_S))
                 sleep(wait)
         if raw is None:
             outcome = JudgeOutcome(
                 status=OutcomeStatus.EXECUTION_ERROR,
-                detail=f"{error_category} after {attempts} attempt(s)",
+                detail=f"{error_category} after {attempts} attempt(s); last: {error_message}",
             )
         else:
             error_category = None
