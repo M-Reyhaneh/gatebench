@@ -30,3 +30,11 @@
 - Provider limits and prices are verified in official docs when they are used; none are recorded
   here.
 - Local `llama-server` (ADR-001 runtime) stays possible through the same adapter but is not planned.
+
+## Amendment (2026-12-19, user decision in plan stage G2)
+- Google Gemini API (OpenAI-compatible endpoint, Free Tier) is added as a free provider through the
+  same adapter. It was used for the single G2 real call because the user has a Gemini key.
+- Observed: this endpoint rejects the `seed` parameter (HTTP 400), so the adapter can omit it
+  (`LLM_SEND_SEED=false`). Free Tier content may be used by Google to improve its products
+  (official pricing page), which is acceptable here because MT-Bench is public data.
+- OpenRouter remains the primary provider for later stages unless the user decides otherwise.

@@ -29,6 +29,28 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 | 1.5 | OpenAI-compatible adapter (loopback-only, bounded retries) | Claude | planned | |
 | 1.6 | Live dev smoke (10 calls) | User + Claude | blocked: needs download approval and a server started by the user | |
 
+## Plan stage G2 — real adapter (2026-12-19, status `review`; the Tutor marks stages done)
+- `judges/openai_compat.py`: OpenAI-compatible Chat Completions adapter implementing the
+  `Judge` protocol. HTTP timeouts (connect 10 s, read 60 s); errors classified as retryable
+  (timeout, connection, 408, 429 with Retry-After, 5xx, error inside a 200 body) or not
+  (other 4xx). The verdict schema is not sent yet (G4).
+- `call_judge` backoff now uses full jitter; the last provider error message (never the key) is
+  kept in the outcome detail.
+- `env.py`: minimal `.env` loader (no new dependency); `.env.example`. `.env` is git-ignored.
+- Tests: MockTransport only, no network. 274 passed.
+- **REAL call** (`scripts/g2_live_call.py`, one dev item from `smoke`, order 1, max_retries=0):
+  - Provider: Google Gemini API, OpenAI-compatible endpoint, Free Tier (user's choice on
+    2026-12-19 instead of OpenRouter; see ADR-004 note). Model `gemini-3.5-flash-lite`
+    (listed "Free of charge" on the official pricing page, checked 2026-12-19).
+  - Attempt 1 (OpenRouter): HTTP 401, the key in `.env` was a Gemini key.
+  - Attempt 2 (Gemini): HTTP 400, `Unknown name "seed"`. Fix: `LLM_SEND_SEED=false`.
+  - Attempt 3 (Gemini): a real verdict was returned. 557 input / 278 output tokens, 2.08 s,
+    finish_reason `stop`, cost $0 (free tier).
+  - Outcome `INVALID_OUTPUT` (`json_decode`): the JSON was wrapped in a Markdown code fence, and
+    one criterion was misspelled (`helpfulnes`). Left unfixed on purpose: structured output and
+    observed parse failures are stage G4.
+  - Full record: `reports/live/g2_live_call_20261219T072337Z.json` (local, git-ignored).
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
