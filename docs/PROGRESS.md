@@ -79,6 +79,18 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - Known gap: when a unit's retry is refused by the budget, its earlier failed attempts are in the
   cost ledger but not in the runner's `attempts_used`.
 
+## Plan stage G4 — smoke test with 30 real calls (2026-12-21, status `review`; the Tutor marks stages done)
+- User decisions (2026-12-21): first 15 `dev_eval` items × 2 orders; 1-call probe, then resume;
+  2 retries, cap 36. After run 1: prompt v2 with numeric length limits, record every failed
+  attempt, re-run 30 calls with a new run id. Account limit seen by the user: 15 RPM.
+- Code: `response_format` json_schema in `openai_compat.py`; `gatebench judge run --live
+  --limit N --min-interval-s S` (REAL RUN banner, budgeted, separate live cache);
+  `JudgeCall.attempt_errors`; Gemini list-wrapped errors unwrapped; prompt
+  `mtbench-pairwise-v2`. Tests mock only; 299 passed.
+- Real results: `docs/SMOKE_G4.md`. Invalid output 7/25 (28%, prompt v1) then 5/30 (17%,
+  prompt v2); 0 fences; ledger $0.093575 total (Free Tier bills $0).
+- Not verified: the cause of the one truncated JSON (finish_reason not stored).
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
