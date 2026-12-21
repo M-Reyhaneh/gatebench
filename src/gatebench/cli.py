@@ -7,20 +7,23 @@ import json
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 from gatebench import split
 from gatebench.baseline_report import render_markdown as render_baselines
 from gatebench.baseline_report import run_dev_baselines
-from gatebench.budget import HARD_CAP_USD, CostLedger, render_summary, usd
-from gatebench.cache import JudgeCache
+from gatebench.budget import HARD_CAP_USD, BudgetedJudge, CostLedger, render_summary, usd
+from gatebench.cache import DEFAULT_CACHE_PATH, JudgeCache
 from gatebench.data import mtbench
 from gatebench.data.profile import profile_votes, render_markdown
+from gatebench.env import load_env, provider_settings
 from gatebench.evaluation import SealedSplitError, build_records
 from gatebench.judges.fake import FakeJudge
+from gatebench.judges.openai_compat import OpenAICompatibleJudge
 from gatebench.judges.prompts import load_template
 from gatebench.judges.verdict import VERDICT_SCHEMA_VERSION
 from gatebench.pricing import NANO_PER_USD
-from gatebench.run_report import FAKE_BANNER, summarize_run
+from gatebench.run_report import FAKE_BANNER, LIVE_BANNER, summarize_run
 from gatebench.run_report import render_markdown as render_run
 from gatebench.runner import RunSpec, RunStore, execute_run, items_for_subset
 from gatebench.split import item_id
@@ -33,6 +36,7 @@ RUNS_DIR = Path("runs")
 RUN_DB_PATH = RUNS_DIR / "runs.sqlite"
 COST_LEDGER_PATH = RUNS_DIR / "cost_ledger.sqlite"
 FAKE_CACHE_PATH = Path("cache/fake_judge_cache.sqlite")  # fake outputs never share the live cache
+LIVE_CACHE_PATH = DEFAULT_CACHE_PATH
 REPORT_DIR = Path("reports")
 
 
@@ -141,8 +145,24 @@ def _make_fake_judge(mode: str, labels: dict[str, str]):
     raise ValueError(mode)
 
 
+def _live_judge(min_interval_s: float = 0.0) -> OpenAICompatibleJudge:
+    load_env()
+    settings = provider_settings()
+    return OpenAICompatibleJudge(
+        base_url=settings.base_url,
+        model=settings.model,
+        api_key=settings.api_key,
+        provider=urlparse(settings.base_url).hostname or "unknown",
+        send_seed=settings.send_seed,
+        min_interval_s=min_interval_s,
+    )
+
+
 def cmd_judge_run(args: argparse.Namespace) -> int:
-    """Run a judge over a dev subset (P3-1: fake judge only; test subsets are sealed)."""
+    """Run a judge over a dev subset: FAKE by default, REAL with --live (test stays sealed)."""
+    if args.live and args.fake_mode:
+        print("--live and --fake-mode are exclusive.", file=sys.stderr)
+        return 2
     manifest = _read_manifest()
     if manifest is None or not RAW_PATH.exists() or not SPLIT_PATH.exists():
         print("Missing data, manifest or split; run the data commands first.", file=sys.stderr)
@@ -155,10 +175,19 @@ def cmd_judge_run(args: argparse.Namespace) -> int:
     except SealedSplitError as exc:
         print(f"Refused: {exc}", file=sys.stderr)
         return 3
+    if args.limit is not None:
+        items = items[: args.limit]  # first N by item id
+        keep = {it.item_id for it in items}
+        records = [r for r in records if item_id(r.key) in keep]
     labels = {item_id(r.key): r.label for r in records}
-    judge = _make_fake_judge(args.fake_mode, labels)
     template = load_template()
-    run_id = args.run_id or f"{args.subset}-fake-{args.fake_mode}-{datetime.now(UTC):%Y%m%dT%H%M%S}"
+    stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%S}"
+    if args.live:
+        mode = "live"
+        run_id = args.run_id or f"{args.subset}-live-{stamp}"
+    else:
+        mode = args.fake_mode or "random"
+        run_id = args.run_id or f"{args.subset}-fake-{mode}-{stamp}"
     spec = RunSpec(
         run_id=run_id,
         subset=args.subset,
@@ -167,13 +196,29 @@ def cmd_judge_run(args: argparse.Namespace) -> int:
         repeats=args.repeats,
         bypass_cache=args.bypass_cache,
     )
-    with RunStore(RUN_DB_PATH) as store, JudgeCache(FAKE_CACHE_PATH) as cache:
-        result = execute_run(spec, items, judge, template, store, cache)
+    spend = None
+    if args.live:
+        print(LIVE_BANNER)
+        with (
+            _live_judge(args.min_interval_s) as live,
+            CostLedger(COST_LEDGER_PATH) as ledger,
+            RunStore(RUN_DB_PATH) as store,
+            JudgeCache(LIVE_CACHE_PATH) as cache,
+        ):
+            judge = BudgetedJudge(live, ledger)  # unknown price: refused before any call
+            before = ledger.committed_nano()
+            result = execute_run(spec, items, judge, template, store, cache)
+            spend = (ledger.committed_nano() - before) / NANO_PER_USD
+    else:
+        judge = _make_fake_judge(mode, labels)
+        with RunStore(RUN_DB_PATH) as store, JudgeCache(FAKE_CACHE_PATH) as cache:
+            result = execute_run(spec, items, judge, template, store, cache)
     info = judge.model_info()
     meta = {
         **spec.to_dict(),
         "status": result.status,
         "resumed": result.resumed,
+        "limit": args.limit,
         "provider": info.provider,
         "model_id": info.model_id,
         "kind": info.kind,
@@ -182,15 +227,20 @@ def cmd_judge_run(args: argparse.Namespace) -> int:
         "prompt_sha256": template.sha256,
         "schema_version": VERDICT_SCHEMA_VERSION,
     }
-    summary = summarize_run(result.calls, records, run_meta=meta, n_resamples=args.resamples)
+    summary = summarize_run(
+        result.calls, records, run_meta=meta, n_resamples=args.resamples, live_spend_usd=spend
+    )
     out = RUNS_DIR / run_id
     out.mkdir(parents=True, exist_ok=True)
     with (out / "calls.jsonl").open("w", encoding="utf-8") as fh:
         for call in result.calls:
-            fh.write(json.dumps(call) + "\n")
+            fh.write(json.dumps(call, ensure_ascii=False) + "\n")
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (out / "summary.md").write_text(render_run(summary), encoding="utf-8")
-    print(f"{FAKE_BANNER}\nRun {run_id}: {result.status}; {len(result.calls)} calls; wrote {out}")
+    banner = LIVE_BANNER if args.live else FAKE_BANNER
+    print(f"{banner}\nRun {run_id}: {result.status}; {len(result.calls)} calls; wrote {out}")
+    if spend is not None:
+        print(f"Ledger cost of this invocation (paid-tier upper bound): ${spend:.6f}")
     return 0 if result.status == "completed" else 4
 
 
@@ -226,9 +276,14 @@ def build_parser() -> argparse.ArgumentParser:
     run_dev.set_defaults(func=cmd_baselines_dev)
     judge = sub.add_parser("judge", help="judge runs")
     judge_sub = judge.add_subparsers(dest="command", required=True)
-    jr = judge_sub.add_parser("run", help="run the (fake) judge over a dev subset")
+    jr = judge_sub.add_parser("run", help="run the judge (FAKE, or REAL with --live) on dev")
     jr.add_argument("--subset", required=True)
-    jr.add_argument("--fake-mode", choices=["random", "always-a", "oracle"], default="random")
+    jr.add_argument("--fake-mode", choices=["random", "always-a", "oracle"])  # default random
+    jr.add_argument("--live", action="store_true", help="REAL provider calls from .env")
+    jr.add_argument("--limit", type=int, help="only the first N items of the subset")
+    jr.add_argument(
+        "--min-interval-s", type=float, default=0.0, help="live: seconds between request starts"
+    )
     jr.add_argument("--run-id")
     jr.add_argument("--cap", type=int, default=200)
     jr.add_argument("--orders", default="1,2")

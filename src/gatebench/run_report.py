@@ -5,6 +5,7 @@ from __future__ import annotations
 import statistics
 from collections import Counter, defaultdict
 from collections.abc import Sequence
+from decimal import Decimal
 
 from gatebench import metrics as M
 from gatebench.baselines import ItemRecord
@@ -14,6 +15,7 @@ from gatebench.judges.prompts import to_canonical
 from gatebench.split import item_id
 
 FAKE_BANNER = "FAKE: simulated judge outputs from FakeJudge, not LLM results."
+LIVE_BANNER = "REAL RUN: live provider calls through the dollar budget (not a mock)."
 
 
 def _canonical(call: dict) -> str | None:
@@ -46,6 +48,7 @@ def summarize_run(
     run_meta: dict,
     n_resamples: int = 2000,
     seed: int = 20261203,
+    live_spend_usd: Decimal | None = None,
 ) -> dict:
     rep0 = [c for c in calls if c["repeat"] == 0]
     by_unit = {(c["item_id"], c["order"]): c for c in rep0}
@@ -118,11 +121,15 @@ def summarize_run(
         "latency_ms_cache_lookups": _dist([c["latency_ms"] for c in cached]),
         "prompt_tokens": _sum_or_unavailable([c["prompt_tokens"] for c in live_calls]),
         "completion_tokens": _sum_or_unavailable([c["completion_tokens"] for c in live_calls]),
-        "external_spend_usd": 0.0,
-        "external_spend_basis": "no paid provider is configured; local or fake inference only",
+        "external_spend_usd": 0.0 if live_spend_usd is None else float(live_spend_usd),
+        "external_spend_basis": (
+            "no paid provider is configured; local or fake inference only"
+            if live_spend_usd is None
+            else "cost ledger for this invocation, at the paid-tier price (an upper bound)"
+        ),
     }
     return {
-        "banner": FAKE_BANNER if kinds == ["fake"] else None,
+        "banner": {"fake": FAKE_BANNER, "live": LIVE_BANNER}.get("".join(kinds)),
         "run": run_meta,
         "n_items": len(records),
         "agreement": agreement,
@@ -183,7 +190,7 @@ def render_markdown(summary: dict) -> str:
         f"- Latency (uncached) {o['latency_ms_uncached_calls']};"
         f" cache lookups {o['latency_ms_cache_lookups']}",
         f"- Tokens: prompt {o['prompt_tokens']}, completion {o['completion_tokens']}",
-        f"- External spend: ${o['external_spend_usd']:.2f} ({o['external_spend_basis']})",
+        f"- External spend: ${o['external_spend_usd']:.6f} ({o['external_spend_basis']})",
         "",
         "Small subsets carry no statistical meaning; CIs are in the JSON summary.",
     ]

@@ -97,7 +97,43 @@ def test_request_url_headers_and_body():
         1.0,
         20261203,
     )
-    assert "response_format" not in body  # schema is sent from stage G4 on
+    assert body["response_format"] == {
+        "type": "json_schema",
+        "json_schema": {"name": "judge_verdict", "schema": verdict_json_schema(), "strict": True},
+    }
+
+
+def test_min_interval_spaces_request_starts():
+    now = [100.0]
+    waits = []
+
+    def sleep(s):
+        waits.append(s)
+        now[0] += s
+
+    judge = OpenAICompatibleJudge(
+        base_url=BASE,
+        model="m",
+        api_key=KEY,
+        provider="mock",
+        transport=httpx.MockTransport(respond(200, ok_body())),
+        min_interval_s=4.0,
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    judge.complete(make_request())  # first request: no wait
+    now[0] += 1.5  # the response took 1.5 s
+    judge.complete(make_request())
+    now[0] += 10.0  # slower than the interval: no wait
+    judge.complete(make_request())
+    assert waits == [2.5]
+
+
+def test_gemini_list_wrapped_error_message_is_extracted():
+    body = [{"error": {"code": 429, "message": "quota metric x, limit: 15", "status": "R"}}]
+    err = error_of(respond(429, body))
+    assert err.category == "rate_limited"
+    assert str(err) == "rate_limited: HTTP 429: quota metric x, limit: 15"
 
 
 def test_seed_can_be_omitted_for_providers_that_reject_it():
@@ -224,6 +260,25 @@ def test_call_judge_retries_429_then_parses_verdict():
     assert (call.attempts, call.kind, call.provider) == (2, "live", "mock")
     assert waits == [1]
     assert call.prompt_tokens == 12
+
+
+def test_call_judge_records_each_failed_attempt():
+    responses = iter(
+        [
+            httpx.Response(503, json={"error": {"message": "overloaded"}}),
+            httpx.Response(429, json={"error": {"message": "busy"}}),
+            httpx.Response(200, json=ok_body(verdict_text("B"))),
+        ]
+    )
+    req = make_request()
+    call = call_judge(
+        judge_with(lambda r: next(responses)), req, sleep=lambda s: None, rand=lambda: 0.0
+    )
+    assert call.outcome.status is OutcomeStatus.OK and call.error_category is None
+    assert call.attempt_errors == (
+        "server_error: HTTP 503: overloaded",
+        "rate_limited: HTTP 429: busy",
+    )
 
 
 def test_call_judge_stops_on_401_without_retry():

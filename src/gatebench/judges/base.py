@@ -125,6 +125,7 @@ class JudgeCall:
     finished_at: str
     cache_hit: bool = False
     cached_live_latency_ms: float | None = None  # live latency of the original call, on hits
+    attempt_errors: tuple[str, ...] = ()  # one entry per failed attempt, retried ones included
 
 
 def _now() -> str:
@@ -149,6 +150,7 @@ def call_judge(
     info = judge.model_info()
     started, t0 = _now(), clock()
     attempts, raw, error_category, error_message = 0, None, None, ""
+    attempt_errors: list[str] = []
     outcome: JudgeOutcome
     parsed = None
 
@@ -164,6 +166,7 @@ def call_judge(
                 break
             except JudgeError as exc:
                 error_category, error_message = exc.category, str(exc)
+                attempt_errors.append(error_message)
                 if not exc.retryable or attempts > max_retries:
                     raw = None
                     break
@@ -191,6 +194,7 @@ def call_judge(
         attempts=attempts,
         latency_ms=round((clock() - t0) * 1000, 3),
         started_at=started,
+        attempt_errors=tuple(attempt_errors),
     )
 
 
@@ -207,6 +211,7 @@ def build_call(
     started_at: str,
     cache_hit: bool = False,
     cached_live_latency_ms: float | None = None,
+    attempt_errors: tuple[str, ...] = (),
 ) -> JudgeCall:
     """Assemble the call record; shared by live execution and cache replay."""
     return JudgeCall(
@@ -237,4 +242,5 @@ def build_call(
         finished_at=_now(),
         cache_hit=cache_hit,
         cached_live_latency_ms=cached_live_latency_ms,
+        attempt_errors=attempt_errors,
     )

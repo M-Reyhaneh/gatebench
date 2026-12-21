@@ -15,8 +15,8 @@ from importlib import resources
 from gatebench.contracts import Preference
 from gatebench.data.mtbench import Message, judged_answer
 
-PROMPT_VERSION = "mtbench-pairwise-v1"
-_TEMPLATE_FILE = "mtbench_pairwise_v1.txt"
+PROMPT_VERSION = "mtbench-pairwise-v2"  # v2 (G4): states the verdict length limits in numbers
+_TEMPLATE_FILE = "mtbench_pairwise_v2.txt"
 MAX_RENDERED_CHARS = 32_000
 
 _SECTION = re.compile(r"^@@ (SYSTEM|USER_TURN1|USER_TURN2) @@\n", re.MULTILINE)

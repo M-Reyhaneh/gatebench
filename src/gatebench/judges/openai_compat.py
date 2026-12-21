@@ -3,10 +3,17 @@
 It only turns a JudgeRequest into raw text or a classified JudgeError. Retries, backoff and
 verdict parsing stay in `call_judge`, the same as for every other provider.
 
-The verdict JSON schema is not sent to the provider yet (plan stage G4).
+The verdict JSON schema is sent as an OpenAI-style `response_format` of type `json_schema`
+(stage G4). This is the wire shape the OpenAI SDK's `chat.completions.parse` helper produces,
+which is how Gemini's OpenAI-compatibility page shows structured output (checked 2026-12-21).
+The provider may not enforce every keyword (Gemini ignores minLength/maxLength), so the reply
+is still validated strictly by `parse_verdict`.
 """
 
 from __future__ import annotations
+
+import time
+from collections.abc import Callable
 
 import httpx
 
@@ -14,7 +21,10 @@ from gatebench.judges.base import JudgeError, JudgeRequest, ModelInfo, RawComple
 
 # connect = establishing the TCP/TLS connection; read = max wait between bytes of the response.
 DEFAULT_TIMEOUT = httpx.Timeout(connect=10.0, read=60.0, write=10.0, pool=10.0)
-_MAX_ERROR_CHARS = 300  # provider error text is untrusted; keep only a short excerpt
+# Provider error text is untrusted; keep only an excerpt. 600 keeps Gemini's quota metric and
+# limit, which follow a ~250-character preamble (seen in stage G4).
+_MAX_ERROR_CHARS = 600
+SCHEMA_NAME = "judge_verdict"
 
 
 def _retry_after(response: httpx.Response) -> float | None:
@@ -28,7 +38,10 @@ def _retry_after(response: httpx.Response) -> float | None:
 
 def _error_message(response: httpx.Response) -> str:
     try:
-        error = response.json().get("error") or {}
+        body = response.json()
+        if isinstance(body, list) and len(body) == 1:  # Gemini wraps the error object in a list
+            body = body[0]
+        error = body.get("error") or {}
         message = str(error.get("message", "")) if isinstance(error, dict) else str(error)
     except (ValueError, AttributeError):
         message = response.text
@@ -46,8 +59,15 @@ class OpenAICompatibleJudge:
         timeout: httpx.Timeout = DEFAULT_TIMEOUT,
         transport: httpx.BaseTransport | None = None,  # tests inject httpx.MockTransport
         send_seed: bool = True,  # some providers reject `seed` (Gemini: HTTP 400, seen 2026-12-19)
+        min_interval_s: float = 0.0,  # spacing between requests, for a provider RPM limit
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
     ):
         self._model = model
+        self._min_interval_s = min_interval_s
+        self._sleep = sleep
+        self._clock = clock
+        self._last_request: float | None = None
         self._send_seed = send_seed
         self._provider = provider
         self._client = httpx.Client(
@@ -77,9 +97,14 @@ class OpenAICompatibleJudge:
             "temperature": s.temperature,
             "max_tokens": s.max_tokens,
             "top_p": s.top_p,
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": SCHEMA_NAME, "schema": request.json_schema, "strict": True},
+            },
         }
         if self._send_seed:
             body["seed"] = s.seed
+        self._pace()
         try:
             response = self._client.post("/chat/completions", json=body)
         except httpx.TimeoutException as exc:  # subclass of TransportError: check it first
@@ -110,6 +135,14 @@ class OpenAICompatibleJudge:
         raw = self._parse_ok(response)
         raw.provider_meta["seed_sent"] = self._send_seed  # settings.seed alone would mislead
         return raw
+
+    def _pace(self) -> None:
+        """Wait so that request starts are at least min_interval_s apart (retries included)."""
+        if self._last_request is not None:
+            wait = self._min_interval_s - (self._clock() - self._last_request)
+            if wait > 0:
+                self._sleep(wait)
+        self._last_request = self._clock()
 
     def _parse_ok(self, response: httpx.Response) -> RawCompletion:
         try:
