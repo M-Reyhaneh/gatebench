@@ -70,6 +70,7 @@ class RawCompletion:
     prompt_tokens: int | None = None  # None = provider did not report it
     completion_tokens: int | None = None
     inference_ms: float | None = None  # provider-reported compute time, if any
+    pacing_wait_s: float = 0.0  # deliberate wait before sending (rate-limit pacing)
     provider_meta: dict = field(default_factory=dict)
 
 
@@ -86,6 +87,7 @@ class JudgeError(Exception):
         self.category = category
         self.retryable = retryable
         self.retry_after_s = retry_after_s
+        self.pacing_wait_s = 0.0  # set by an adapter that waited before the failed attempt
 
 
 class Judge(Protocol):
@@ -117,7 +119,7 @@ class JudgeCall:
     unverified_quotes: int
     error_category: str | None
     attempts: int  # provider calls made (0 when rejected before calling)
-    latency_ms: float  # wall clock including retries and backoff
+    latency_ms: float  # wall clock including retries and backoff, without pacing waits
     inference_ms: float | None
     prompt_tokens: int | None
     completion_tokens: int | None
@@ -126,6 +128,8 @@ class JudgeCall:
     cache_hit: bool = False
     cached_live_latency_ms: float | None = None  # live latency of the original call, on hits
     attempt_errors: tuple[str, ...] = ()  # one entry per failed attempt, retried ones included
+    finish_reason: str | None = None  # None = not reported, or a cache hit (not cached)
+    pacing_wait_ms: float = 0.0
 
 
 def _now() -> str:
@@ -151,6 +155,7 @@ def call_judge(
     started, t0 = _now(), clock()
     attempts, raw, error_category, error_message = 0, None, None, ""
     attempt_errors: list[str] = []
+    pacing_s = 0.0
     outcome: JudgeOutcome
     parsed = None
 
@@ -163,10 +168,12 @@ def call_judge(
             attempts += 1
             try:
                 raw = judge.complete(request)
+                pacing_s += raw.pacing_wait_s
                 break
             except JudgeError as exc:
                 error_category, error_message = exc.category, str(exc)
                 attempt_errors.append(error_message)
+                pacing_s += exc.pacing_wait_s
                 if not exc.retryable or attempts > max_retries:
                     raw = None
                     break
@@ -192,9 +199,10 @@ def call_judge(
         raw=raw,
         error_category=error_category,
         attempts=attempts,
-        latency_ms=round((clock() - t0) * 1000, 3),
+        latency_ms=round((clock() - t0 - pacing_s) * 1000, 3),
         started_at=started,
         attempt_errors=tuple(attempt_errors),
+        pacing_wait_ms=round(pacing_s * 1000, 3),
     )
 
 
@@ -212,8 +220,10 @@ def build_call(
     cache_hit: bool = False,
     cached_live_latency_ms: float | None = None,
     attempt_errors: tuple[str, ...] = (),
+    pacing_wait_ms: float = 0.0,
 ) -> JudgeCall:
     """Assemble the call record; shared by live execution and cache replay."""
+    finish_reason = raw.provider_meta.get("finish_reason") if raw else None
     return JudgeCall(
         call_id=uuid.uuid4().hex,
         item_id=request.item_id,
@@ -243,4 +253,6 @@ def build_call(
         cache_hit=cache_hit,
         cached_live_latency_ms=cached_live_latency_ms,
         attempt_errors=attempt_errors,
+        finish_reason=finish_reason if isinstance(finish_reason, str) else None,
+        pacing_wait_ms=pacing_wait_ms,
     )

@@ -6,7 +6,7 @@ with the same run id without repeating completed units. Units that ended in an e
 are retried on resume, within the caps.
 
 Caps: the per-run cap counts every provider attempt (fake or live, retries included; cache
-hits cost nothing). The global Track A cap (protocol section 5) counts live attempts only.
+hits cost nothing). The global Track A cap (protocol v0.4) counts live attempts only.
 The dollar cap lives in budget.py (BudgetedJudge); when it refuses an attempt the run stops
 with status `budget_capped`.
 """
@@ -32,7 +32,7 @@ from gatebench.judges.prompts import PromptTemplate, render_item
 from gatebench.judges.verdict import VERDICT_SCHEMA_VERSION, verdict_json_schema
 from gatebench.split import item_id, parse_item_id, split_of, verify_manifest
 
-TRACK_A_GLOBAL_CAP = 700
+TRACK_A_GLOBAL_CAP = 1600  # protocol v0.4 (was 700)
 DEFAULT_RUN_DB = Path("runs/runs.sqlite")
 
 _SCHEMA = """

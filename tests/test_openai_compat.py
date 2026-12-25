@@ -292,3 +292,49 @@ def test_call_judge_stops_on_401_without_retry():
     assert (call.attempts, call.error_category, waits) == (1, "client_error", [])
     assert "HTTP 401: bad key" in call.outcome.detail  # diagnosable without the key
     assert KEY not in call.outcome.detail
+
+
+def _clocked_judge(handler, now, **kwargs):
+    def sleep(s):
+        now[0] += s
+
+    judge = OpenAICompatibleJudge(
+        base_url=BASE,
+        model="m",
+        api_key=KEY,
+        provider="mock",
+        transport=httpx.MockTransport(handler),
+        min_interval_s=4.0,
+        sleep=sleep,
+        clock=lambda: now[0],
+        **kwargs,
+    )
+    return judge, sleep
+
+
+def test_latency_excludes_pacing_wait_of_failed_and_successful_attempts():
+    now = [100.0]
+    statuses = iter([200, 503, 200])
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        now[0] += 1.0  # every HTTP exchange takes 1 s
+        status = next(statuses)
+        return httpx.Response(status, json=ok_body() if status == 200 else {})
+
+    judge, sleep = _clocked_judge(handler, now)
+    kwargs = {"sleep": sleep, "clock": lambda: now[0], "rand": lambda: 0.5}
+    first = call_judge(judge, make_request(), **kwargs)
+    assert (first.latency_ms, first.pacing_wait_ms) == (1000.0, 0.0)
+
+    # 3 s pacing, 1 s 503, 1 s backoff, 2 s pacing, 1 s success: 8 s wall clock.
+    second = call_judge(judge, make_request(), **kwargs)
+    assert second.attempts == 2
+    assert (second.latency_ms, second.pacing_wait_ms) == (3000.0, 5000.0)
+
+
+@pytest.mark.parametrize(("reported", "stored"), [("length", "length"), (None, None), (7, None)])
+def test_finish_reason_is_stored_in_the_call_record(reported, stored):
+    body = ok_body()
+    body["choices"][0]["finish_reason"] = reported
+    call = call_judge(judge_with(respond(200, body)), make_request())
+    assert call.finish_reason == stored

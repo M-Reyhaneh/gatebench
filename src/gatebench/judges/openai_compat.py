@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable
+from dataclasses import replace
 
 import httpx
 
@@ -90,6 +91,14 @@ class OpenAICompatibleJudge:
         return ModelInfo(provider=self._provider, model_id=self._model, kind="live")
 
     def complete(self, request: JudgeRequest) -> RawCompletion:
+        waited = self._pace()
+        try:
+            return replace(self._send(request), pacing_wait_s=waited)
+        except JudgeError as exc:
+            exc.pacing_wait_s = waited  # failed attempts wait too; keep it out of the latency
+            raise
+
+    def _send(self, request: JudgeRequest) -> RawCompletion:
         s = request.settings
         body = {
             "model": self._model,
@@ -104,7 +113,6 @@ class OpenAICompatibleJudge:
         }
         if self._send_seed:
             body["seed"] = s.seed
-        self._pace()
         try:
             response = self._client.post("/chat/completions", json=body)
         except httpx.TimeoutException as exc:  # subclass of TransportError: check it first
@@ -136,13 +144,16 @@ class OpenAICompatibleJudge:
         raw.provider_meta["seed_sent"] = self._send_seed  # settings.seed alone would mislead
         return raw
 
-    def _pace(self) -> None:
-        """Wait so that request starts are at least min_interval_s apart (retries included)."""
+    def _pace(self) -> float:
+        """Keep request starts min_interval_s apart (retries included). Returns seconds waited."""
+        waited = 0.0
         if self._last_request is not None:
             wait = self._min_interval_s - (self._clock() - self._last_request)
             if wait > 0:
                 self._sleep(wait)
+                waited = wait
         self._last_request = self._clock()
+        return waited
 
     def _parse_ok(self, response: httpx.Response) -> RawCompletion:
         try:
