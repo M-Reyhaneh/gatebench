@@ -101,6 +101,20 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - No model call was made in G5 and no test item was judged. The single-vote comparison,
   self-preference and `decide()` code do not exist yet (G7, G8).
 
+## Plan stage G9: gate simulation (2026-12-25, status `review`; the Tutor marks stages done)
+- Runs before G6 in the shortened plan (order G9, G6, G7, G8, G10). SIMULATED only: no API call, no
+  cost, no dataset or test item touched.
+- User decisions (2026-12-25): matplotlib as a dev-only dependency; rule 3 measured in a separate
+  table, not changed; assumed rates; the "enough scenarios" criterion fixed before the run.
+- Code: `noninferiority.py` (rule reused by `decide()` in G8), `gate_simulation.py`,
+  `scripts/g9_gate_simulation.py`. Tests check that the fast simulated CI equals the real rule.
+- Results: `docs/GATE_SIMULATION.md`, tables and charts in `reports/gate_simulation*`.
+- Finding: outside the simple case no number of scenarios up to 200 meets the criterion. Judge
+  errors hide part of the drop; without them 200 scenarios come close (96% and 5.3%). Recommended for G8: 100 scenarios in 20 families; epsilon
+  stays 0.10.
+- Open for protocol v0.5 (G6, user decision): number of scenarios; rule 3 FAIL or ESCALATE; minimum
+  of 36 scenarios and the exact limit printed next to a zero-width CI.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
