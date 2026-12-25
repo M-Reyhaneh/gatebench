@@ -128,6 +128,13 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - No test item was judged and no GPT-4 verdict on test was shown or scored. Protocol v0.5 must be
   committed before G7.
 
+## Plan stage G7: Track A test run (2026-12-25, in progress; the Tutor marks stages done)
+- User decisions (2026-12-25): the four rules of `docs/PROTOCOL_v0.6.md` (main comparison and its wording, 800
+  attempts, seeded draw of 36 disagreements, no repeatability run).
+- Code: `judge_validation.py`, `scripts/g7_test_run.py`, `scripts/g7_report.py`. Checked on hand-made items
+  and by a rehearsal on the stored G6 dev run, which gives the G6 numbers again (41, 36, 39 and 44 of 64).
+- Written before any test call and before any GPT-4 verdict on test was read.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
@@ -141,6 +148,7 @@ P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/
 | 2026-12-16 | Track B approved: minimal checks + `decide()`, ~400 lines, cut order | ADR-005 |
 | 2026-12-16 | Git initialised locally; frozen items listed | `docs/BACKLOG.md` |
 | 2026-12-25 | Protocol v0.5: published GPT-4 judgments as second judge, frozen prompt, 100 scenarios | `docs/PROTOCOL_v0.5.md` |
+| 2026-12-25 | Protocol v0.6: main comparison, 800-attempt limit, seeded error reading, no repeatability run | `docs/PROTOCOL_v0.6.md` |
 | 2026-12-03 | Python 3.12 via uv, project-local `.venv` | ADR-003 |
 | 2026-12-03 | Track B contract v0.2 + ACME policy v0 approved; judge-only critical findings → ESCALATE (never FAIL alone) | OPERATIONAL_CONTRACT.md |
 | 2026-12-03 | Gate P3-0 closed: evidence = protocol v0.3, frozen split, metrics, dev baselines, Track B contract, 142 tests | this file |

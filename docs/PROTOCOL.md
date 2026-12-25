@@ -5,6 +5,7 @@
   call cap, ties, invalid output, single-vote comparison, self-preference, Track B rule).
 - **Then amended by `docs/PROTOCOL_v0.5.md` (2026-12-25)**, which wins over both: published GPT-4
   judgments as second judge, 384 test calls, frozen prompt.
+- **`docs/PROTOCOL_v0.6.md` (2026-12-25)** adds the details v0.5 left open.
 - Owner of decisions: the user. Claude drafts and implements.
 - Each decision is marked **Approved** (with date) or **Proposed** (pending approval).
 - This protocol must be fully approved and frozen (section 10) before any test-split judge call.

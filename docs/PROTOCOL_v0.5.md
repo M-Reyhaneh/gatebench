@@ -1,6 +1,7 @@
 # Protocol v0.5: shorter design, fixed before any test call
 
 - Date: 2026-12-25. Decisions approved by the user on 2026-12-25.
+- `PROTOCOL_v0.6.md` (same day) adds details left open here; it changes none of these rules.
 - Where this page differs from `PROTOCOL_v0.4.md` or `PROTOCOL.md` (v0.3), this page wins.
   Everything not mentioned here stays as it was.
 - No judge has been called on a test item. For GPT-4 on test, only ids and answer texts were
