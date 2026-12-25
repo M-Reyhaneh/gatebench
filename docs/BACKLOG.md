@@ -24,8 +24,6 @@ expanding the current stage.
   tokens; consider sending a thinking budget explicitly.
 - (G3) Add price rows for OpenRouter models (verified, dated) before switching back to it.
 - (G3) Count budget-refused retries in the runner's `attempts_used`.
-- (G4) Exclude the pacing wait from `latency_ms` (today it is inside the timed provider call).
-- (G4) Store `finish_reason` (and the rest of `provider_meta`) in the call record, to tell
-  truncation from other JSON errors.
-- (G4) Decide in G5 how to handle invalid output (17% in the G4 smoke run): limits, max_tokens,
-  or a bounded re-ask; any choice must be frozen before test.
+- (G5) Store the rest of `provider_meta` (served model, upstream provider) in the call record;
+  `finish_reason` was added in G5. Cache hits do not keep `finish_reason`.
+- (G5) The price table needs a verified Groq row before the first gpt-oss call (G6).

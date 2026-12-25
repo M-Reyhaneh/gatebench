@@ -91,6 +91,16 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
   prompt v2); 0 fences; ledger $0.093575 total (Free Tier bills $0).
 - Not verified: the cause of the one truncated JSON (finish_reason not stored).
 
+## Plan stage G5: Protocol v0.4 (2026-12-25, status `review`; the Tutor marks stages done)
+- `docs/PROTOCOL_v0.4.md`: judges, epsilon = 0.10, tie definitions, invalid output, single-vote
+  human comparison, self-preference, Track B thresholds, limitations. ADR-004 amended (free path).
+- Swap-check numbers approved by the user: 13 or more of 128 calls without a valid verdict, or
+  agreement at or below the B1 length baseline (39/64). Either one triggers a question to the user.
+- Small G4 fix: `JudgeCall.finish_reason` and `pacing_wait_ms`; pacing waits no longer count in
+  `latency_ms`. `TRACK_A_GLOBAL_CAP` 700 -> 1600. Tests mock only; 303 passed.
+- No model call was made in G5 and no test item was judged. The single-vote comparison,
+  self-preference and `decide()` code do not exist yet (G7, G8).
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 

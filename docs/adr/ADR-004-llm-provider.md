@@ -38,3 +38,16 @@
   (`LLM_SEND_SEED=false`). Free Tier content may be used by Google to improve its products
   (official pricing page), which is acceptable here because MT-Bench is public data.
 - OpenRouter remains the primary provider for later stages unless the user decides otherwise.
+
+## Amendment (2026-12-25, user decision in plan stage G5)
+- Free path for v0.1: `gemini-3.5-flash-lite` (Gemini free tier) and `openai/gpt-oss-120b` (Groq)
+  are the two judges for dev and test. This departs from "paid models for the frozen test run" and
+  from "strong = one Claude or GPT model". Reason: the project is a portfolio sample with no
+  spending for now.
+- Consequence: claims are limited to how reliable these two free judges are against human votes.
+- Fallback, only after a new user decision: `openai/gpt-6.1-sol` through OpenRouter.
+- Groq docs, read 2026-12-25: the model is listed under production models with no shutdown date;
+  strict `json_schema` output is supported; reasoning effort is low, medium or high (no "off" value
+  is listed for this model); price $0.33 input / $0.71 output per 1M tokens. The rate-limits page
+  shows 10 RPM, 100 RPD, 8K TPM and 200K TPD, but it is unclear whether that row is the free or the
+  developer plan. The limits page of the account decides.

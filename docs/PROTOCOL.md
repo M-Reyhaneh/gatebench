@@ -1,6 +1,8 @@
 # Track A: Judge Validation Protocol (MT-Bench human judgments)
 
 - Version: 0.3 (approved, not yet frozen), 2026-12-03. v0.3 adds metric 13 (paired comparison).
+- **Amended by `docs/PROTOCOL_v0.4.md` (2026-12-25), which wins where the two differ** (judges,
+  call cap, ties, invalid output, single-vote comparison, self-preference, Track B rule).
 - Owner of decisions: the user. Claude drafts and implements.
 - Each decision is marked **Approved** (with date) or **Proposed** (pending approval).
 - This protocol must be fully approved and frozen (section 10) before any test-split judge call.
@@ -71,7 +73,7 @@ These numbers were **Approved 2026-12-03**. Seeds are fixed, and items are sampl
 
 - **Option.** If the speed measured during the dev stage allows, the test subset may be enlarged to 6 per question (3+3, 288 items, 576 calls).
   - This choice must be made **at freeze time, before any test call**, and never after seeing test results.
-- **Hard cap: 700 Track-A calls in total.**
+- **Hard cap: 1,600 Track-A calls in total** (v0.4; it was 700, below the 768 calls of a two-judge test run).
   - Exceeding the cap stops the run and requires approval.
   - Calls retried after an infrastructure error count toward the cap.
 
@@ -118,7 +120,7 @@ The label set is {FIRST, SECOND, TIE}. Each metric states its denominator.
 11. **Verbosity (observational only).**
     - Over non-TIE decisions: P(the longer answer is preferred), computed for the judge and for the humans on the same items.
     - This is an association, not causal evidence. A controlled length manipulation is optional and out of the core scope.
-12. **Cost.** Latency per call (live and cached are reported separately), prompt and completion tokens when the runtime reports them (otherwise `unavailable`), retries, failures, and external spend in USD (expected 0).
+12. **Cost.** Latency per call (live and cached are reported separately), prompt and completion tokens when the runtime reports them (otherwise `unavailable`), retries, failures, and external spend in USD (from the cost ledger).
 
 13. **Paired comparison (Approved 2026-12-03, v0.3).** For judge vs each baseline, and for J2 vs J1:
     - Compute the difference in effective agreement and in macro-F1 on the *same* items.
@@ -140,7 +142,7 @@ A self-reported confidence field, if one exists, is never treated as a probabili
 - **Contamination.** MT-Bench has been public since 2023 and likely appears in the judge model's training data.
 - **Distribution shift.** MT-Bench is open-ended general chat from 2023-era models, not e-commerce support.
 - **Annotation.** Annotators are graduate students and authors, mostly one or two votes per item. The 0.655 raw human-human agreement bounds how well any judge can agree.
-- **Small model.** The CPU-only 4B judge is not a frontier model, so results describe this judge only.
+- **Judges.** Results describe only the judges named in v0.4 (the local 4B judge was frozen in G1).
 - **Shared models across splits** (section 4).
 
 ## 10. Freeze checklist (before any test call)

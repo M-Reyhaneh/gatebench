@@ -80,7 +80,11 @@ This is a pure function of the evaluation results. The first matching rule wins.
 
 Every decision lists the rule that fired and the case ids behind it.
 
-**Threshold names (values TBD from dev evidence, then approved and frozen):** `min_coverage`, `max_major_regression`, `max_inconsistency_rate`, `max_pref_regression`. Proposed starting points for discussion only: 0.95, 0, 0.20, 0.30.
+**Update 2026-12-25:** the values 0.95, 0, 0.20 and 0.30 are approved and fixed in
+`docs/PROTOCOL_v0.4.md` section 7, which also replaces rule 7 with a non-inferiority check
+(epsilon = 0.10).
+
+**Threshold names (original v0.2 text: values TBD from dev evidence, then approved and frozen):** `min_coverage`, `max_major_regression`, `max_inconsistency_rate`, `max_pref_regression`. Proposed starting points for discussion only: 0.95, 0, 0.20, 0.30.
 
 ## 7. Dataset plan (Proposed)
 - **v0: about 20 cases** in **case families** (variants of one scenario). Each case has a baseline and a candidate response with labels.
