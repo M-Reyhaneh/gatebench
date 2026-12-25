@@ -3,8 +3,7 @@
 Design notes
 ------------
 - Field order is findings -> evidence -> justification -> preference, so the model states
-  brief reasons before deciding. Lengths are small on purpose: on CPU, output tokens dominate
-  latency.
+  brief reasons before deciding. Lengths are small on purpose to keep output tokens low.
 - Every field is required (evidence may be an empty list). This keeps the JSON schema
   simple for grammar-constrained decoding.
 - There is no confidence field. Self-reported confidence is not a calibrated probability.
@@ -25,11 +24,13 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from gatebench.contracts import JudgeOutcome, OutcomeStatus, Preference
 
-VERDICT_SCHEMA_VERSION = "verdict-v1"
+VERDICT_SCHEMA_VERSION = "verdict-v2"  # v2 (G6): higher text limits, same fields
 MAX_RAW_VERDICT_CHARS = 8_000
-MAX_NOTE_CHARS = 160
-MAX_QUOTE_CHARS = 160
-MAX_JUSTIFICATION_CHARS = 300
+# Twice the lengths the prompt asks for: a slightly long text is not a wrong verdict (G4: 11 of 12
+# invalid outputs broke only a length limit).
+MAX_NOTE_CHARS = 320
+MAX_QUOTE_CHARS = 320
+MAX_JUSTIFICATION_CHARS = 600
 MAX_EVIDENCE = 3
 
 

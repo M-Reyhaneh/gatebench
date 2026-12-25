@@ -1,7 +1,8 @@
 """MT-Bench human judgments: pinned download, validation and normalization.
 
 Source: https://huggingface.co/datasets/lmsys/mt_bench_human_judgments (CC-BY-4.0).
-Only the `human` split is used as ground truth; the `gpt4_pair` split is never loaded.
+Only the `human` split is used as ground truth. The `gpt4_pair` split is a second judge, never a
+label (protocol v0.5); it is read by `gatebench.data.gpt4_pair`.
 
 Label convention
 ----------------
@@ -32,9 +33,9 @@ DATASET_REPO = "lmsys/mt_bench_human_judgments"
 DATASET_REVISION = "f7d2896d2cc5d80f8b55c2bbc722613555233c25"
 DATASET_LICENSE = "cc-by-4.0"
 HUMAN_FILE = "data/human-00000-of-00001-25f4910818759289.parquet"
-HUMAN_URL = (
-    f"https://huggingface.co/datasets/{DATASET_REPO}/resolve/{DATASET_REVISION}/{HUMAN_FILE}"
-)
+GPT4_PAIR_FILE = "data/gpt4_pair-00000-of-00001-c0b431264a82ddc0.parquet"
+_BASE_URL = f"https://huggingface.co/datasets/{DATASET_REPO}/resolve/{DATASET_REVISION}"
+HUMAN_URL = f"{_BASE_URL}/{HUMAN_FILE}"
 MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024  # expected ~1 MB; hard cap guards against surprises
 DOWNLOAD_TIMEOUT_S = 60.0
 EXPECTED_COLUMNS = (
@@ -167,23 +168,25 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download_human_split(
+def download_split(
     dest: Path,
     *,
+    file: str = HUMAN_FILE,
     expected_sha256: str | None = None,
     client: httpx.Client | None = None,
     max_bytes: int = MAX_DOWNLOAD_BYTES,
 ) -> Provenance:
-    """Download the pinned `human` parquet to `dest` atomically and return its provenance.
+    """Download one pinned dataset file to `dest` atomically and return its provenance.
 
     If `expected_sha256` is given, a mismatch raises and leaves no file at `dest`.
     """
+    url = f"{_BASE_URL}/{file}"
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
     owns_client = client is None
     client = client or httpx.Client(timeout=DOWNLOAD_TIMEOUT_S, follow_redirects=True)
     try:
-        with client.stream("GET", HUMAN_URL) as resp:
+        with client.stream("GET", url) as resp:
             resp.raise_for_status()
             size = 0
             with tmp.open("wb") as fh:
@@ -205,8 +208,8 @@ def download_human_split(
         dataset=DATASET_REPO,
         revision=DATASET_REVISION,
         license=DATASET_LICENSE,
-        file=HUMAN_FILE,
-        url=HUMAN_URL,
+        file=file,
+        url=url,
         sha256=digest,
         size_bytes=size,
         retrieved_at=datetime.now(UTC).isoformat(timespec="seconds"),

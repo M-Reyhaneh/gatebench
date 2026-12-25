@@ -10,7 +10,7 @@ from gatebench.data import mtbench
 from gatebench.data.mtbench import (
     CanonicalLabel,
     IngestionError,
-    download_human_split,
+    download_split,
     load_raw,
     normalize,
     normalize_frame,
@@ -238,7 +238,7 @@ def test_download_uses_pinned_revision_and_records_provenance(tmp_path):
     body = b"parquet-bytes"
     seen: list[str] = []
     dest = tmp_path / "raw" / "human.parquet"
-    prov = download_human_split(dest, client=mock_client(body, seen=seen))
+    prov = download_split(dest, client=mock_client(body, seen=seen))
     assert seen == [mtbench.HUMAN_URL]
     assert mtbench.DATASET_REVISION in seen[0]
     assert dest.read_bytes() == body
@@ -247,10 +247,19 @@ def test_download_uses_pinned_revision_and_records_provenance(tmp_path):
     assert prov.license == "cc-by-4.0"
 
 
+def test_download_gpt4_pair_uses_the_same_pinned_revision(tmp_path):
+    seen: list[str] = []
+    prov = download_split(
+        tmp_path / "g.parquet", file=mtbench.GPT4_PAIR_FILE, client=mock_client(b"x", seen=seen)
+    )
+    assert seen == [prov.url]
+    assert mtbench.DATASET_REVISION in prov.url and prov.file == mtbench.GPT4_PAIR_FILE
+
+
 def test_download_sha_mismatch_leaves_no_file(tmp_path):
     dest = tmp_path / "human.parquet"
     with pytest.raises(IngestionError, match="sha256 mismatch"):
-        download_human_split(dest, expected_sha256="0" * 64, client=mock_client(b"tampered"))
+        download_split(dest, expected_sha256="0" * 64, client=mock_client(b"tampered"))
     assert not dest.exists()
     assert not list(tmp_path.iterdir())
 
@@ -258,12 +267,12 @@ def test_download_sha_mismatch_leaves_no_file(tmp_path):
 def test_download_size_cap(tmp_path):
     dest = tmp_path / "human.parquet"
     with pytest.raises(IngestionError, match="cap"):
-        download_human_split(dest, client=mock_client(b"x" * 100), max_bytes=10)
+        download_split(dest, client=mock_client(b"x" * 100), max_bytes=10)
     assert not dest.exists()
 
 
 def test_download_http_error(tmp_path):
     dest = tmp_path / "human.parquet"
     with pytest.raises(httpx.HTTPStatusError):
-        download_human_split(dest, client=mock_client(b"", status=404))
+        download_split(dest, client=mock_client(b"", status=404))
     assert not dest.exists()

@@ -9,6 +9,7 @@ from gatebench.judges.fake import FakeJudge, FakeStep, verdict_text
 from gatebench.judges.prompts import (
     MAX_RENDERED_CHARS,
     PROMPT_VERSION,
+    PROMPT_VERSIONS,
     load_template,
     neutralise,
     render_item,
@@ -267,3 +268,15 @@ def test_always_fake_is_position_biased():
         for o in (1, 2)
     ]
     assert labels == ["FIRST", "SECOND"]  # flips with order: maximal position bias
+
+
+def test_frozen_prompt_is_the_default_and_unchanged():
+    frozen = "a8e9e8747c61ba41930a5986ef9a068a8e0d1f442e52e7170aa87e3454aebcbd"  # protocol v0.5
+    assert (TEMPLATE.version, TEMPLATE.sha256) == ("mtbench-pairwise-v2", frozen)
+
+
+def test_every_prompt_version_loads_and_unknown_is_refused():
+    templates = [load_template(version=v) for v in PROMPT_VERSIONS]
+    assert len({t.sha256 for t in templates}) == len(PROMPT_VERSIONS)
+    with pytest.raises(ValueError, match="unknown prompt version"):
+        load_template(version="mtbench-pairwise-v99")

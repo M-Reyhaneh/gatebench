@@ -77,7 +77,7 @@ BASE_KEY = cache_key(INFO, request())
         (replace(INFO, runtime="r2"), request()),
         (INFO, request(prompt_version="v2")),
         (INFO, request(prompt_sha256="0" * 64)),
-        (INFO, request(schema_version="verdict-v2")),
+        (INFO, request(schema_version="other-schema")),
         (INFO, request(json_schema={"type": "object"})),
         (INFO, request(settings=GenerationSettings(temperature=0.7))),
         (INFO, request(settings=GenerationSettings(seed=1))),

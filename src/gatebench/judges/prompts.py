@@ -15,8 +15,12 @@ from importlib import resources
 from gatebench.contracts import Preference
 from gatebench.data.mtbench import Message, judged_answer
 
-PROMPT_VERSION = "mtbench-pairwise-v2"  # v2 (G4): states the verdict length limits in numbers
-_TEMPLATE_FILE = "mtbench_pairwise_v2.txt"
+PROMPT_VERSION = "mtbench-pairwise-v2"  # default
+_TEMPLATE_FILES = {
+    "mtbench-pairwise-v2": "mtbench_pairwise_v2.txt",  # G4: states the length limits in numbers
+    "mtbench-pairwise-v3": "mtbench_pairwise_v3.txt",  # G6: when to choose TIE
+}
+PROMPT_VERSIONS = tuple(_TEMPLATE_FILES)
 MAX_RENDERED_CHARS = 32_000
 
 _SECTION = re.compile(r"^@@ (SYSTEM|USER_TURN1|USER_TURN2) @@\n", re.MULTILINE)
@@ -35,9 +39,10 @@ class PromptTemplate:
 
 def load_template(text: str | None = None, version: str = PROMPT_VERSION) -> PromptTemplate:
     if text is None:
-        text = (resources.files("gatebench.judges") / "templates" / _TEMPLATE_FILE).read_text(
-            encoding="utf-8"
-        )
+        if version not in _TEMPLATE_FILES:
+            raise ValueError(f"unknown prompt version {version!r}")
+        path = resources.files("gatebench.judges") / "templates" / _TEMPLATE_FILES[version]
+        text = path.read_text(encoding="utf-8")
     parts = _SECTION.split(text)
     sections = dict(zip(parts[1::2], parts[2::2], strict=True))
     if set(sections) != {"SYSTEM", "USER_TURN1", "USER_TURN2"}:

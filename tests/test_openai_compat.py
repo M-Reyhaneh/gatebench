@@ -93,7 +93,7 @@ def test_request_url_headers_and_body():
     assert body["messages"][0] == {"role": "system", "content": "sys"}
     assert (body["temperature"], body["max_tokens"], body["top_p"], body["seed"]) == (
         0.0,
-        400,
+        1024,
         1.0,
         20261203,
     )

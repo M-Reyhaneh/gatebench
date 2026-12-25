@@ -20,7 +20,7 @@ from gatebench.env import load_env, provider_settings
 from gatebench.evaluation import SealedSplitError, build_records
 from gatebench.judges.fake import FakeJudge
 from gatebench.judges.openai_compat import OpenAICompatibleJudge
-from gatebench.judges.prompts import load_template
+from gatebench.judges.prompts import PROMPT_VERSION, PROMPT_VERSIONS, load_template
 from gatebench.judges.verdict import VERDICT_SCHEMA_VERSION
 from gatebench.pricing import NANO_PER_USD
 from gatebench.run_report import FAKE_BANNER, LIVE_BANNER, summarize_run
@@ -30,6 +30,8 @@ from gatebench.split import item_id
 
 RAW_PATH = Path("data/raw/mtbench/human.parquet")
 MANIFEST_PATH = Path("data/manifests/mtbench_human.json")
+GPT4_PATH = Path("data/raw/mtbench/gpt4_pair.parquet")
+GPT4_MANIFEST_PATH = Path("data/manifests/mtbench_gpt4_pair.json")
 CATEGORIES_PATH = Path("data/manifests/mtbench_categories.json")
 SPLIT_PATH = Path("data/manifests/mtbench_split.json")
 RUNS_DIR = Path("runs")
@@ -44,19 +46,29 @@ def _read_manifest() -> dict | None:
     return json.loads(MANIFEST_PATH.read_text(encoding="utf-8")) if MANIFEST_PATH.exists() else None
 
 
-def cmd_fetch_mtbench(args: argparse.Namespace) -> int:
-    manifest = _read_manifest()
+def _fetch(raw: Path, manifest_path: Path, file: str) -> int:
+    manifest = (
+        json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else None
+    )
     expected = manifest["sha256"] if manifest else None
-    if RAW_PATH.exists() and expected and mtbench.sha256_file(RAW_PATH) == expected:
-        print(f"Already present and verified: {RAW_PATH} sha256={expected}")
+    if raw.exists() and expected and mtbench.sha256_file(raw) == expected:
+        print(f"Already present and verified: {raw} sha256={expected}")
         return 0
-    prov = mtbench.download_human_split(RAW_PATH, expected_sha256=expected)
+    prov = mtbench.download_split(raw, file=file, expected_sha256=expected)
     if manifest is None:
-        MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-        MANIFEST_PATH.write_text(prov.to_json(), encoding="utf-8")
-        print(f"Recorded new manifest {MANIFEST_PATH} (first download; review and keep it).")
-    print(f"Downloaded {RAW_PATH} ({prov.size_bytes} bytes) sha256={prov.sha256}")
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(prov.to_json(), encoding="utf-8")
+        print(f"Recorded new manifest {manifest_path} (first download; review and keep it).")
+    print(f"Downloaded {raw} ({prov.size_bytes} bytes) sha256={prov.sha256}")
     return 0
+
+
+def cmd_fetch_mtbench(args: argparse.Namespace) -> int:
+    return _fetch(RAW_PATH, MANIFEST_PATH, mtbench.HUMAN_FILE)
+
+
+def cmd_fetch_gpt4_pair(args: argparse.Namespace) -> int:
+    return _fetch(GPT4_PATH, GPT4_MANIFEST_PATH, mtbench.GPT4_PAIR_FILE)
 
 
 def cmd_profile_mtbench(args: argparse.Namespace) -> int:
@@ -180,7 +192,7 @@ def cmd_judge_run(args: argparse.Namespace) -> int:
         keep = {it.item_id for it in items}
         records = [r for r in records if item_id(r.key) in keep]
     labels = {item_id(r.key): r.label for r in records}
-    template = load_template()
+    template = load_template(version=args.prompt_version)
     stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%S}"
     if args.live:
         mode = "live"
@@ -263,6 +275,9 @@ def build_parser() -> argparse.ArgumentParser:
     data_sub.add_parser("fetch-mtbench", help="download pinned MT-Bench human split").set_defaults(
         func=cmd_fetch_mtbench
     )
+    data_sub.add_parser(
+        "fetch-gpt4-pair", help="download pinned published GPT-4 judgments (second judge)"
+    ).set_defaults(func=cmd_fetch_gpt4_pair)
     data_sub.add_parser("profile-mtbench", help="validate and profile MT-Bench").set_defaults(
         func=cmd_profile_mtbench
     )
@@ -284,6 +299,7 @@ def build_parser() -> argparse.ArgumentParser:
     jr.add_argument(
         "--min-interval-s", type=float, default=0.0, help="live: seconds between request starts"
     )
+    jr.add_argument("--prompt-version", choices=PROMPT_VERSIONS, default=PROMPT_VERSION)
     jr.add_argument("--run-id")
     jr.add_argument("--cap", type=int, default=200)
     jr.add_argument("--orders", default="1,2")

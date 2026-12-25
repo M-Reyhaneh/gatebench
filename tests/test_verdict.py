@@ -6,6 +6,9 @@ import pytest
 
 from gatebench.contracts import OutcomeStatus, Preference
 from gatebench.judges.verdict import (
+    MAX_JUSTIFICATION_CHARS,
+    MAX_NOTE_CHARS,
+    MAX_QUOTE_CHARS,
     MAX_RAW_VERDICT_CHARS,
     JudgeVerdict,
     parse_verdict,
@@ -52,6 +55,18 @@ def test_outer_whitespace_tolerated():
     assert p.outcome.status is OutcomeStatus.OK
 
 
+def test_texts_at_the_length_limits_are_valid():
+    findings = [{**f, "note": "n" * MAX_NOTE_CHARS} for f in verdict()["findings"]]
+    p = parse(
+        verdict(
+            findings=findings,
+            evidence=[{"answer": "A", "quote": "q" * MAX_QUOTE_CHARS}],
+            justification="j" * MAX_JUSTIFICATION_CHARS,
+        )
+    )
+    assert p.outcome.status is OutcomeStatus.OK
+
+
 def test_round_trip_from_model_instance():
     v = JudgeVerdict.model_validate(verdict())
     assert parse(v.model_dump_json()).verdict == v
@@ -77,7 +92,7 @@ def test_round_trip_from_model_instance():
         (json.dumps({**verdict(), "confidence": 0.99}), "schema"),
         (json.dumps(verdict(findings=verdict()["findings"][:2])), "schema"),
         (json.dumps(verdict(findings=[verdict()["findings"][0]] * 3)), "schema"),  # duplicates
-        (json.dumps(verdict(justification="x" * 301)), "schema"),
+        (json.dumps(verdict(justification="x" * (MAX_JUSTIFICATION_CHARS + 1))), "schema"),
         (json.dumps(verdict(evidence=[{"answer": "C", "quote": "x"}])), "schema"),
         (json.dumps(verdict(evidence=[{"answer": "A", "quote": "Paris"}] * 4)), "schema"),
         (" " * (MAX_RAW_VERDICT_CHARS + 1), "oversized"),

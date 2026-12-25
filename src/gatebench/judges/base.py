@@ -29,7 +29,7 @@ MAX_RETRY_AFTER_S = 60.0
 class GenerationSettings:
     temperature: float = 0.0
     seed: int = 20261203
-    max_tokens: int = 400
+    max_tokens: int = 1024  # was 400 until G6; one G4 output looked truncated
     top_p: float = 1.0
 
     def to_dict(self) -> dict:
