@@ -51,3 +51,7 @@
   is listed for this model); price $0.33 input / $0.71 output per 1M tokens. The rate-limits page
   shows 10 RPM, 100 RPD, 8K TPM and 200K TPD, but it is unclear whether that row is the free or the
   developer plan. The limits page of the account decides.
+
+## Amendment (2026-12-25, user decision in plan stage G6)
+- The published GPT-4 judgments in the MT-Bench dataset replace `gpt-oss-120b` as the second judge. No
+  Groq account is needed and the paid fallback no longer applies. See `docs/PROTOCOL_v0.5.md`.

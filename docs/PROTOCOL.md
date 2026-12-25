@@ -3,6 +3,8 @@
 - Version: 0.3 (approved, not yet frozen), 2026-12-03. v0.3 adds metric 13 (paired comparison).
 - **Amended by `docs/PROTOCOL_v0.4.md` (2026-12-25), which wins where the two differ** (judges,
   call cap, ties, invalid output, single-vote comparison, self-preference, Track B rule).
+- **Then amended by `docs/PROTOCOL_v0.5.md` (2026-12-25)**, which wins over both: published GPT-4
+  judgments as second judge, 384 test calls, frozen prompt.
 - Owner of decisions: the user. Claude drafts and implements.
 - Each decision is marked **Approved** (with date) or **Proposed** (pending approval).
 - This protocol must be fully approved and frozen (section 10) before any test-split judge call.
@@ -18,7 +20,7 @@ MT-Bench agreement does **not** establish judge reliability for customer-support
 | `lmsys/mt_bench_human_judgments`, split `human` | revision `f7d2896d…`, file sha256 `4877bc46…` (`data/manifests/mtbench_human.json`) | CC-BY-4.0 | Ground truth |
 | FastChat `mt_bench/question.jsonl` | commit `b494d0c6…`, sha256 `119565ad…` (`data/manifests/mtbench_categories.json`) | Apache-2.0 | Question→category mapping only |
 
-- Excluded: the `gpt4_pair` split, all GPT-4 judgments, and FastChat's GPT-4 reference answers. Model-generated judgments never enter ground truth.
+- Excluded from ground truth: the `gpt4_pair` split (a second judge since v0.5), all GPT-4 judgments, and FastChat's GPT-4 reference answers. Model-generated judgments never enter ground truth.
 - Verified on 2026-12-03: 3,355 rows; 80 questions (ids 81–160); 8 categories × 10 contiguous ids. All 80 question texts match the dataset's user turns exactly. Answer text is identical for every (question, model). Full profile: `reports/mtbench_profile.md`.
 
 ## 2. Units and labels

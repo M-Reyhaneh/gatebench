@@ -82,7 +82,8 @@ Every decision lists the rule that fired and the case ids behind it.
 
 **Update 2026-12-25:** the values 0.95, 0, 0.20 and 0.30 are approved and fixed in
 `docs/PROTOCOL_v0.4.md` section 7, which also replaces rule 7 with a non-inferiority check
-(epsilon = 0.10).
+(epsilon = 0.10). `docs/PROTOCOL_v0.5.md` section 5 then changes rule 3 from FAIL to ESCALATE and
+adds a minimum of 36 scenarios for PASS.
 
 **Threshold names (original v0.2 text: values TBD from dev evidence, then approved and frozen):** `min_coverage`, `max_major_regression`, `max_inconsistency_rate`, `max_pref_regression`. Proposed starting points for discussion only: 0.95, 0, 0.20, 0.30.
 

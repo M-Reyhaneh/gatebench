@@ -115,6 +115,19 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - Open for protocol v0.5 (G6, user decision): number of scenarios; rule 3 FAIL or ESCALATE; minimum
   of 36 scenarios and the exact limit printed next to a zero-width CI.
 
+## Plan stage G6: protocol v0.5 and the judge prompt (2026-12-25, status `review`; the Tutor marks stages done)
+- User decisions (2026-12-25): published GPT-4 judgments as second judge; one 650 KB download; prompt
+  chosen by dev agreement, version 1 on a tie, errors read for half of the questions only; stop before G7 at
+  13 invalid outputs or agreement not above 39/64; minimum 36 scenarios; exact limit next to a zero-width CI.
+- `docs/PROTOCOL_v0.5.md`; second-judge file pinned in `data/manifests/mtbench_gpt4_pair.json`;
+  `data/gpt4_pair.py` (test verdicts sealed); `gatebench data fetch-gpt4-pair`; `--prompt-version`.
+- Text limits 320 / 320 / 600 (`verdict-v2`), `max_tokens` 1024.
+- REAL runs, dev only: `mtbench-pairwise-v2` 41/64, `mtbench-pairwise-v3` 39/64, no detectable difference.
+  Version `mtbench-pairwise-v2` is frozen. Invalid outputs 4/128. Report: `docs/ERROR_ANALYSIS_G6.md`.
+- Gemini does not beat the model-strength baseline (44/64) on dev; G7 measures it on 192 test items.
+- No test item was judged and no GPT-4 verdict on test was shown or scored. Protocol v0.5 must be
+  committed before G7.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
@@ -127,6 +140,7 @@ P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/
 | 2026-12-16 | Remote OpenAI-compatible provider (OpenRouter; Groq/GitHub Models fallback), $15 cap | ADR-004 |
 | 2026-12-16 | Track B approved: minimal checks + `decide()`, ~400 lines, cut order | ADR-005 |
 | 2026-12-16 | Git initialised locally; frozen items listed | `docs/BACKLOG.md` |
+| 2026-12-25 | Protocol v0.5: published GPT-4 judgments as second judge, frozen prompt, 100 scenarios | `docs/PROTOCOL_v0.5.md` |
 | 2026-12-03 | Python 3.12 via uv, project-local `.venv` | ADR-003 |
 | 2026-12-03 | Track B contract v0.2 + ACME policy v0 approved; judge-only critical findings → ESCALATE (never FAIL alone) | OPERATIONAL_CONTRACT.md |
 | 2026-12-03 | Gate P3-0 closed: evidence = protocol v0.3, frozen split, metrics, dev baselines, Track B contract, 142 tests | this file |

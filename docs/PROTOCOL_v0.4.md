@@ -1,6 +1,7 @@
 # Protocol v0.4: analysis decisions fixed before any test call
 
 - Date: 2026-12-25. All decisions on this page were approved by the user on 2026-12-25.
+- **Amended by `PROTOCOL_v0.5.md` (2026-12-25), which wins where the two differ.**
 - Where this page and `PROTOCOL.md` (v0.3) differ, this page wins. Data, labels, split, subsets,
   baselines and metric definitions stay as in v0.3.
 - No judge has been called on a test item. After the first test call nothing here may change; a

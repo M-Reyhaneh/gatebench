@@ -1,0 +1,131 @@
+{
+  "read_questions": [
+    82,
+    85,
+    92,
+    96,
+    101,
+    103,
+    113,
+    116,
+    123,
+    127,
+    131,
+    134,
+    142,
+    145,
+    151,
+    159
+  ],
+  "human": {
+    "FIRST": 25,
+    "SECOND": 26,
+    "TIE": 13
+  },
+  "systems": {
+    "mtbench-pairwise-v2": {
+      "run_id": "g6-dev64-v2",
+      "prompt_sha256": "a8e9e8747c61ba41930a5986ef9a068a8e0d1f442e52e7170aa87e3454aebcbd",
+      "valid": 124,
+      "calls": 128,
+      "swap_consistency": [
+        55,
+        61
+      ],
+      "first_slot": [
+        66,
+        121
+      ],
+      "unverified_quotes": 7,
+      "sensitivity1": 44,
+      "all": [
+        41,
+        64
+      ],
+      "read": [
+        19,
+        32
+      ],
+      "unread": [
+        22,
+        32
+      ],
+      "kappa_covered": 0.5700725851479621,
+      "no_vote": 9,
+      "labels": {
+        "FIRST": 30,
+        "None": 9,
+        "SECOND": 24,
+        "TIE": 1
+      }
+    },
+    "mtbench-pairwise-v3": {
+      "run_id": "g6-dev64-v3",
+      "prompt_sha256": "9dd94990d54f2416ef0961460961888e3dcd7427a69c6479c76801327a823c9a",
+      "valid": 126,
+      "calls": 128,
+      "swap_consistency": [
+        52,
+        62
+      ],
+      "first_slot": [
+        67,
+        120
+      ],
+      "unverified_quotes": 10,
+      "sensitivity1": 43,
+      "all": [
+        39,
+        64
+      ],
+      "read": [
+        19,
+        32
+      ],
+      "unread": [
+        20,
+        32
+      ],
+      "kappa_covered": 0.5737704918032787,
+      "no_vote": 12,
+      "labels": {
+        "FIRST": 30,
+        "None": 12,
+        "SECOND": 20,
+        "TIE": 2
+      }
+    },
+    "published GPT-4": {
+      "sensitivity1": 42,
+      "all": [
+        36,
+        64
+      ],
+      "read": [
+        17,
+        32
+      ],
+      "unread": [
+        19,
+        32
+      ],
+      "kappa_covered": 0.5077220077220078,
+      "no_vote": 13,
+      "labels": {
+        "SECOND": 21,
+        "FIRST": 25,
+        "None": 13,
+        "TIE": 5
+      }
+    }
+  },
+  "paired_difference": {
+    "point": -0.03125,
+    "ci95": [
+      -0.09375,
+      0.03125
+    ],
+    "gained": 1,
+    "lost": 3
+  }
+}

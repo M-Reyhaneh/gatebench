@@ -27,5 +27,7 @@ expanding the current stage.
 - (G5) Store the rest of `provider_meta` (served model, upstream provider) in the call record;
   `finish_reason` was added in G5. Cache hits do not keep `finish_reason`.
 - (G5) The price table needs a verified Groq row before the first gpt-oss call (G6).
+- (G6) Give the judge a reference answer or a calculator for math questions (it accepted a wrong
+  answer on dev).
 - (G9) Simulate judge errors that are shared inside a family, and other family sizes.
 - (G9) Compare the percentile bootstrap with an interval suited to few families.

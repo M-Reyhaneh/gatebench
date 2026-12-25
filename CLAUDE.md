@@ -17,6 +17,17 @@ speculative abstractions.
 - Small reviewable diffs. Explain decisions before coding.
 - Talk to the user in Persian; code, docs and commits in English.
 
+## Priorities and validity (added 2026-12-25)
+- Purpose: a portfolio project that shows I can validate an LLM judge and catch regressions under
+  uncertainty. Work that does not strengthen this or finish v0.1 goes to `docs/BACKLOG.md`.
+- Stop and tell the user if one of these is at risk:
+  - Track A results do not transfer to Track B, which needs deterministic checks or its own human labels.
+  - Freeze prompt, epsilon, metrics and tie rules in git before test. Run test once. Never tune a
+    threshold to get the expected verdict.
+  - The independent unit is the question or scenario family, not the vote or the repeat.
+  - Zero observed differences is not zero uncertainty. Report critical violations apart from averages.
+- Before any paid run: state call count, worst-case cost and purpose, then wait for approval.
+
 ## Project constraints (kept from the earlier CLAUDE.md)
 - Read `P3_JUDGE_GATED_PIPELINE_BRIEF.md`, `docs/PROGRESS.md`, `docs/PROTOCOL.md` (Track A),
   `docs/OPERATIONAL_CONTRACT.md` (Track B) and `docs/adr/`. Do not assume planned features exist.
