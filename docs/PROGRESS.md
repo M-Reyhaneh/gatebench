@@ -137,6 +137,11 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
   detectable difference; model-strength baseline 134/192, not beaten.
 - 36 disagreements read and coded by Claude; not yet checked by a second reader.
 
+## Phase G7.1 and G7.2: diagnostics and improvement study (added by the user, 2026-12-26; not in plan v2)
+- G7.1 done, exploratory, stored predictions only: `docs/DIAGNOSTICS_G7.1.md`, `reports/g71_diagnostics.*`.
+  The G7 report files are unchanged.
+- G7.2 is a design only (`docs/DESIGN_G7.2.md`). No call made; it waits for the user's approval.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 

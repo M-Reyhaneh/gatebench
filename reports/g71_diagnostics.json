@@ -1,0 +1,3257 @@
+{
+  "test": {
+    "run_id": "g7-test-primary",
+    "n_items": 192,
+    "n_questions": 48,
+    "by_category": {
+      "Gemini 3.5 Flash-Lite": {
+        "coding": {
+          "questions": 6,
+          "human_labels": {
+            "FIRST": 14,
+            "SECOND": 8,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 18,
+            "denominator": 24,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 18,
+            "denominator": 22,
+            "point": 0.8181818181818182,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5452991452991452,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "extraction": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 10,
+            "SECOND": 7
+          },
+          "effective_agreement": {
+            "numerator": 15,
+            "denominator": 24,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 15,
+            "denominator": 19,
+            "point": 0.7894736842105263,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.591812865497076,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 11,
+            "FIRST": 12,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 19,
+            "denominator": 23,
+            "point": 0.8260869565217391,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5487179487179487,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "math": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 9,
+            "SECOND": 8
+          },
+          "effective_agreement": {
+            "numerator": 14,
+            "denominator": 24,
+            "point": 0.5833333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 14,
+            "denominator": 17,
+            "point": 0.8235294117647058,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.7333333333333334,
+          "macro_f1_zeroed_classes": []
+        },
+        "reasoning": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 14,
+            "FIRST": 5,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 10,
+            "denominator": 24,
+            "point": 0.4166666666666667,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 10,
+            "denominator": 19,
+            "point": 0.5263157894736842,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4952380952380952,
+          "macro_f1_zeroed_classes": []
+        },
+        "roleplay": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 14,
+            "TIE": 2,
+            "FIRST": 8
+          },
+          "effective_agreement": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 19,
+            "denominator": 21,
+            "point": 0.9047619047619048,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6188034188034188,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "stem": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 15,
+            "FIRST": 7,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 17,
+            "denominator": 23,
+            "point": 0.7391304347826086,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5068990559186638,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "writing": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 2,
+            "SECOND": 9,
+            "FIRST": 13
+          },
+          "effective_agreement": {
+            "numerator": 14,
+            "denominator": 24,
+            "point": 0.5833333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 14,
+            "denominator": 18,
+            "point": 0.7777777777777778,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5421245421245421,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      },
+      "GPT-4 (published, 2023)": {
+        "coding": {
+          "questions": 6,
+          "human_labels": {
+            "FIRST": 14,
+            "SECOND": 8,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 13,
+            "denominator": 24,
+            "point": 0.5416666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 13,
+            "denominator": 17,
+            "point": 0.7647058823529411,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5252525252525252,
+          "macro_f1_zeroed_classes": []
+        },
+        "extraction": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 10,
+            "SECOND": 7
+          },
+          "effective_agreement": {
+            "numerator": 11,
+            "denominator": 24,
+            "point": 0.4583333333333333,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 11,
+            "denominator": 16,
+            "point": 0.6875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5064102564102564,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 11,
+            "FIRST": 12,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 18,
+            "denominator": 24,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 18,
+            "denominator": 22,
+            "point": 0.8181818181818182,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5584795321637427,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "math": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 9,
+            "SECOND": 8
+          },
+          "effective_agreement": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 17,
+            "denominator": 19,
+            "point": 0.8947368421052632,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.8931623931623932,
+          "macro_f1_zeroed_classes": []
+        },
+        "reasoning": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 14,
+            "FIRST": 5,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 10,
+            "denominator": 24,
+            "point": 0.4166666666666667,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 10,
+            "denominator": 17,
+            "point": 0.5882352941176471,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5904761904761905,
+          "macro_f1_zeroed_classes": []
+        },
+        "roleplay": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 14,
+            "TIE": 2,
+            "FIRST": 8
+          },
+          "effective_agreement": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 19,
+            "denominator": 22,
+            "point": 0.8636363636363636,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5862573099415204,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "stem": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 15,
+            "FIRST": 7,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 17,
+            "denominator": 20,
+            "point": 0.85,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5946969696969697,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "writing": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 2,
+            "SECOND": 9,
+            "FIRST": 13
+          },
+          "effective_agreement": {
+            "numerator": 18,
+            "denominator": 24,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 18,
+            "denominator": 22,
+            "point": 0.8181818181818182,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5565217391304348,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      },
+      "B1_length": {
+        "coding": {
+          "questions": 6,
+          "human_labels": {
+            "FIRST": 14,
+            "SECOND": 8,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5957767722473605,
+          "macro_f1_zeroed_classes": []
+        },
+        "extraction": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 10,
+            "SECOND": 7
+          },
+          "effective_agreement": {
+            "numerator": 10,
+            "denominator": 24,
+            "point": 0.4166666666666667,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 10,
+            "denominator": 24,
+            "point": 0.4166666666666667,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4166666666666667,
+          "macro_f1_zeroed_classes": []
+        },
+        "humanities": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 11,
+            "FIRST": 12,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 14,
+            "denominator": 24,
+            "point": 0.5833333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 14,
+            "denominator": 24,
+            "point": 0.5833333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4343434343434343,
+          "macro_f1_zeroed_classes": []
+        },
+        "math": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 9,
+            "SECOND": 8
+          },
+          "effective_agreement": {
+            "numerator": 14,
+            "denominator": 24,
+            "point": 0.5833333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 14,
+            "denominator": 24,
+            "point": 0.5833333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.49122807017543857,
+          "macro_f1_zeroed_classes": []
+        },
+        "reasoning": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 14,
+            "FIRST": 5,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 9,
+            "denominator": 24,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 9,
+            "denominator": 24,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.3638583638583639,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "roleplay": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 14,
+            "TIE": 2,
+            "FIRST": 8
+          },
+          "effective_agreement": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6804761904761905,
+          "macro_f1_zeroed_classes": []
+        },
+        "stem": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 15,
+            "FIRST": 7,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 18,
+            "denominator": 24,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 18,
+            "denominator": 24,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5258620689655172,
+          "macro_f1_zeroed_classes": []
+        },
+        "writing": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 2,
+            "SECOND": 9,
+            "FIRST": 13
+          },
+          "effective_agreement": {
+            "numerator": 13,
+            "denominator": 24,
+            "point": 0.5416666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 13,
+            "denominator": 24,
+            "point": 0.5416666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.49222222222222217,
+          "macro_f1_zeroed_classes": []
+        }
+      },
+      "B2_model_strength": {
+        "coding": {
+          "questions": 6,
+          "human_labels": {
+            "FIRST": 14,
+            "SECOND": 8,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 20,
+            "denominator": 24,
+            "point": 0.8333333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 20,
+            "denominator": 24,
+            "point": 0.8333333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5805555555555556,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "extraction": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 10,
+            "SECOND": 7
+          },
+          "effective_agreement": {
+            "numerator": 15,
+            "denominator": 24,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 15,
+            "denominator": 24,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4830917874396135,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 11,
+            "FIRST": 12,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5382716049382715,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "math": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 7,
+            "FIRST": 9,
+            "SECOND": 8
+          },
+          "effective_agreement": {
+            "numerator": 16,
+            "denominator": 24,
+            "point": 0.6666666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 16,
+            "denominator": 24,
+            "point": 0.6666666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.518341307814992,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "reasoning": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 14,
+            "FIRST": 5,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 8,
+            "denominator": 24,
+            "point": 0.3333333333333333,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 8,
+            "denominator": 24,
+            "point": 0.3333333333333333,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.30952380952380953,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "roleplay": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 14,
+            "TIE": 2,
+            "FIRST": 8
+          },
+          "effective_agreement": {
+            "numerator": 20,
+            "denominator": 24,
+            "point": 0.8333333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 20,
+            "denominator": 24,
+            "point": 0.8333333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5769980506822612,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "stem": {
+          "questions": 6,
+          "human_labels": {
+            "SECOND": 15,
+            "FIRST": 7,
+            "TIE": 2
+          },
+          "effective_agreement": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 19,
+            "denominator": 24,
+            "point": 0.7916666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5388888888888889,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "writing": {
+          "questions": 6,
+          "human_labels": {
+            "TIE": 2,
+            "SECOND": 9,
+            "FIRST": 13
+          },
+          "effective_agreement": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 17,
+            "denominator": 24,
+            "point": 0.7083333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.48412698412698413,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      }
+    },
+    "confusion": {
+      "Gemini 3.5 Flash-Lite": {
+        "FIRST": {
+          "FIRST": 64,
+          "SECOND": 5,
+          "TIE": 1,
+          "INVALID": 0,
+          "ORDER_DISAGREEMENT": 8
+        },
+        "SECOND": {
+          "FIRST": 10,
+          "SECOND": 60,
+          "TIE": 0,
+          "INVALID": 1,
+          "ORDER_DISAGREEMENT": 6
+        },
+        "TIE": {
+          "FIRST": 13,
+          "SECOND": 7,
+          "TIE": 2,
+          "INVALID": 1,
+          "ORDER_DISAGREEMENT": 14
+        }
+      },
+      "GPT-4 (published, 2023)": {
+        "FIRST": {
+          "FIRST": 61,
+          "SECOND": 6,
+          "TIE": 1,
+          "ORDER_DISAGREEMENT": 10
+        },
+        "SECOND": {
+          "FIRST": 6,
+          "SECOND": 53,
+          "TIE": 2,
+          "ORDER_DISAGREEMENT": 16
+        },
+        "TIE": {
+          "FIRST": 10,
+          "SECOND": 7,
+          "TIE": 9,
+          "ORDER_DISAGREEMENT": 11
+        }
+      }
+    },
+    "ties": {
+      "Gemini 3.5 Flash-Lite": {
+        "precision": {
+          "numerator": 2,
+          "denominator": 3,
+          "point": 0.6666666666666666,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "unreliable": true
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 37,
+          "point": 0.05405405405405406,
+          "ci95": [
+            0.0,
+            0.13157894736842105
+          ],
+          "unreliable": false
+        }
+      },
+      "Gemini 3.5 Flash-Lite, order disagreement = TIE": {
+        "precision": {
+          "numerator": 16,
+          "denominator": 31,
+          "point": 0.5161290322580645,
+          "ci95": [
+            0.3103448275862069,
+            0.7096986417657045
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 16,
+          "denominator": 37,
+          "point": 0.43243243243243246,
+          "ci95": [
+            0.25,
+            0.6087221633085895
+          ],
+          "unreliable": false
+        }
+      },
+      "GPT-4 (published, 2023)": {
+        "precision": {
+          "numerator": 9,
+          "denominator": 12,
+          "point": 0.75,
+          "ci95": [
+            0.42857142857142855,
+            1.0
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 9,
+          "denominator": 37,
+          "point": 0.24324324324324326,
+          "ci95": [
+            0.07997368421052632,
+            0.4146456511734928
+          ],
+          "unreliable": false
+        }
+      },
+      "GPT-4 (published, 2023), order disagreement = TIE": {
+        "precision": {
+          "numerator": 20,
+          "denominator": 49,
+          "point": 0.40816326530612246,
+          "ci95": [
+            0.25,
+            0.5686274509803921
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 20,
+          "denominator": 37,
+          "point": 0.5405405405405406,
+          "ci95": [
+            0.3823179271708683,
+            0.6956521739130435
+          ],
+          "unreliable": false
+        }
+      },
+      "B1_length": {
+        "precision": {
+          "numerator": 7,
+          "denominator": 31,
+          "point": 0.22580645161290322,
+          "ci95": [
+            0.047619047619047616,
+            0.3902439024390244
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 7,
+          "denominator": 37,
+          "point": 0.1891891891891892,
+          "ci95": [
+            0.03223286290322581,
+            0.380987394957983
+          ],
+          "unreliable": false
+        }
+      }
+    },
+    "position": {
+      "swap_consistency": {
+        "numerator": 162,
+        "denominator": 190,
+        "point": 0.8526315789473684,
+        "ci95": [
+          0.7905695828407364,
+          0.9057591623036649
+        ],
+        "unreliable": false
+      },
+      "first_slot_preference": {
+        "numerator": 201,
+        "denominator": 368,
+        "point": 0.5461956521739131,
+        "ci95": [
+          0.5193317332367238,
+          0.5760869565217391
+        ],
+        "unreliable": false
+      },
+      "slots_in_order_disagreements": {
+        "A/A": 17,
+        "A/TIE": 2,
+        "B/B": 3,
+        "B/TIE": 1,
+        "TIE/A": 5
+      }
+    },
+    "human_human": {
+      "eligible items of this run": {
+        "items": 78,
+        "point": 0.8982905982905982,
+        "ci95": [
+          0.8461749547920434,
+          0.9451931114551083
+        ],
+        "unreliable": false
+      },
+      "all items of these questions, no-majority items included": {
+        "items": 544,
+        "point": 0.6783876050420168,
+        "ci95": [
+          0.6359724339312823,
+          0.7182927682249977
+        ],
+        "unreliable": false
+      }
+    },
+    "paired": {
+      "GPT-4 (published, 2023)": {
+        "all_items": {
+          "items": 192,
+          "only_first_right": 18,
+          "only_second_right": 15,
+          "effective_agreement": {
+            "point": 0.015625,
+            "ci95": [
+              -0.057291666666666664,
+              0.08854166666666667
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": -0.10978404780781625,
+            "ci95": [
+              -0.20389206818368855,
+              -0.010818585900388058
+            ],
+            "unreliable": false
+          }
+        },
+        "items_with_a_vote": {
+          "items": 162,
+          "only_first_right": 18,
+          "only_second_right": 3,
+          "effective_agreement": {
+            "point": 0.09259259259259259,
+            "ci95": [
+              0.0379687126821113,
+              0.15432098765432098
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": -0.09470288766327817,
+            "ci95": [
+              -0.19090202481428636,
+              -0.016271264901000174
+            ],
+            "unreliable": false
+          }
+        }
+      },
+      "B1_length": {
+        "all_items": {
+          "items": 192,
+          "only_first_right": 33,
+          "only_second_right": 21,
+          "effective_agreement": {
+            "point": 0.0625,
+            "ci95": [
+              -0.010416666666666666,
+              0.140625
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.08743179208769059,
+            "ci95": [
+              -0.01989322492283648,
+              0.19616002840472163
+            ],
+            "unreliable": false
+          }
+        },
+        "items_with_a_vote": {
+          "items": 162,
+          "only_first_right": 33,
+          "only_second_right": 12,
+          "effective_agreement": {
+            "point": 0.12962962962962962,
+            "ci95": [
+              0.05127840909090909,
+              0.20959609443533306
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.05496466604049932,
+            "ci95": [
+              -0.060987582023464104,
+              0.17526773152840333
+            ],
+            "unreliable": false
+          }
+        }
+      },
+      "B2_model_strength": {
+        "all_items": {
+          "items": 192,
+          "only_first_right": 7,
+          "only_second_right": 15,
+          "effective_agreement": {
+            "point": -0.041666666666666664,
+            "ci95": [
+              -0.09375,
+              0.005208333333333333
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.09210979326877944,
+            "ci95": [
+              0.025333067465058673,
+              0.15818876419274483
+            ],
+            "unreliable": false
+          }
+        },
+        "items_with_a_vote": {
+          "items": 162,
+          "only_first_right": 7,
+          "only_second_right": 3,
+          "effective_agreement": {
+            "point": 0.024691358024691357,
+            "ci95": [
+              -0.006211180124223602,
+              0.06134969325153374
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.0678185460961096,
+            "ci95": [
+              0.004400427638955889,
+              0.12985390222552828
+            ],
+            "unreliable": false
+          }
+        }
+      }
+    },
+    "selective": {
+      "coverage": {
+        "numerator": 162,
+        "denominator": 192,
+        "point": 0.84375,
+        "ci95": [
+          0.78125,
+          0.895963541666666
+        ],
+        "unreliable": false
+      },
+      "escalation_rate": {
+        "numerator": 30,
+        "denominator": 192,
+        "point": 0.15625,
+        "ci95": [
+          0.10403645833333335,
+          0.21875
+        ],
+        "unreliable": false
+      },
+      "selective_risk": {
+        "numerator": 36,
+        "denominator": 162,
+        "point": 0.2222222222222222,
+        "ci95": [
+          0.14814814814814814,
+          0.3048780487804878
+        ],
+        "unreliable": false
+      },
+      "single_order_risk": {
+        "numerator": 56,
+        "denominator": 190,
+        "point": 0.29473684210526313,
+        "ci95": [
+          0.2198952879581152,
+          0.3737171052631577
+        ],
+        "unreliable": false
+      },
+      "risk_drop": {
+        "point": 0.07251461988304092,
+        "ci95": [
+          0.03714121077389834,
+          0.11146095396749847
+        ],
+        "unreliable": false
+      },
+      "other_risk_on_kept": {
+        "numerator": 40,
+        "denominator": 162,
+        "point": 0.24691358024691357,
+        "ci95": [
+          0.1728339947089947,
+          0.32903429971416903
+        ],
+        "unreliable": false
+      },
+      "order_disagreements": {
+        "human_labels": {
+          "SECOND": 6,
+          "FIRST": 8,
+          "TIE": 14
+        },
+        "order1_right": {
+          "numerator": 8,
+          "denominator": 28,
+          "point": 0.2857142857142857,
+          "ci95": [
+            0.14285714285714285,
+            0.4444444444444444
+          ],
+          "unreliable": false
+        },
+        "order2_right": {
+          "numerator": 9,
+          "denominator": 28,
+          "point": 0.32142857142857145,
+          "ci95": [
+            0.15994736842105264,
+            0.4857335907335906
+          ],
+          "unreliable": false
+        },
+        "tie_right": {
+          "numerator": 14,
+          "denominator": 28,
+          "point": 0.5,
+          "ci95": [
+            0.28200000000000003,
+            0.7096774193548387
+          ],
+          "unreliable": false
+        }
+      }
+    },
+    "no_vote_items": [
+      {
+        "item": "q84|alpaca-13b|llama-13b|t2",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q87|alpaca-13b|gpt-3.5-turbo|t2",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q87|claude-v1|gpt-4|t1",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q87|gpt-3.5-turbo|vicuna-13b-v1.2|t2",
+        "human": "FIRST",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q89|alpaca-13b|gpt-4|t2",
+        "human": "FIRST",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q90|gpt-4|vicuna-13b-v1.2|t1",
+        "human": "FIRST",
+        "slots": [
+          "TIE",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q91|claude-v1|vicuna-13b-v1.2|t1",
+        "human": "FIRST",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "roleplay"
+      },
+      {
+        "item": "q95|claude-v1|gpt-4|t1",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "roleplay"
+      },
+      {
+        "item": "q99|claude-v1|gpt-3.5-turbo|t2",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "roleplay"
+      },
+      {
+        "item": "q104|llama-13b|vicuna-13b-v1.2|t1",
+        "human": "TIE",
+        "slots": [
+          "B",
+          "TIE"
+        ],
+        "category": "reasoning"
+      },
+      {
+        "item": "q105|alpaca-13b|claude-v1|t2",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "TIE"
+        ],
+        "category": "reasoning"
+      },
+      {
+        "item": "q105|alpaca-13b|gpt-4|t1",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "reasoning"
+      },
+      {
+        "item": "q105|alpaca-13b|llama-13b|t2",
+        "human": "TIE",
+        "slots": [
+          "TIE",
+          "A"
+        ],
+        "category": "reasoning"
+      },
+      {
+        "item": "q106|llama-13b|vicuna-13b-v1.2|t1",
+        "human": "TIE",
+        "slots": [
+          "B",
+          "B"
+        ],
+        "category": "reasoning"
+      },
+      {
+        "item": "q111|alpaca-13b|claude-v1|t1",
+        "human": "TIE",
+        "slots": [
+          "B",
+          "B"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q111|alpaca-13b|vicuna-13b-v1.2|t2",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q112|alpaca-13b|vicuna-13b-v1.2|t2",
+        "human": "SECOND",
+        "slots": [
+          null,
+          "B"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q115|alpaca-13b|llama-13b|t2",
+        "human": "FIRST",
+        "slots": [
+          "TIE",
+          "A"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q115|claude-v1|gpt-4|t2",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q118|alpaca-13b|gpt-3.5-turbo|t2",
+        "human": "TIE",
+        "slots": [
+          null,
+          "A"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q119|gpt-4|vicuna-13b-v1.2|t2",
+        "human": "FIRST",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q122|claude-v1|gpt-3.5-turbo|t1",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "coding"
+      },
+      {
+        "item": "q129|alpaca-13b|vicuna-13b-v1.2|t1",
+        "human": "SECOND",
+        "slots": [
+          "TIE",
+          "A"
+        ],
+        "category": "coding"
+      },
+      {
+        "item": "q132|alpaca-13b|claude-v1|t1",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "extraction"
+      },
+      {
+        "item": "q132|claude-v1|gpt-4|t1",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "TIE"
+        ],
+        "category": "extraction"
+      },
+      {
+        "item": "q132|claude-v1|gpt-4|t2",
+        "human": "FIRST",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "extraction"
+      },
+      {
+        "item": "q135|gpt-3.5-turbo|vicuna-13b-v1.2|t2",
+        "human": "FIRST",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "extraction"
+      },
+      {
+        "item": "q140|claude-v1|gpt-4|t2",
+        "human": "TIE",
+        "slots": [
+          "TIE",
+          "A"
+        ],
+        "category": "extraction"
+      },
+      {
+        "item": "q150|alpaca-13b|vicuna-13b-v1.2|t2",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "stem"
+      },
+      {
+        "item": "q157|gpt-3.5-turbo|llama-13b|t1",
+        "human": "TIE",
+        "slots": [
+          "B",
+          "B"
+        ],
+        "category": "humanities"
+      }
+    ]
+  },
+  "dev": {
+    "run_id": "g6-dev64-v2",
+    "n_items": 64,
+    "n_questions": 32,
+    "by_category": {
+      "Gemini 3.5 Flash-Lite": {
+        "coding": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "TIE": 2,
+            "SECOND": 2
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 5,
+            "point": 0.8,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5555555555555555,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "extraction": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 3,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 7,
+            "point": 0.8571428571428571,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5714285714285714,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 1,
+            "SECOND": 5,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4000000000000001,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "math": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 3,
+            "FIRST": 1
+          },
+          "effective_agreement": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 3,
+            "denominator": 7,
+            "point": 0.42857142857142855,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.38888888888888884,
+          "macro_f1_zeroed_classes": []
+        },
+        "reasoning": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 2,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4444444444444444,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "roleplay": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 4,
+            "FIRST": 4
+          },
+          "effective_agreement": {
+            "numerator": 8,
+            "denominator": 8,
+            "point": 1.0,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 8,
+            "denominator": 8,
+            "point": 1.0,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6666666666666666,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "stem": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 2,
+            "FIRST": 5,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 6,
+            "point": 1.0,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6666666666666666,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "writing": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "SECOND": 3,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 5,
+            "denominator": 6,
+            "point": 0.8333333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5555555555555555,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      },
+      "GPT-4 (published, 2023)": {
+        "coding": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "TIE": 2,
+            "SECOND": 2
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 6,
+            "point": 0.6666666666666666,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5079365079365079,
+          "macro_f1_zeroed_classes": []
+        },
+        "extraction": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 3,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 5,
+            "denominator": 6,
+            "point": 0.8333333333333334,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5523809523809523,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 1,
+            "SECOND": 5,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 5,
+            "denominator": 7,
+            "point": 0.7142857142857143,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.43333333333333335,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "math": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 3,
+            "FIRST": 1
+          },
+          "effective_agreement": {
+            "numerator": 1,
+            "denominator": 8,
+            "point": 0.125,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 1,
+            "denominator": 3,
+            "point": 0.3333333333333333,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.16666666666666666,
+          "macro_f1_zeroed_classes": [
+            "FIRST"
+          ]
+        },
+        "reasoning": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 2,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 7,
+            "point": 0.8571428571428571,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.8666666666666667,
+          "macro_f1_zeroed_classes": []
+        },
+        "roleplay": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 4,
+            "FIRST": 4
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 7,
+            "point": 0.5714285714285714,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.35555555555555557,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "stem": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 2,
+            "FIRST": 5,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 7,
+            "denominator": 8,
+            "point": 0.875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 7,
+            "denominator": 8,
+            "point": 0.875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6363636363636364,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "writing": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "SECOND": 3,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 7,
+            "point": 0.5714285714285714,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.35555555555555557,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      },
+      "B1_length": {
+        "coding": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "TIE": 2,
+            "SECOND": 2
+          },
+          "effective_agreement": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.30158730158730157,
+          "macro_f1_zeroed_classes": []
+        },
+        "extraction": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 3,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.48888888888888893,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 1,
+            "SECOND": 5,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6851851851851851,
+          "macro_f1_zeroed_classes": []
+        },
+        "math": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 3,
+            "FIRST": 1
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.8055555555555555,
+          "macro_f1_zeroed_classes": []
+        },
+        "reasoning": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 2,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4444444444444444,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "roleplay": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 4,
+            "FIRST": 4
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5185185185185185,
+          "macro_f1_zeroed_classes": []
+        },
+        "stem": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 2,
+            "FIRST": 5,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6349206349206349,
+          "macro_f1_zeroed_classes": []
+        },
+        "writing": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "SECOND": 3,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.25925925925925924,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      },
+      "B2_model_strength": {
+        "coding": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "TIE": 2,
+            "SECOND": 2
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.562962962962963,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "extraction": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 3,
+            "SECOND": 5
+          },
+          "effective_agreement": {
+            "numerator": 7,
+            "denominator": 8,
+            "point": 0.875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 7,
+            "denominator": 8,
+            "point": 0.875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.582010582010582,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "humanities": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 1,
+            "SECOND": 5,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 5,
+            "denominator": 8,
+            "point": 0.625,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.4000000000000001,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "math": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 3,
+            "FIRST": 1
+          },
+          "effective_agreement": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 4,
+            "denominator": 8,
+            "point": 0.5,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.41904761904761906,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "reasoning": {
+          "questions": 4,
+          "human_labels": {
+            "TIE": 4,
+            "SECOND": 2,
+            "FIRST": 2
+          },
+          "effective_agreement": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 3,
+            "denominator": 8,
+            "point": 0.375,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.3333333333333333,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "roleplay": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 4,
+            "FIRST": 4
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.48888888888888893,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "stem": {
+          "questions": 4,
+          "human_labels": {
+            "SECOND": 2,
+            "FIRST": 5,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 7,
+            "denominator": 8,
+            "point": 0.875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 7,
+            "denominator": 8,
+            "point": 0.875,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.6,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        },
+        "writing": {
+          "questions": 4,
+          "human_labels": {
+            "FIRST": 4,
+            "SECOND": 3,
+            "TIE": 1
+          },
+          "effective_agreement": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "agreement_with_vote": {
+            "numerator": 6,
+            "denominator": 8,
+            "point": 0.75,
+            "ci95": [
+              null,
+              null
+            ],
+            "unreliable": true
+          },
+          "macro_f1_with_vote": 0.5357142857142857,
+          "macro_f1_zeroed_classes": [
+            "TIE"
+          ]
+        }
+      }
+    },
+    "confusion": {
+      "Gemini 3.5 Flash-Lite": {
+        "FIRST": {
+          "FIRST": 23,
+          "SECOND": 1,
+          "TIE": 0,
+          "INVALID": 1,
+          "ORDER_DISAGREEMENT": 0
+        },
+        "SECOND": {
+          "FIRST": 2,
+          "SECOND": 18,
+          "TIE": 1,
+          "INVALID": 2,
+          "ORDER_DISAGREEMENT": 3
+        },
+        "TIE": {
+          "FIRST": 5,
+          "SECOND": 5,
+          "TIE": 0,
+          "INVALID": 0,
+          "ORDER_DISAGREEMENT": 3
+        }
+      },
+      "GPT-4 (published, 2023)": {
+        "FIRST": {
+          "FIRST": 18,
+          "SECOND": 4,
+          "TIE": 0,
+          "ORDER_DISAGREEMENT": 3
+        },
+        "SECOND": {
+          "FIRST": 5,
+          "SECOND": 15,
+          "TIE": 2,
+          "ORDER_DISAGREEMENT": 4
+        },
+        "TIE": {
+          "FIRST": 2,
+          "SECOND": 2,
+          "TIE": 3,
+          "ORDER_DISAGREEMENT": 6
+        }
+      }
+    },
+    "ties": {
+      "Gemini 3.5 Flash-Lite": {
+        "precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unreliable": true
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 13,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unreliable": false
+        }
+      },
+      "Gemini 3.5 Flash-Lite, order disagreement = TIE": {
+        "precision": {
+          "numerator": 3,
+          "denominator": 7,
+          "point": 0.42857142857142855,
+          "ci95": [
+            0.0,
+            0.7777777777777778
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 3,
+          "denominator": 13,
+          "point": 0.23076923076923078,
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "unreliable": false
+        }
+      },
+      "GPT-4 (published, 2023)": {
+        "precision": {
+          "numerator": 3,
+          "denominator": 5,
+          "point": 0.6,
+          "ci95": [
+            0.16666666666666666,
+            1.0
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 3,
+          "denominator": 13,
+          "point": 0.23076923076923078,
+          "ci95": [
+            0.0,
+            0.4444444444444444
+          ],
+          "unreliable": false
+        }
+      },
+      "GPT-4 (published, 2023), order disagreement = TIE": {
+        "precision": {
+          "numerator": 9,
+          "denominator": 18,
+          "point": 0.5,
+          "ci95": [
+            0.2727272727272727,
+            0.7272727272727273
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 9,
+          "denominator": 13,
+          "point": 0.6923076923076923,
+          "ci95": [
+            0.4,
+            0.9230769230769231
+          ],
+          "unreliable": false
+        }
+      },
+      "B1_length": {
+        "precision": {
+          "numerator": 4,
+          "denominator": 9,
+          "point": 0.4444444444444444,
+          "ci95": [
+            0.125,
+            0.7506944444444407
+          ],
+          "unreliable": false
+        },
+        "recall": {
+          "numerator": 4,
+          "denominator": 13,
+          "point": 0.3076923076923077,
+          "ci95": [
+            0.07142857142857142,
+            0.5882352941176471
+          ],
+          "unreliable": false
+        }
+      }
+    },
+    "position": {
+      "swap_consistency": {
+        "numerator": 55,
+        "denominator": 61,
+        "point": 0.9016393442622951,
+        "ci95": [
+          0.8225806451612904,
+          0.9672131147540983
+        ],
+        "unreliable": false
+      },
+      "first_slot_preference": {
+        "numerator": 66,
+        "denominator": 121,
+        "point": 0.5454545454545454,
+        "ci95": [
+          0.5121951219512195,
+          0.5853868797308661
+        ],
+        "unreliable": false
+      },
+      "slots_in_order_disagreements": {
+        "A/A": 5,
+        "TIE/A": 1
+      }
+    },
+    "human_human": {
+      "eligible items of this run": {
+        "items": 34,
+        "point": 0.7411764705882352,
+        "ci95": [
+          0.6323787202380953,
+          0.8430213424568263
+        ],
+        "unreliable": false
+      },
+      "all items of these questions, no-majority items included": {
+        "items": 416,
+        "point": 0.6620993589743589,
+        "ci95": [
+          0.6141011039448538,
+          0.7110558390022675
+        ],
+        "unreliable": false
+      }
+    },
+    "paired": {
+      "GPT-4 (published, 2023)": {
+        "all_items": {
+          "items": 64,
+          "only_first_right": 11,
+          "only_second_right": 6,
+          "effective_agreement": {
+            "point": 0.078125,
+            "ci95": [
+              -0.0625,
+              0.21875
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": -0.10392667118710341,
+            "ci95": [
+              -0.2524153443022971,
+              0.08581690675438527
+            ],
+            "unreliable": false
+          }
+        },
+        "items_with_a_vote": {
+          "items": 55,
+          "only_first_right": 11,
+          "only_second_right": 2,
+          "effective_agreement": {
+            "point": 0.16363636363636364,
+            "ci95": [
+              0.018518518518518517,
+              0.3148391812865496
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": -0.12670638117792588,
+            "ci95": [
+              -0.30326496130348957,
+              0.0965072303416812
+            ],
+            "unreliable": false
+          }
+        }
+      },
+      "B1_length": {
+        "all_items": {
+          "items": 64,
+          "only_first_right": 10,
+          "only_second_right": 8,
+          "effective_agreement": {
+            "point": 0.03125,
+            "ci95": [
+              -0.09375,
+              0.15625
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": -0.0068267213194749266,
+            "ci95": [
+              -0.13103477451527634,
+              0.13787917107737124
+            ],
+            "unreliable": false
+          }
+        },
+        "items_with_a_vote": {
+          "items": 55,
+          "only_first_right": 10,
+          "only_second_right": 4,
+          "effective_agreement": {
+            "point": 0.10909090909090909,
+            "ci95": [
+              -0.00041666666666664295,
+              0.25
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.0015976761074800727,
+            "ci95": [
+              -0.11692014218112079,
+              0.13396869742709308
+            ],
+            "unreliable": false
+          }
+        }
+      },
+      "B2_model_strength": {
+        "all_items": {
+          "items": 64,
+          "only_first_right": 4,
+          "only_second_right": 7,
+          "effective_agreement": {
+            "point": -0.046875,
+            "ci95": [
+              -0.15625,
+              0.078125
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.0407302783008997,
+            "ci95": [
+              -0.010914714432178375,
+              0.10484621290938272
+            ],
+            "unreliable": false
+          }
+        },
+        "items_with_a_vote": {
+          "items": 55,
+          "only_first_right": 4,
+          "only_second_right": 1,
+          "effective_agreement": {
+            "point": 0.05454545454545454,
+            "ci95": [
+              -0.020833333333333332,
+              0.15517241379310345
+            ],
+            "unreliable": false
+          },
+          "macro_f1": {
+            "point": 0.043725807970421915,
+            "ci95": [
+              -0.011251324449334712,
+              0.11167884094696594
+            ],
+            "unreliable": false
+          }
+        }
+      }
+    },
+    "selective": {
+      "coverage": {
+        "numerator": 55,
+        "denominator": 64,
+        "point": 0.859375,
+        "ci95": [
+          0.78125,
+          0.9375
+        ],
+        "unreliable": false
+      },
+      "escalation_rate": {
+        "numerator": 9,
+        "denominator": 64,
+        "point": 0.140625,
+        "ci95": [
+          0.0625,
+          0.21875
+        ],
+        "unreliable": false
+      },
+      "selective_risk": {
+        "numerator": 14,
+        "denominator": 55,
+        "point": 0.2545454545454545,
+        "ci95": [
+          0.14545454545454545,
+          0.37937304075235073
+        ],
+        "unreliable": false
+      },
+      "single_order_risk": {
+        "numerator": 19,
+        "denominator": 61,
+        "point": 0.3114754098360656,
+        "ci95": [
+          0.19991803278688527,
+          0.43333333333333335
+        ],
+        "unreliable": false
+      },
+      "risk_drop": {
+        "point": 0.05692995529061107,
+        "ci95": [
+          0.008025431824211835,
+          0.1157194025151044
+        ],
+        "unreliable": false
+      },
+      "other_risk_on_kept": {
+        "numerator": 17,
+        "denominator": 55,
+        "point": 0.3090909090909091,
+        "ci95": [
+          0.17996428571428572,
+          0.45
+        ],
+        "unreliable": false
+      },
+      "order_disagreements": {
+        "human_labels": {
+          "SECOND": 3,
+          "TIE": 3
+        },
+        "order1_right": {
+          "numerator": 1,
+          "denominator": 6,
+          "point": 0.16666666666666666,
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "unreliable": false
+        },
+        "order2_right": {
+          "numerator": 3,
+          "denominator": 6,
+          "point": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "unreliable": false
+        },
+        "tie_right": {
+          "numerator": 3,
+          "denominator": 6,
+          "point": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "unreliable": false
+        }
+      }
+    },
+    "no_vote_items": [
+      {
+        "item": "q83|claude-v1|gpt-4|t2",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q85|gpt-3.5-turbo|gpt-4|t2",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "writing"
+      },
+      {
+        "item": "q113|alpaca-13b|llama-13b|t2",
+        "human": "TIE",
+        "slots": [
+          "TIE",
+          "A"
+        ],
+        "category": "math"
+      },
+      {
+        "item": "q123|gpt-4|llama-13b|t1",
+        "human": "FIRST",
+        "slots": [
+          null,
+          "B"
+        ],
+        "category": "coding"
+      },
+      {
+        "item": "q125|claude-v1|gpt-4|t1",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "coding"
+      },
+      {
+        "item": "q128|gpt-3.5-turbo|gpt-4|t2",
+        "human": "SECOND",
+        "slots": [
+          null,
+          "A"
+        ],
+        "category": "coding"
+      },
+      {
+        "item": "q133|alpaca-13b|vicuna-13b-v1.2|t1",
+        "human": "SECOND",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "extraction"
+      },
+      {
+        "item": "q142|gpt-3.5-turbo|gpt-4|t1",
+        "human": "SECOND",
+        "slots": [
+          null,
+          null
+        ],
+        "category": "stem"
+      },
+      {
+        "item": "q145|claude-v1|gpt-4|t1",
+        "human": "TIE",
+        "slots": [
+          "A",
+          "A"
+        ],
+        "category": "stem"
+      }
+    ]
+  }
+}
