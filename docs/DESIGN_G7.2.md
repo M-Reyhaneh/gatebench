@@ -1,6 +1,9 @@
-# Stage G7.2: small judge improvement study (DESIGN, not run)
+# Stage G7.2: small judge improvement study
 
-- Date: 2026-12-26. Status: **proposed, waiting for the user's approval. No call has been made.**
+- Date: 2026-12-26. Status: **approved by the user; prompts, limits and rules fixed in git before the first call.**
+- Decisions of the user (2026-12-26): free path only; E1, E2 and E0r run first (218 calls). E3 and E4 run only if
+  Helium's free limit is at least 350 requests per day; otherwise they are reported as not tested. G8 follows
+  whatever the outcome.
 - Question: does improvement more likely come from **prompt**, **model** or **evaluation design**?
 - Exploratory. Dev only, the current 64 items. The G7 result stays the primary benchmark and the frozen G7
   judge does not change. No fine-tuning, no ensembles, no larger dataset.
@@ -14,11 +17,11 @@ Both answer orders, `verdict-v2` schema, `max_tokens` 1024, at most 2 retries, s
 |---|---|---|---|---|
 | E0 | `gemini-3.5-flash-lite` | current (`mtbench-pairwise-v2`) | 64 | 0, reuse `g6-dev64-v2` |
 | E1 | `gemini-3.5-flash-lite` | improved rubric (new `v4`) | 64 | 128 |
-| E2 | `gemini-3.5-flash-lite` | `v4` + reference | 27 with a reference | 54 |
+| E2 | `gemini-3.5-flash-lite` | `v4` + reference | 25 with a usable reference | 50 |
 | E3 | `gemini-helium` | current | 64 | 128 |
 | E4 | `gemini-helium` | `v4` | 64 | 128 |
-| E0r (added by Claude, optional) | `gemini-3.5-flash-lite` | current | 20, the existing `repeatability` subset | 40 |
-| **Total** | | | | **478** |
+| E0r (added by Claude, approved) | `gemini-3.5-flash-lite` | current | 20, the existing `repeatability` subset | 40 |
+| **Total** | | | | **474** |
 
 - **Why E0 can be reused:** same items, prompt hash, schema, settings and model id. Google could have changed the model
   behind the id since 2026-12-25; that cannot be seen from outside.
@@ -45,12 +48,13 @@ Read on Google's official pages on 2026-12-26 (pricing, models, thinking, deprec
   endpoint. The first 2 calls of E3 test this. If they fail, stop and report; 3.8 Flash at `low` is the fallback.
 - On the free tier Google may use the content to improve its products. Our data is public.
 
-## Prompt `v4` (draft)
+## Prompt `v4`
 Sources: the G6 error codes from the read half of dev, and general good practice. No wording comes from a test item.
 But the test errors were known when this was written, one more reason not to score it on the G7 test set.
 G6 already tried a tie rule alone (`v3`): 39/64 against 41/64. `v4` differs by asking for checks *before* comparing.
 
-Replaces the rubric and the TIE rule of `v2`; everything else stays the same:
+The exact text is in `src/gatebench/judges/templates/mtbench_pairwise_v4.txt` and `..._v4_ref.txt`; their hashes are
+fixed in `scripts/g72_run.py`. The three criterion names stay, because the output schema needs them. Core of the change:
 
 ```
 Work in this order:
@@ -74,20 +78,21 @@ prefer a response because its wording is closer to it."
 
 ## References
 - 28 of the 64 dev items have a `reference` note in FastChat's `question.jsonl`, already in the repo's pinned data. One only
-  says "Not easy to do this", so **27 items from 17 questions** remain: math 8, reasoning 6, coding 6,
-  extraction 4, stem 3.
+  says "Not easy to do this", so 27 are left for checking.
+- **Fixed before the first call:** the user may send a list of wrong notes until E2 starts; those are dropped. Without a list, the
+  two notes that look doubtful to Claude are dropped (question 101 turn 2, question 142 turn 1) and the report says that no
+  human checked the notes. That leaves **25 items from 16 questions**: math 8, reasoning 5, coding 6, extraction 4, stem 2.
 - FastChat also has GPT-4 answers as references. **Not used:** GPT-4 is one of the judged models.
-- Who wrote the notes is not documented where we looked. The user should read the 27 notes before the run
-  (about 20 minutes); a wrong one is dropped, not corrected.
-- **E2 is compared only on these 27 items, and with E1.** E2 against E0 would mix rubric and reference.
-  E0 has 13 of these 27 right, against 28 of the other 37.
+- Who wrote the notes is not documented where we looked. A wrong note is dropped, never corrected.
+- **E2 is compared only on these 25 items, and with E1.** E2 against E0 would mix rubric and reference.
+  E0 has 13 of these 25 right, against 28 of the other 39.
 
 ## What each comparison teaches, and what it changes in G8
 | Source | Comparison | If it helps | If it does not |
 |---|---|---|---|
 | Prompt | E1 - E0 and E4 - E3 | write G8 judge prompts as step-by-step checks with an explicit TIE | keep the G8 prompt simple; do not spend time on wording |
 | Model | E3 - E0 and E4 - E1 | cheap judge first, stronger one only for unclear cases | keep the cheap judge; unclear cases go to a human |
-| Design: reference | E2 - E1 (27 items) | always give the judge the exact policy rule and order facts | the judge cannot use a reference reliably: more rules in code |
+| Design: reference | E2 - E1 (25 items) | always give the judge the exact policy rule and order facts | the judge cannot use a reference reliably: more rules in code |
 | Design: aggregation, no calls | order disagreement = no vote or TIE, within every E | tells us what an escalation costs | same |
 | Noise | E0r - E0 | few flips: small changes are readable | many flips: do not read small changes |
 
@@ -106,7 +111,7 @@ never gives a FAIL. If two sources help, that is a hint for G8, not proof: MT-Be
 
 **What 64 items can show.** If two arms differ in correctness on 20% to 30% of items, the interval is about ±11 to ±13 points,
 and a true difference must be about **16 to 19 points (10 to 12 items net)** to be found with 80%
-probability. For the 27 reference items it is about 24 to 30 points. This ignores that items share questions, so it is approximate.
+probability. For the 25 reference items it is about 25 to 31 points. This ignores that items share questions, so it is approximate.
 For scale: G6 `v3` against `v2` changed 4 items. **Expect "cannot tell" for most comparisons.** The study
 shows large effects and types of error, not small gains.
 
@@ -116,9 +121,9 @@ Helium's output length is an assumption.
 
 | | Calls | Free tier | At paid prices |
 |---|---|---|---|
-| E1 + E2 + E0r (Flash-Lite) | 222 | $0 | about $0.25 |
+| E1 + E2 + E0r (Flash-Lite) | 218 | $0 | about $0.25 |
 | E3 + E4 (Helium) | 256 | $0 | about $1.05 |
-| **Total** | **478** | **$0** | **about $1.30** |
+| **Total** | **474** | **$0** | **about $1.30** |
 | High case: every Helium answer uses all 1,024 tokens, 31% extra failed attempts at worst case | | $0 | about $4.30 |
 
 - **Recommended: the free path.** A paid run needs a new decision by the user. The code would get a phase cap of $5; the
@@ -139,11 +144,15 @@ Helium's output length is an assumption.
 - **If the limit is below 350,** the one-day time box does not hold for the free path. Then run E1, E2 and E0r (free, one day) and ask the
   user again about E3 and E4: more days, or about $1 paid.
 
-## After approval, in this order
-1. Small diff: `v4` and the reference template, `reasoning_effort`, a Helium price row, a run script with the phase caps, tests
-   with a fake judge. No model call.
+## Order of work
+Today's quota: 251 of 500 Flash-Lite requests were used by G7 since the last reset, so about 249 are left until
+2026-12-27 11:00 Turkey time. All three arms need about 260 to 285 attempts and do not fit. So E0r (cap 60) and E1 (cap 175) run
+first, and E2 (cap 75) after the reset, with the reference rule above.
+
+1. Done: `v4` and the reference template, a run script with the phase caps, a report script, tests with a fake
+   judge. `reasoning_effort` and the Helium price row are added only if E3 and E4 go ahead.
 2. The user approves the commit, so prompts and rules are fixed in git before the first call.
-3. Run E0r and E1, then E2, then the 2-call Helium check, E3 and E4.
+3. Run E0r and E1, then E2. If the Helium limit allows it: the 2-call check, E3 and E4.
 4. Report, then update the G8 design.
 
 ## Limits
