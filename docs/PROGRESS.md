@@ -128,12 +128,14 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - No test item was judged and no GPT-4 verdict on test was shown or scored. Protocol v0.5 must be
   committed before G7.
 
-## Plan stage G7: Track A test run (2026-12-25, in progress; the Tutor marks stages done)
-- User decisions (2026-12-25): the four rules of `docs/PROTOCOL_v0.6.md` (main comparison and its wording, 800
-  attempts, seeded draw of 36 disagreements, no repeatability run).
-- Code: `judge_validation.py`, `scripts/g7_test_run.py`, `scripts/g7_report.py`. Checked on hand-made items
-  and by a rehearsal on the stored G6 dev run, which gives the G6 numbers again (41, 36, 39 and 44 of 64).
-- Written before any test call and before any GPT-4 verdict on test was read.
+## Plan stage G7: Track A test run (2026-12-26, status `review`; the Tutor marks stages done)
+- User decisions (2026-12-25): the four rules of `docs/PROTOCOL_v0.6.md`; test run started after a second yes.
+- Code: `judge_validation.py`, `scripts/g7_test_run.py`, `scripts/g7_report.py`, all committed before the first
+  test call. A rehearsal on the stored G6 dev run gave the G6 numbers again.
+- REAL run `g7-test-primary`, once, in two parts: 384/384 answered, 401 attempts, $0 billed.
+- Results: `docs/RESULTS_G7.md`, tables in `reports/g7_test_results.*`. Gemini 126/192, GPT-4 123/192, no
+  detectable difference; model-strength baseline 134/192, not beaten.
+- 36 disagreements read and coded by Claude; not yet checked by a second reader.
 
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
