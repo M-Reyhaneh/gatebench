@@ -96,6 +96,7 @@ class RunItem:
     key: ItemKey
     conv_first: tuple[Message, ...]
     conv_second: tuple[Message, ...]
+    reference: str = ""  # note shown to the judge (stage G7.2, experiment E2)
 
 
 def items_for_subset(
@@ -275,7 +276,14 @@ def execute_run(
             status = "capped"
             break
         it = by_id[iid]
-        rendered = render_item(template, it.conv_first, it.conv_second, turn=it.key[3], order=order)
+        rendered = render_item(
+            template,
+            it.conv_first,
+            it.conv_second,
+            turn=it.key[3],
+            order=order,
+            reference=it.reference,
+        )
         request = JudgeRequest(
             item_id=iid,
             order=order,

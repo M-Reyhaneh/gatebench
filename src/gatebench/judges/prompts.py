@@ -19,12 +19,14 @@ PROMPT_VERSION = "mtbench-pairwise-v2"  # default
 _TEMPLATE_FILES = {
     "mtbench-pairwise-v2": "mtbench_pairwise_v2.txt",  # G4: states the length limits in numbers
     "mtbench-pairwise-v3": "mtbench_pairwise_v3.txt",  # G6: when to choose TIE
+    "mtbench-pairwise-v4": "mtbench_pairwise_v4.txt",  # G7.2: check first, then compare
+    "mtbench-pairwise-v4-ref": "mtbench_pairwise_v4_ref.txt",  # G7.2: v4 + reference note
 }
 PROMPT_VERSIONS = tuple(_TEMPLATE_FILES)
 MAX_RENDERED_CHARS = 32_000
 
 _SECTION = re.compile(r"^@@ (SYSTEM|USER_TURN1|USER_TURN2) @@\n", re.MULTILINE)
-_PLACEHOLDER = re.compile(r"<<(QUESTION_[12]|ANSWER_[AB]_[12])>>")
+_PLACEHOLDER = re.compile(r"<<(QUESTION_[12]|ANSWER_[AB]_[12]|REFERENCE)>>")
 _MARKER = re.compile(r"\[(\s*)(BEGIN|END)(\s+UNTRUSTED)", re.IGNORECASE)
 
 
@@ -81,8 +83,11 @@ def render_item(
     conv_second: tuple[Message, ...],
     turn: int,
     order: int,
+    reference: str = "",
 ) -> RenderedPrompt:
     """Order 1 = canonical FIRST model in slot A; order 2 = swapped."""
+    if ("<<REFERENCE>>" in template.user_turn1) != bool(reference):
+        raise ValueError(f"{template.version}: template and reference note do not match")
     if order not in (1, 2):
         raise ValueError("order must be 1 or 2")
     if turn not in (1, 2):
@@ -94,6 +99,7 @@ def render_item(
         "QUESTION_2": questions[1] if len(questions) > 1 else "",
         "ANSWER_A_1": judged_answer(conv_a, 1),
         "ANSWER_B_1": judged_answer(conv_b, 1),
+        "REFERENCE": reference,
     }
     if turn == 2:
         values["ANSWER_A_2"] = judged_answer(conv_a, 2)
