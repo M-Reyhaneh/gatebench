@@ -1,7 +1,7 @@
 # Stage G7.2: does a better prompt or a reference help the judge? (2026-12-27)
 
 **REAL RUNS, dev only, EXPLORATORY.** The G7 test result stays the primary benchmark (`RESULTS_G7.md`) and the G7 judge
-does not change. Design and reading rules were in git before the first call (`DESIGN_G7.2.md`, commit `8e46afb`). Tables:
+does not change. Design and reading rules were in git before the first call (`DESIGN_G7.2.md`, commit `c053ce8`). Tables:
 `reports/g72_experiments.md`. Reproduce from the stored calls: `uv run python scripts/g72_report.py`.
 
 ## Answer

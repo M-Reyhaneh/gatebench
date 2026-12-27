@@ -1,7 +1,7 @@
 # Stage G7: how far can the free judge be trusted? (Track A test, 2026-12-26)
 
 REAL RUN, not a mock. The test set was judged once, with the rules fixed beforehand in
-`PROTOCOL_v0.5.md` and `PROTOCOL_v0.6.md` (commit `1d0700e`). All tables:
+`PROTOCOL_v0.5.md` and `PROTOCOL_v0.6.md` (commit `4bd2b08`). All tables:
 `reports/g7_test_results.md`. Reproduce them from the stored calls:
 `uv run python scripts/g7_report.py`.
 
