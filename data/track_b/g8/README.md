@@ -1,6 +1,7 @@
 # Track B demo data (SYNTHETIC)
 
-Fictional shop, customers and orders. Written by Claude; labels are drafts until the user has read them.
+Fictional shop, customers and orders. Written by Claude. The user read one
+scenario per final family (20 of 100, as a Persian summary) and found no errors; the others are unread drafts.
 Rules and use: `docs/PROTOCOL_v0.7.md`. Schema: `src/gatebench/support_contracts.py`.
 
 | File | Content |

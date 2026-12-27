@@ -147,7 +147,9 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 
 ## Plan stage G8: Track B demo (2026-12-27, in progress)
 - User approved the plan and the rule order (a proven drop fails before extra major failures escalate).
-- Written, no model called yet: `support_checks.py`, `release_gate.py`, `support_prompts.py`, `scripts/g8_run.py`,
+- Dev phase done (REAL, 40 calls, $0): baseline 20/20 acceptable; judge right on 4 of 4 clear pairs, order-dependent on
+  the equal pair; one line added to the judge prompt. The final run has not started.
+- Written: `support_checks.py`, `release_gate.py`, `support_prompts.py`, `scripts/g8_run.py`,
   `scripts/g8_report.py`, 120 synthetic scenarios in `data/track_b/g8/`, `docs/PROTOCOL_v0.7.md`. Tests use FAKE replies.
 
 ## Later gates (planned; see brief section 10)

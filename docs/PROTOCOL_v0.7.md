@@ -3,7 +3,8 @@
 - Date: 2026-12-27. Plan and rule order approved by the user on 2026-12-27.
 - Where this page differs from `PROTOCOL_v0.4.md` section 7, `PROTOCOL_v0.5.md` section 5 or
   `OPERATIONAL_CONTRACT.md`, this page wins. All thresholds stay as they were.
-- No model has been called for Track B when this page is written. After the first call of the final run
+- Sections 1 to 6 were committed before the first Track B call; section 7 and the notes that refer to it were
+  added after the dev phase and before the final run. After the first call of the final run
   nothing here may change; a later change is reported as post hoc.
 
 ## 1. Question
@@ -24,8 +25,9 @@ decision is reported with its reason; nothing is tuned to change it.
   removed rule, so the average can fall by about 10 points at most from that rule alone.
 - `data/track_b/g8/dev_cases.jsonl`: 20 other scenarios. They repeat the topics of the final families
   with other orders and wording, so dev results say little about new topics.
-- Claude wrote scenarios and labels, knowing which rule is removed. `label_status` is `draft` until the
-  user has read them.
+- Claude wrote scenarios and labels, knowing which rule is removed. The user read a Persian
+  summary of one scenario per final family (20 of 100) and found no errors. No human read the other 80, so
+  `label_status` stays `draft`.
 - Days since delivery and business days of delay are computed in code and given to the assistant.
   The demo tests policy, not date arithmetic.
 
@@ -65,7 +67,7 @@ FAIL. The report shows the baseline count next to it.
 | Phase | Calls | Purpose |
 |---|---|---|
 | dev | 20 per round, at most 3 rounds | baseline only: correct the shared prompt and the checks |
-| smoke | 10 | judge on 5 known pairs, both orders |
+| smoke | 10, run twice (section 7) | judge on 5 known pairs, both orders |
 | final | 300 | 3 versions x 100 scenarios, once |
 | judge | 80 | 20 scenarios x 2 candidates x 2 orders |
 
@@ -85,3 +87,16 @@ FAIL. The report shows the baseline count next to it.
 - Fact checks search for phrases. They can reject a correct reply in unusual words, or miss a wrong promise
   that no phrase covers.
 - The judge and the assistant are the same model.
+
+## 7. Dev phase (REAL runs, 2026-12-27)
+40 calls, 48 attempts (8 were HTTP 503), $0 billed.
+- **Baseline, 1 round:** 20 of 20 replies acceptable to the code checks. Claude read all 20 and found no wrong
+  acceptance. The assistant prompt and the checks were not changed, and rounds 2 and 3 were not used.
+- **Judge, first smoke run:** the better reply won in both orders for all 4 pairs with a known winner. Two
+  problems: it once called a wrong return window "critical" (a major error by the contract), and on the pair of
+  equal replies it said A in one order and TIE in the other.
+- **One change:** the judge prompt now says that a wrong fact or promise alone is not critical. The second smoke
+  run made no such error and again got the 4 pairs right. The equal pair still depended on the order.
+- That last point supports the warning in section 6. It is 1 pair, so it is a sign, not a rate.
+
+Frozen with the commit that adds this section: prompts, checks, scenarios, rules and sensitivity settings.

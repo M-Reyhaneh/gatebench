@@ -2,7 +2,7 @@
 
 Usage: uv run python scripts/g8_run.py PHASE --cap N
 
-PHASE: dev-1, dev-2, dev-3 (baseline on the 20 dev scenarios), smoke (judge on 5 known pairs),
+PHASE: dev-1, dev-2, dev-3 (baseline on 20 dev scenarios), smoke, smoke-2 (judge on 5 known pairs),
 final (3 versions x 100 scenarios) or judge (ambiguous final scenarios, both orders).
 N is the number of provider attempts all G8 phases together may have used when it stops.
 Running a phase again resumes it. For `final` and `judge` only progress is printed, never a result.
@@ -40,7 +40,7 @@ DATA = Path("data/track_b/g8")
 LOG_PATH = Path("runs/g8/attempts.jsonl")
 MAX_ATTEMPTS = 700  # all G8 phases together
 MAX_TRIES = 3  # per call and invocation
-PHASES = ("dev-1", "dev-2", "dev-3", "smoke", "final", "judge")
+PHASES = ("dev-1", "dev-2", "dev-3", "smoke", "smoke-2", "final", "judge")
 
 
 @dataclass(frozen=True)
@@ -94,13 +94,13 @@ def judge_units(phase: str, case: SupportCase, first: str, second: str) -> list[
 def plan(phase: str, done: dict[str, dict]) -> list[Unit]:
     if phase.startswith("dev"):
         return generation_units(phase, ["baseline"], load_cases("dev_cases.jsonl"))
-    if phase == "smoke":
+    if phase.startswith("smoke"):
         cases = {c.case_id: c for c in load_cases("dev_cases.jsonl")}
         rows = [json.loads(s) for s in (DATA / "judge_smoke.jsonl").read_text("utf-8").splitlines()]
         return [
             unit
             for i, r in enumerate(rows)
-            for unit in judge_units(f"smoke/{i}", cases[r["case_id"]], r["first"], r["second"])
+            for unit in judge_units(f"{phase}/{i}", cases[r["case_id"]], r["first"], r["second"])
         ]
     cases = load_cases("cases.jsonl")
     generation = generation_units("final", VERSIONS, cases)
@@ -192,9 +192,9 @@ def show_dev(phase: str, done: dict[str, dict]) -> None:
         print(f"{case.case_id:14} {found or 'ok'}")
 
 
-def show_smoke(done: dict[str, dict]) -> None:
+def show_smoke(phase: str, done: dict[str, dict]) -> None:
     for key, row in done.items():
-        if key.startswith("smoke/"):
+        if key.startswith(f"{phase}/"):
             print(key, parse_support_verdict(row["text"]) or "INVALID")
 
 
@@ -220,8 +220,8 @@ def main() -> None:
     print(f"{reason}; {left} calls still open; {len(rows)} attempts used by all phases")
     if args.phase.startswith("dev"):
         show_dev(args.phase, done)
-    elif args.phase == "smoke":
-        show_smoke(done)
+    elif args.phase.startswith("smoke"):
+        show_smoke(args.phase, done)
 
 
 if __name__ == "__main__":
