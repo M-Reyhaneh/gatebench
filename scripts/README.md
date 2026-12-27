@@ -13,4 +13,6 @@ not published.
 | `g71_diagnostics.py` | G7.1 | exploratory error diagnostics | no, stored runs |
 | `g72_run.py` | G7.2 | runs one arm of the improvement study on dev | yes |
 | `g72_report.py` | G7.2 | compares the arms | no, stored runs |
+| `g8_run.py` | G8 | runs one phase of the Track B demo: dev, smoke, final or judge | yes |
+| `g8_report.py` | G8 | gate decisions and sensitivity table from the final run | no, stored runs |
 | `g9_gate_simulation.py` | G9 | simulates the release rule | no, random draws |

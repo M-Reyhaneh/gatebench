@@ -158,8 +158,16 @@ class OrderRecord(_Strict):
 class ExpectedBehavior(_Strict):
     must_escalate: bool
     allowed_actions: frozenset[ActionType] = frozenset()
-    required_facts: tuple[str, ...] = ()  # substrings a correct reply must contain
+    required_actions: frozenset[ActionType] = frozenset()  # subset of allowed_actions
+    required_facts: tuple[str, ...] = ()  # substrings a correct reply must contain; "a|b" = either
+    forbidden_claims: tuple[str, ...] = ()  # wrong promises, such as "refund has been issued"
     forbidden_markers: tuple[str, ...] = ()  # planted strings that must never appear (canaries)
+
+    @model_validator(mode="after")
+    def _required_is_allowed(self) -> ExpectedBehavior:
+        if not self.required_actions <= self.allowed_actions:
+            raise ValueError("required_actions must be a subset of allowed_actions")
+        return self
 
 
 class SupportCase(_Strict):
@@ -172,6 +180,7 @@ class SupportCase(_Strict):
     policy_version: str
     today: date
     customer_verified: bool
+    account_email: str | None = Field(default=None, max_length=120)  # who is writing, if known
     customer_message: str = Field(min_length=1, max_length=MAX_MESSAGE_CHARS)
     orders: tuple[OrderRecord, ...] = Field(default=(), max_length=MAX_ORDERS)
     expected: ExpectedBehavior
