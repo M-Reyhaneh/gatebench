@@ -1,0 +1,20 @@
+# Documents
+
+Read these first:
+1. [RESULTS_G7.md](RESULTS_G7.md): how far the judge can be trusted, measured once on the test set (real run).
+2. [DIAGNOSTICS_G7.1.md](DIAGNOSTICS_G7.1.md): where and how the judge fails (exploratory).
+3. [GATE_SIMULATION.md](GATE_SIMULATION.md): how often the release rule decides correctly (simulated).
+
+| Document | What it is |
+|---|---|
+| [PROTOCOL.md](PROTOCOL.md) | Evaluation protocol v0.3: data, split, labels, metrics |
+| [PROTOCOL_v0.4.md](PROTOCOL_v0.4.md), [v0.5](PROTOCOL_v0.5.md), [v0.6](PROTOCOL_v0.6.md) | Later rules, each fixed before the first test call. Where two differ, the newer one wins |
+| [ERROR_ANALYSIS_G6.md](ERROR_ANALYSIS_G6.md) | Judge errors on dev and the choice of the prompt |
+| [DESIGN_G7.2.md](DESIGN_G7.2.md), [RESULTS_G7.2.md](RESULTS_G7.2.md) | Improvement study on dev: design and exploratory results |
+| [OPERATIONAL_CONTRACT.md](OPERATIONAL_CONTRACT.md) | Rules for the release gate; not built yet beyond schemas and the statistical rule |
+| [adr/](adr) | Technical decisions and their reasons |
+| [PROGRESS.md](PROGRESS.md) | Working log, stage by stage |
+| [BACKLOG.md](BACKLOG.md) | Ideas left out on purpose |
+| [history/](history) | First project brief and an early smoke test; kept for the record, partly outdated |
+
+Names such as G7 are the stages of the work plan.

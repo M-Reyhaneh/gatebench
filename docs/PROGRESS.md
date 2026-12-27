@@ -4,9 +4,10 @@ Single source of truth for resuming work across sessions. Update after every rev
 Status values: `planned`, `in-progress`, `review` (done, awaiting user review), `done-verified`, `blocked`.
 
 ## Current position
-- Gate: **P3-0 complete (2026-12-03)**; current gate **P3-1** (judge adapter + runner/cache); plan formally approved via ExitPlanMode (the first call was interrupted by a session restart; 1.1–1.2 had been implemented under "continue")
-- Current task: **P3-1.4 resumable runner + run report + CLI**, status `review`
-- Next task (after approval): P3-1.5 OpenAI-compatible adapter (loopback-only, MockTransport tests)
+- Track A (judge validation) is finished: the test ran once in stage G7, diagnostics followed in G7.1.
+- G7.2 (improvement study on dev) is finished: no detectable difference, see `docs/RESULTS_G7.2.md`.
+- Next: G8, the release gate on real outputs. `decide()` and the Track B checks do not exist yet.
+- The P3 tables below are the first plan (2026-12-03). The stages G2 to G9 replaced it.
 
 ## P3-0 tasks
 | ID | Task | Owner | Status | Evidence |
@@ -87,7 +88,7 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
   --limit N --min-interval-s S` (REAL RUN banner, budgeted, separate live cache);
   `JudgeCall.attempt_errors`; Gemini list-wrapped errors unwrapped; prompt
   `mtbench-pairwise-v2`. Tests mock only; 299 passed.
-- Real results: `docs/SMOKE_G4.md`. Invalid output 7/25 (28%, prompt v1) then 5/30 (17%,
+- Real results: `docs/history/SMOKE_G4.md`. Invalid output 7/25 (28%, prompt v1) then 5/30 (17%,
   prompt v2); 0 fences; ledger $0.093575 total (Free Tier bills $0).
 - Not verified: the cause of the one truncated JSON (finish_reason not stored).
 
@@ -178,7 +179,6 @@ P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/
 - On the 64-item dev_eval subset, the CIs are about ±0.12 wide. An unpaired comparison of judge vs B2 will be underpowered. Proposal for P3-2 (needs approval): add a paired question-cluster bootstrap CI for the judge − baseline difference on the same items.
 
 ## Blockers and open items
-- **Git not initialized.** `git init` was blocked by the tool permission classifier. The user must run it or allow it.
 - **Disk:** resolved. The user freed space and D: had 81 GB free on 2026-12-03. Downloading the model (~2.5 GB) and the runtime (24 MB) still needs explicit approval.
 - **Not verified:** inference speed on this CPU (estimate ~1–1.5 min/call); Docker (Docker Desktop is likely unsupported on Win10 20H2); remote CI (never run).
 

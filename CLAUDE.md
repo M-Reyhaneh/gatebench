@@ -29,7 +29,7 @@ speculative abstractions.
 - Before any paid run: state call count, worst-case cost and purpose, then wait for approval.
 
 ## Project constraints (kept from the earlier CLAUDE.md)
-- Read `P3_JUDGE_GATED_PIPELINE_BRIEF.md`, `docs/PROGRESS.md`, `docs/PROTOCOL.md` (Track A),
+- Read `docs/history/P3_JUDGE_GATED_PIPELINE_BRIEF.md`, `docs/PROGRESS.md`, `docs/PROTOCOL.md` (Track A),
   `docs/OPERATIONAL_CONTRACT.md` (Track B) and `docs/adr/`. Do not assume planned features exist.
 - Spending: hard cap $15 for the whole project, enforced in code (user decision 2026-12-16;
   replaces the earlier $0 rule). Never enable billing beyond it or bypass provider limits.

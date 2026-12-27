@@ -1,7 +1,8 @@
 [project]
 name = "gatebench"
 version = "0.1.0"
-description = "Evaluation and controlled release gating for LLM-powered applications (local, zero-cost)."
+description = "Validates LLM judges against human labels and gates releases under uncertainty."
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.7",

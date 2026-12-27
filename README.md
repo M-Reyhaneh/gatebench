@@ -1,0 +1,130 @@
+# GateBench
+
+**Can an LLM judge be trusted to decide whether a new version of an LLM application may ship?**
+GateBench measures a judge against human labels first, and only then designs a PASS / FAIL / ESCALATE
+release rule around what the judge can and cannot do.
+
+> **Work in progress.** Judge validation is finished. The release gate has been tested **only in simulation**;
+> it has not yet decided on real model outputs. See [Status](#status).
+
+## The problem
+Teams change a prompt or a model and ask another LLM whether the answers got worse. That is only useful if
+the judge agrees with people, and if the decision takes uncertainty into account. Twenty good-looking
+examples do not show that a release is safe.
+
+## What was done
+1. **Validated a judge on human labels.** Gemini 3.5 Flash-Lite judged pairs of answers from the public
+   MT-Bench human judgments, in both answer orders. It was compared with the published GPT-4 judgments and
+   three simple rules.
+2. **Kept the test honest.** Questions were split into dev and test groups. Prompt, metrics and tie rules were
+   committed before the first test call, and the test was run once ([protocol](docs/PROTOCOL_v0.6.md)).
+3. **Studied the errors,** not just the score ([diagnostics](docs/DIAGNOSTICS_G7.1.md), exploratory).
+4. **Simulated the release rule** to see how often it would pass a worse version
+   ([report](docs/GATE_SIMULATION.md)).
+5. **Tried to improve the judge** on dev with a new prompt and with reference notes. Neither gave a detectable
+   difference; the new prompt changed agreement by +3.1 points [-4.7, +10.9] on 64 items
+   ([report](docs/RESULTS_G7.2.md), exploratory).
+
+The tooling includes strict output validation, a response cache, resumable runs, and a spending cap that is
+checked before every API attempt.
+
+## Results: judge validation (REAL model calls)
+192 test items from 48 questions. Agreement with the human majority; a missing vote counts as a miss.
+Brackets are 95% confidence intervals from resampling questions.
+
+| System | Agreement |
+|---|---|
+| Rule: pick the model that was stronger on dev (never reads the answers) | 134/192, 69.8% [60.9, 77.6] |
+| **Gemini 3.5 Flash-Lite, both orders** | **126/192, 65.6% [57.3, 73.4]** |
+| GPT-4, published 2023 judgments | 123/192, 64.1% [55.7, 71.9] |
+| Rule: pick the longer answer | 114/192, 59.4% [51.0, 67.2] |
+| Rule: always the most common dev label | 78/192, 40.6% [33.3, 47.4] |
+
+- **The judge was not shown to beat the simple model-strength rule:** -4.2 points [-9.4, +0.5].
+- **No detectable difference from GPT-4** in agreement: +1.6 points [-5.7, +8.9]. This does not mean they are
+  equal. On macro-F1, a secondary metric, Gemini is lower by 0.11 [0.01, 0.20].
+- **It almost never says "tie":** it found 2 of 37 human ties.
+- **Order matters:** it gave the same answer in both orders on 162 of 190 items (85.3%).
+- **Swapping the order does not catch every error.** Of its 36 wrong votes, 14 were mistakes that can be
+  checked, such as accepting a wrong calculation, and they were the same in both orders. An AI coded these
+  errors; no second reader has checked them.
+
+What this means for the gate: check in code whatever code can check, and send order disagreements to a human.
+
+Full report: [docs/RESULTS_G7.md](docs/RESULTS_G7.md). Tables:
+[reports/g7_test_results.md](reports/g7_test_results.md).
+
+## Results: release rule (SIMULATED, no model involved)
+The rule passes a candidate only if the 95% interval rules out a drop of more than 10 points in acceptable
+answers. The judge error rates are assumptions, not measurements. Each cell comes from 4,000 simulated runs.
+
+| Chance of PASS with 100 scenarios | No judge errors | Judge with assumed errors |
+|---|---|---|
+| No real drop | 83% | 72% |
+| Real 10-point drop | 9% | 14% |
+| Real 20-point drop | 0.3% | 0.9% |
+
+**More scenarios do not repair judge errors:** with the assumed errors, a real 10-point drop still passes 14%
+of the time at 200 scenarios. The target set before the simulation (PASS at least 80% of the time with no drop,
+at most 5% with a 10-point drop) was not met by any size up to 200 in the realistic settings.
+
+![Simulated gate decisions by size of the real drop, realistic case](reports/gate_simulation_realistic.png)
+
+## Run it
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.12. Developed on Windows; other systems are untested.
+
+```
+uv sync
+uv run pytest -q
+uv run gatebench data fetch-mtbench
+uv run gatebench judge run --subset smoke --fake-mode always-a
+```
+
+- The tests are offline and need no API key.
+- `fetch-mtbench` downloads about 0.7 MB from Hugging Face and checks its hash.
+- The last command is a demo with a **FAKE** judge. It shows the pipeline, not a result.
+- `uv run python scripts/g9_gate_simulation.py` repeats the simulation in about 4 minutes.
+- Real judge calls need your own key in `.env` (see `.env.example`). Raw model responses are not published, so
+  the real-run tables cannot be rebuilt from this repository alone.
+
+## Limitations
+- 48 test questions give wide intervals, so only large differences can be seen.
+- MT-Bench is public data from 2023 and may be in the judges' training data.
+- MT-Bench measures general answer quality. The numbers do not transfer to customer-support answers.
+- The judge's repeatability was not measured in the test run.
+- The test set has now been used. An improved judge needs new questions to be confirmed.
+
+## Status
+| Part | State |
+|---|---|
+| Judge validation on MT-Bench | done, test run once |
+| Error diagnostics | done, exploratory |
+| Release rule in simulation | done, simulated only |
+| Improvement study on dev: prompt and reference notes ([report](docs/RESULTS_G7.2.md)) | done, exploratory; no detectable difference, stronger model not tested |
+| Release gate on real outputs of a fictional support assistant | next, not built yet |
+
+The working log is [docs/PROGRESS.md](docs/PROGRESS.md). The first plan in `docs/history/` describes features,
+such as an API and a dashboard, that were later [dropped from v0.1](docs/BACKLOG.md).
+
+## Find your way
+| Folder | Content |
+|---|---|
+| [`src/gatebench/`](src/gatebench) | the package: data, judges, runner, metrics, budget, release rule |
+| [`scripts/`](scripts/README.md) | one script per experiment, with a table of what each one does |
+| [`tests/`](tests) | offline tests; no network, no real model |
+| [`docs/`](docs/README.md) | protocol, results and decisions, with a reading order |
+| [`reports/`](reports) | generated tables and charts |
+| [`data/`](data) | hashes of the public data, the dev/test split, a fictional support policy |
+
+Names such as G7 are the stages of the work plan.
+
+## Use of AI
+This project was built with substantial AI assistance. Claude Code drafted most of the code and documents and
+coded the judge's errors. I chose the direction and approved the protocol, the real runs and the commits.
+
+## Data sources
+- [MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments) (CC BY 4.0), from
+  Zheng et al., [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), 2023.
+  The dataset file is not included; this repository holds item ids, a dev/test split and results derived from it.
+- Question categories come from [FastChat](https://github.com/lm-sys/FastChat) (Apache 2.0).
+- The support policy and example cases in `data/track_b/` are fictional.
