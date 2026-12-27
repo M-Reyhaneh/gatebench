@@ -21,36 +21,23 @@ from gatebench import cli
 from gatebench import judge_validation as V
 from gatebench import metrics as M
 from gatebench.baselines import BASELINES, leave_one_question_out
-from gatebench.contracts import Preference
 from gatebench.data import mtbench
 from gatebench.data.gpt4_pair import subset_verdicts
 from gatebench.evaluation import build_records, evaluate_predictions
-from gatebench.judges.prompts import to_canonical
-from gatebench.runner import RunStore
 from gatebench.split import item_id
+from gatebench.stored_runs import (
+    GEMINI,
+    GPT4,
+    canonical,
+    ci,
+    frac,
+    load_calls,
+    num,
+    slots_by_item,
+)
 
-GEMINI, GPT4 = "Gemini 3.5 Flash-Lite", "GPT-4 (published, 2023)"
 SINGLE = "Gemini, one order only"
 N_TO_READ = 36
-
-
-def load_calls(run_id: str) -> tuple[list[dict], dict]:
-    with RunStore(cli.RUN_DB_PATH) as store:
-        if not store.calls(run_id):
-            raise SystemExit(f"Refused: no stored calls for {run_id}.")
-        left, used = len(store.open_units(run_id)), store.attempts_used(run_id)
-        if left and used < MAX_ATTEMPTS:
-            raise SystemExit(f"Refused: {left} calls of {run_id} are still open; resume the run.")
-        return store.calls(run_id), {"run_id": run_id, "attempts": used, "unanswered": left}
-
-
-def slots_by_item(calls: list[dict], ids: list[str]) -> list[tuple[str | None, str | None]]:
-    got = {(c["item_id"], c["order"]): c["outcome"]["preference"] for c in calls}
-    return [(got.get((i, 1)), got.get((i, 2))) for i in ids]
-
-
-def canonical(slot: str | None, order: int) -> str | None:
-    return None if slot is None else to_canonical(Preference(slot), order)
 
 
 def ledger_cost(run_calls: list[dict]) -> dict:
@@ -65,7 +52,8 @@ def ledger_cost(run_calls: list[dict]) -> dict:
 
 def analyse(rehearse: bool, n_resamples: int) -> tuple[dict, str]:
     run_id, subset = ("g6-dev64-v2", "dev_eval") if rehearse else (RUN_ID, SUBSET)
-    calls, run = load_calls(run_id)  # refuses first: no test label is read before this line
+    # Refuses first: no test label is read before this line.
+    calls, run = load_calls(run_id, MAX_ATTEMPTS)
     human = cli._read_manifest()
     votes = mtbench.normalize_frame(mtbench.load_raw(cli.RAW_PATH, expected_sha256=human["sha256"]))
     manifest = json.loads(cli.SPLIT_PATH.read_text(encoding="utf-8"))
@@ -175,22 +163,6 @@ def reading_sheet(ids, records, calls, votes, cats) -> str:
             if order == 2:
                 out.append("(order 2: slot A is the SECOND model)")
     return "\n".join(out) + "\n"
-
-
-def num(x: float | None) -> str:
-    return "undefined" if x is None else f"{x:.3f}"
-
-
-def ci(b: dict, sign: str = "") -> str:
-    if b["point"] is None or b["ci95"][0] is None:
-        return "undefined"
-    low, high = b["ci95"]
-    flag = " (unreliable)" if b["unreliable"] else ""
-    return f"{b['point']:{sign}.3f} [{low:{sign}.3f}, {high:{sign}.3f}]{flag}"
-
-
-def frac(b: dict) -> str:
-    return f"{b['numerator']:g}/{b['denominator']:g}, {ci(b)}"
 
 
 def render(rep: dict) -> str:

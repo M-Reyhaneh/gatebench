@@ -13,7 +13,6 @@ import json
 from pathlib import Path
 
 import pandas as pd
-from g7_report import canonical, ci, frac, num, slots_by_item
 from g72_run import ARMS, run_id, usable_notes
 
 from gatebench import cli
@@ -24,6 +23,7 @@ from gatebench.data import mtbench
 from gatebench.evaluation import build_records
 from gatebench.runner import RunStore
 from gatebench.split import item_id
+from gatebench.stored_runs import canonical, ci, frac, num, slots_by_item
 
 BASE_RUN = "g6-dev64-v2"  # E0: stored in G6, not repeated
 REHEARSAL = {"E0": BASE_RUN, "E0r": BASE_RUN, "E1": "g6-dev64-v3", "E2": BASE_RUN}

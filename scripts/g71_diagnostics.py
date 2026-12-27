@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 import pandas as pd
-from g7_report import GEMINI, GPT4, canonical, ci, frac, load_calls, num, slots_by_item
+from g7_test_run import MAX_ATTEMPTS
 
 from gatebench import cli
 from gatebench import diagnostics as D
@@ -24,6 +24,16 @@ from gatebench.data import mtbench
 from gatebench.data.gpt4_pair import subset_verdicts
 from gatebench.evaluation import build_records
 from gatebench.split import item_id, split_of
+from gatebench.stored_runs import (
+    GEMINI,
+    GPT4,
+    canonical,
+    ci,
+    frac,
+    load_calls,
+    num,
+    slots_by_item,
+)
 
 B1, B2 = "B1_length", "B2_model_strength"
 RUNS = {
@@ -34,7 +44,7 @@ RUNS = {
 
 def analyse(part: str, votes, manifest: dict, cats: dict, n_resamples: int) -> dict:
     run_id, subset = RUNS[part]
-    calls, _ = load_calls(run_id)
+    calls, _ = load_calls(run_id, MAX_ATTEMPTS)
     records = build_records(votes, manifest, scope=subset, allow_test=part == "test")
     pool = build_records(votes, manifest, scope="dev_pool")
     ids = [item_id(r.key) for r in records]
