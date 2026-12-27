@@ -1,0 +1,826 @@
+{
+  "runs": {
+    "E0": "g6-dev64-v2",
+    "E0r": "g72-e0r",
+    "E1": "g72-e1",
+    "E2": "g72-e2"
+  },
+  "arms": {
+    "E0": {
+      "items": 64,
+      "primary": [
+        "FIRST",
+        "FIRST",
+        null,
+        "FIRST",
+        "SECOND",
+        null,
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        null,
+        "TIE",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        null,
+        "FIRST",
+        null,
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        null,
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        null,
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND"
+      ],
+      "as_tie": [
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "FIRST",
+        "SECOND",
+        "TIE",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "TIE",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        null,
+        "FIRST",
+        "TIE",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "TIE",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND"
+      ],
+      "wrong_votes": 14,
+      "agreement": {
+        "numerator": 41,
+        "denominator": 64,
+        "point": 0.640625,
+        "ci95": [
+          0.515625,
+          0.765625
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "numerator": 44,
+        "denominator": 64,
+        "point": 0.6875,
+        "ci95": [
+          0.5625,
+          0.796875
+        ],
+        "unreliable": false
+      },
+      "macro_f1": 0.5506172839506173,
+      "kappa": 0.5700725851479621,
+      "ties": {
+        "precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unreliable": true
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 13,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unreliable": false
+        }
+      },
+      "coverage": [
+        55,
+        64
+      ],
+      "position": {
+        "swap_consistency": {
+          "numerator": 55,
+          "denominator": 61,
+          "point": 0.9016393442622951,
+          "ci95": [
+            0.8225806451612904,
+            0.9672131147540983
+          ],
+          "unreliable": false
+        },
+        "first_slot_preference": {
+          "numerator": 66,
+          "denominator": 121,
+          "point": 0.5454545454545454,
+          "ci95": [
+            0.5121951219512195,
+            0.5853868797308661
+          ],
+          "unreliable": false
+        }
+      },
+      "invalid": 4,
+      "calls": 128,
+      "attempts": 160,
+      "median_latency_ms": 1732.624,
+      "prompt_tokens": 149530,
+      "completion_tokens": 37155
+    },
+    "E0r": {
+      "items": 20,
+      "primary": [
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        null,
+        "SECOND",
+        null,
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND"
+      ],
+      "as_tie": [
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "TIE",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "TIE",
+        "SECOND",
+        null,
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND"
+      ],
+      "wrong_votes": 5,
+      "agreement": {
+        "numerator": 12,
+        "denominator": 20,
+        "point": 0.6,
+        "ci95": [
+          0.4,
+          0.7894736842105263
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "numerator": 13,
+        "denominator": 20,
+        "point": 0.65,
+        "ci95": [
+          0.47368421052631576,
+          0.8421052631578947
+        ],
+        "unreliable": false
+      },
+      "macro_f1": 0.5156695156695157,
+      "kappa": 0.4940476190476191,
+      "ties": {
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "point": null,
+          "ci95": [
+            null,
+            null
+          ],
+          "unreliable": true
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 4,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unreliable": false
+        }
+      },
+      "coverage": [
+        17,
+        20
+      ],
+      "position": {
+        "swap_consistency": {
+          "numerator": 17,
+          "denominator": 19,
+          "point": 0.8947368421052632,
+          "ci95": [
+            0.75,
+            1.0
+          ],
+          "unreliable": false
+        },
+        "first_slot_preference": {
+          "numerator": 20,
+          "denominator": 37,
+          "point": 0.5405405405405406,
+          "ci95": [
+            0.5,
+            0.6
+          ],
+          "unreliable": false
+        }
+      },
+      "invalid": 2,
+      "calls": 40,
+      "attempts": 46,
+      "median_latency_ms": 1869.933,
+      "prompt_tokens": 56254,
+      "completion_tokens": 12209
+    },
+    "E1": {
+      "items": 64,
+      "primary": [
+        "FIRST",
+        "FIRST",
+        null,
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        null,
+        "TIE",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "TIE",
+        null,
+        null,
+        null,
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        null,
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        null,
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        null,
+        "FIRST",
+        null,
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND"
+      ],
+      "as_tie": [
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "TIE",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "TIE",
+        "TIE",
+        null,
+        "TIE",
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        null,
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        null,
+        "FIRST",
+        "FIRST",
+        "TIE",
+        "FIRST",
+        "TIE",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "SECOND",
+        "SECOND"
+      ],
+      "wrong_votes": 11,
+      "agreement": {
+        "numerator": 43,
+        "denominator": 64,
+        "point": 0.671875,
+        "ci95": [
+          0.5625,
+          0.765625
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "numerator": 46,
+        "denominator": 64,
+        "point": 0.71875,
+        "ci95": [
+          0.609375,
+          0.8125
+        ],
+        "unreliable": false
+      },
+      "macro_f1": 0.6787101787101788,
+      "kappa": 0.657439446366782,
+      "ties": {
+        "precision": {
+          "numerator": 2,
+          "denominator": 3,
+          "point": 0.6666666666666666,
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "unreliable": true
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 13,
+          "point": 0.15384615384615385,
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "unreliable": false
+        }
+      },
+      "coverage": [
+        54,
+        64
+      ],
+      "position": {
+        "swap_consistency": {
+          "numerator": 54,
+          "denominator": 61,
+          "point": 0.8852459016393442,
+          "ci95": [
+            0.8064516129032258,
+            0.9516129032258065
+          ],
+          "unreliable": false
+        },
+        "first_slot_preference": {
+          "numerator": 64,
+          "denominator": 117,
+          "point": 0.5470085470085471,
+          "ci95": [
+            0.5045045045045045,
+            0.591304347826087
+          ],
+          "unreliable": false
+        }
+      },
+      "invalid": 4,
+      "calls": 128,
+      "attempts": 154,
+      "median_latency_ms": 2331.726,
+      "prompt_tokens": 171546,
+      "completion_tokens": 37459
+    },
+    "E2": {
+      "items": 25,
+      "primary": [
+        "TIE",
+        null,
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        null,
+        "TIE",
+        "SECOND",
+        null,
+        null,
+        "FIRST",
+        "SECOND",
+        null,
+        null,
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        null,
+        null,
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        null
+      ],
+      "as_tie": [
+        "TIE",
+        "TIE",
+        "SECOND",
+        "SECOND",
+        "FIRST",
+        "TIE",
+        "TIE",
+        "SECOND",
+        null,
+        "TIE",
+        "FIRST",
+        "SECOND",
+        "TIE",
+        "TIE",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "TIE",
+        null,
+        "FIRST",
+        "SECOND",
+        "FIRST",
+        "FIRST",
+        "SECOND",
+        "TIE"
+      ],
+      "wrong_votes": 2,
+      "agreement": {
+        "numerator": 14,
+        "denominator": 25,
+        "point": 0.56,
+        "ci95": [
+          0.391304347826087,
+          0.7391304347826086
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "numerator": 21,
+        "denominator": 25,
+        "point": 0.84,
+        "ci95": [
+          0.7083333333333334,
+          0.96
+        ],
+        "unreliable": false
+      },
+      "macro_f1": 0.8215811965811967,
+      "kappa": 0.785234899328859,
+      "ties": {
+        "precision": {
+          "numerator": 1,
+          "denominator": 2,
+          "point": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "unreliable": true
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 9,
+          "point": 0.1111111111111111,
+          "ci95": [
+            0.0,
+            0.36363636363636365
+          ],
+          "unreliable": false
+        }
+      },
+      "coverage": [
+        16,
+        25
+      ],
+      "position": {
+        "swap_consistency": {
+          "numerator": 16,
+          "denominator": 23,
+          "point": 0.6956521739130435,
+          "ci95": [
+            0.5454545454545454,
+            0.85
+          ],
+          "unreliable": false
+        },
+        "first_slot_preference": {
+          "numerator": 24,
+          "denominator": 41,
+          "point": 0.5853658536585366,
+          "ci95": [
+            0.4883579126488939,
+            0.6764705882352942
+          ],
+          "unreliable": false
+        }
+      },
+      "invalid": 2,
+      "calls": 50,
+      "attempts": 56,
+      "median_latency_ms": 3001.5505000000003,
+      "prompt_tokens": 64184,
+      "completion_tokens": 14691
+    }
+  },
+  "comparisons": {
+    "E1 - E0": {
+      "isolates": "prompt",
+      "items": 64,
+      "right": [
+        43,
+        41
+      ],
+      "improved": 4,
+      "regressed": 2,
+      "labels_changed": 10,
+      "agreement": {
+        "point": 0.03125,
+        "ci95": [
+          -0.046875,
+          0.109375
+        ],
+        "unreliable": false
+      },
+      "macro_f1": {
+        "point": 0.12809289475956154,
+        "ci95": [
+          -0.0018020929817361058,
+          0.24077631284957807
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "point": 0.03125,
+        "ci95": [
+          -0.0625,
+          0.125
+        ],
+        "unreliable": false
+      },
+      "votes": [
+        54,
+        55
+      ],
+      "wrong_votes": [
+        11,
+        14
+      ],
+      "conclusion": "no detectable difference"
+    },
+    "E2 - E1": {
+      "isolates": "reference note",
+      "items": 25,
+      "right": [
+        14,
+        14
+      ],
+      "improved": 2,
+      "regressed": 2,
+      "labels_changed": 8,
+      "agreement": {
+        "point": 0.0,
+        "ci95": [
+          -0.14814814814814814,
+          0.16666666666666666
+        ],
+        "unreliable": false
+      },
+      "macro_f1": {
+        "point": 0.15242464507170395,
+        "ci95": [
+          -0.10049743435385859,
+          0.3611190476190476
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "point": 0.2,
+        "ci95": [
+          0.07692307692307693,
+          0.3461956521739128
+        ],
+        "unreliable": false
+      },
+      "votes": [
+        16,
+        20
+      ],
+      "wrong_votes": [
+        2,
+        6
+      ],
+      "conclusion": "no detectable difference"
+    },
+    "E0r - E0": {
+      "isolates": "noise: the same setup twice",
+      "items": 20,
+      "right": [
+        12,
+        10
+      ],
+      "improved": 2,
+      "regressed": 0,
+      "labels_changed": 3,
+      "agreement": {
+        "point": 0.1,
+        "ci95": [
+          0.0,
+          0.23809523809523808
+        ],
+        "unreliable": false
+      },
+      "macro_f1": {
+        "point": 0.043447293447293533,
+        "ci95": [
+          0.0,
+          0.12681096681096685
+        ],
+        "unreliable": false
+      },
+      "agreement_order_disagreement_is_tie": {
+        "point": 0.15,
+        "ci95": [
+          0.0,
+          0.3157894736842105
+        ],
+        "unreliable": false
+      },
+      "votes": [
+        17,
+        16
+      ],
+      "wrong_votes": [
+        5,
+        6
+      ],
+      "conclusion": "no detectable difference"
+    }
+  }
+}

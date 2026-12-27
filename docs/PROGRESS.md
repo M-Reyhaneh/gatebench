@@ -140,8 +140,9 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 ## Phase G7.1 and G7.2: diagnostics and improvement study (added by the user, 2026-12-26; not in plan v2)
 - G7.1 done, exploratory, stored predictions only: `docs/DIAGNOSTICS_G7.1.md`, `reports/g71_diagnostics.*`.
   The G7 report files are unchanged.
-- G7.2 (`docs/DESIGN_G7.2.md`): free path approved. Prompts, `scripts/g72_run.py` and `scripts/g72_report.py` are
-  ready and the run is approved. E0r and E1 run first, E2 after the next quota reset.
+- G7.2 run on dev, exploratory, free path: 218 calls, 256 attempts, $0 billed. Report: `docs/RESULTS_G7.2.md`,
+  tables in `reports/g72_experiments.*`. No detectable difference from the new prompt or the reference notes; the study
+  cannot name the source of improvement. E3 and E4 (stronger model) were not tested.
 
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.

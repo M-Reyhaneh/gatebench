@@ -53,6 +53,8 @@ def arm_summary(records, calls: list[dict], attempts: int, n_resamples: int) -> 
     return {
         "items": len(records),
         "primary": primary,
+        "as_tie": as_tie,
+        "wrong_votes": sum(p not in (None, r.label) for p, r in zip(primary, records, strict=True)),
         "agreement": V.effective_agreement(records, primary, n_resamples),
         "agreement_order_disagreement_is_tie": V.effective_agreement(records, as_tie, n_resamples),
         "macro_f1": M.macro_f1(table).value,
@@ -96,6 +98,7 @@ def analyse(runs: dict[str, str], n_resamples: int) -> dict:
         records = min(scopes[new], scopes[old], key=len)  # the matched subset
         a, b = summary(new, records), summary(old, records)
         diff = V.paired_difference(records, a["primary"], b["primary"], n_resamples)
+        tie_diff = V.paired_difference(records, a["as_tie"], b["as_tie"], n_resamples)
         report["comparisons"][f"{new} - {old}"] = {
             "isolates": what,
             "items": len(records),
@@ -105,6 +108,9 @@ def analyse(runs: dict[str, str], n_resamples: int) -> dict:
             "labels_changed": sum(x != y for x, y in zip(a["primary"], b["primary"], strict=True)),
             "agreement": diff["effective_agreement"],
             "macro_f1": diff["macro_f1"],
+            "agreement_order_disagreement_is_tie": tie_diff["effective_agreement"],
+            "votes": [a["coverage"][0], b["coverage"][0]],
+            "wrong_votes": [a["wrong_votes"], b["wrong_votes"]],  # added after seeing the results
             "conclusion": V.verdict(diff["effective_agreement"]["ci95"]),
         }
     return report
@@ -154,6 +160,20 @@ def render(rep: dict, rehearse: bool) -> str:
             f"| {name} | {c['isolates']} | {c['items']} | {c['right'][0]}, {c['right'][1]} |"
             f" {c['improved']} | {c['regressed']} | {c['labels_changed']} |"
             f" {ci(c['agreement'], '+')} | {ci(c['macro_f1'], '+')} | {c['conclusion']} |"
+        )
+    lines += [
+        "",
+        "## What happens to the errors (new, old)",
+        "The wrong-vote counts were added after the results were seen.",
+        "",
+        "| Comparison | Items with a vote | Wrong votes | Agreement if order disagreement = TIE |",
+        "|---|---|---|---|",
+    ]
+    for name, c in rep["comparisons"].items():
+        lines.append(
+            f"| {name} | {c['votes'][0]}, {c['votes'][1]} |"
+            f" {c['wrong_votes'][0]}, {c['wrong_votes'][1]} |"
+            f" {ci(c['agreement_order_disagreement_is_tie'], '+')} |"
         )
     lines += ["", "## Calls", ""]
     for name, a in rep["arms"].items():
