@@ -8,10 +8,10 @@ Read these first:
 | Document | What it is |
 |---|---|
 | [PROTOCOL.md](PROTOCOL.md) | Evaluation protocol v0.3: data, split, labels, metrics |
-| [PROTOCOL_v0.4.md](PROTOCOL_v0.4.md), [v0.5](PROTOCOL_v0.5.md), [v0.6](PROTOCOL_v0.6.md) | Later rules, each fixed before the first test call. Where two differ, the newer one wins |
+| [PROTOCOL_v0.4.md](PROTOCOL_v0.4.md), [v0.5](PROTOCOL_v0.5.md), [v0.6](PROTOCOL_v0.6.md), [v0.7](PROTOCOL_v0.7.md) | Later rules, each fixed before the run it governs (v0.7: Track B demo). Where two differ, the newer one wins |
 | [ERROR_ANALYSIS_G6.md](ERROR_ANALYSIS_G6.md) | Judge errors on dev and the choice of the prompt |
 | [DESIGN_G7.2.md](DESIGN_G7.2.md), [RESULTS_G7.2.md](RESULTS_G7.2.md) | Improvement study on dev: design and exploratory results |
-| [OPERATIONAL_CONTRACT.md](OPERATIONAL_CONTRACT.md) | Rules for the release gate; not built yet beyond schemas and the statistical rule |
+| [OPERATIONAL_CONTRACT.md](OPERATIONAL_CONTRACT.md) | Rules for the release gate; the demo in `PROTOCOL_v0.7.md` builds the core of it |
 | [adr/](adr) | Technical decisions and their reasons |
 | [PROGRESS.md](PROGRESS.md) | Working log, stage by stage |
 | [BACKLOG.md](BACKLOG.md) | Ideas left out on purpose |

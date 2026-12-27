@@ -85,6 +85,8 @@ Every decision lists the rule that fired and the case ids behind it.
 (epsilon = 0.10). `docs/PROTOCOL_v0.5.md` section 5 then changes rule 3 from FAIL to ESCALATE and
 adds a minimum of 36 scenarios for PASS.
 
+**Update 2026-12-27:** `docs/PROTOCOL_v0.7.md` section 4 has the full rule order as built in G8.
+
 **Threshold names (original v0.2 text: values TBD from dev evidence, then approved and frozen):** `min_coverage`, `max_major_regression`, `max_inconsistency_rate`, `max_pref_regression`. Proposed starting points for discussion only: 0.95, 0, 0.20, 0.30.
 
 ## 7. Dataset plan (Proposed)

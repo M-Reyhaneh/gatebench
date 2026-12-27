@@ -145,6 +145,11 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
   tables in `reports/g72_experiments.*`. No detectable difference from the new prompt or the reference notes; the study
   cannot name the source of improvement. E3 and E4 (stronger model) were not tested.
 
+## Plan stage G8: Track B demo (2026-12-27, in progress)
+- User approved the plan and the rule order (a proven drop fails before extra major failures escalate).
+- Written, no model called yet: `support_checks.py`, `release_gate.py`, `support_prompts.py`, `scripts/g8_run.py`,
+  `scripts/g8_report.py`, 120 synthetic scenarios in `data/track_b/g8/`, `docs/PROTOCOL_v0.7.md`. Tests use FAKE replies.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 

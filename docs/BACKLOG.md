@@ -30,5 +30,6 @@ expanding the current stage.
 - (G6) Give the judge a reference answer or a calculator for math questions (it accepted a wrong
   answer on dev).
 - (G7) Measure repeatability (v0.3 metric 10: 20 dev items x 3 repeats, 60 calls); dropped from v0.1.
+- (G8) Run the baseline twice (100 calls) and gate it against itself, to measure false alarms.
 - (G9) Simulate judge errors that are shared inside a family, and other family sizes.
 - (G9) Compare the percentile bootstrap with an interval suited to few families.
