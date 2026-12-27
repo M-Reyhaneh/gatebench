@@ -180,7 +180,8 @@ P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/
 
 ## Blockers and open items
 - **Disk:** resolved. The user freed space and D: had 81 GB free on 2026-12-03. Downloading the model (~2.5 GB) and the runtime (24 MB) still needs explicit approval.
-- **Not verified:** inference speed on this CPU (estimate ~1–1.5 min/call); Docker (Docker Desktop is likely unsupported on Win10 20H2); remote CI (never run).
+- **Not verified:** inference speed on this CPU (estimate ~1–1.5 min/call); Docker (Docker Desktop is likely unsupported on Win10 20H2).
+- **Remote CI:** first run on 2026-12-27; lint and offline tests passed on Linux and Windows.
 
 ## Environment snapshot (2026-12-03)
 Win10 Pro 20H2 (19042) · i7-8650U 4C/8T · 7.8 GB RAM · Intel UHD 620 · Python 3.12.16 (uv-managed) · uv 0.13.7 · git 2.54.

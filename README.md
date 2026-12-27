@@ -1,5 +1,7 @@
 # GateBench
 
+[![tests](https://github.com/M-Reyhaneh/gatebench/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/M-Reyhaneh/gatebench/actions/workflows/tests.yml)
+
 **Can an LLM judge be trusted to decide whether a new version of an LLM application may ship?**
 GateBench measures a judge against human labels first, and only then designs a PASS / FAIL / ESCALATE
 release rule around what the judge can and cannot do.
@@ -71,7 +73,7 @@ at most 5% with a 10-point drop) was not met by any size up to 200 in the realis
 ![Simulated gate decisions by size of the real drop, realistic case](reports/gate_simulation_realistic.png)
 
 ## Run it
-Needs [uv](https://docs.astral.sh/uv/) and Python 3.12. Developed on Windows; other systems are untested.
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.12. Developed on Windows; the offline tests also pass on Linux.
 
 ```
 uv sync
