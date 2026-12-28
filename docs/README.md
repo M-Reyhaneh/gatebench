@@ -13,6 +13,8 @@ Read these first:
 | [ERROR_ANALYSIS_G6.md](ERROR_ANALYSIS_G6.md) | Judge errors on dev and the choice of the prompt |
 | [DESIGN_G7.2.md](DESIGN_G7.2.md), [RESULTS_G7.2.md](RESULTS_G7.2.md) | Improvement study on dev: design and exploratory results |
 | [OPERATIONAL_CONTRACT.md](OPERATIONAL_CONTRACT.md) | Rules for the release gate; the demo in `PROTOCOL_v0.7.md` builds the core of it |
+| [CORRECTION_G8.md](CORRECTION_G8.md) | A bug in the G8 checks and its effect; no decision changes |
+| [PROTOCOL_v0.8.md](PROTOCOL_v0.8.md), [HUMAN_REVIEW.md](HUMAN_REVIEW.md) | **Draft** protocol for validating the gate, and the instructions for its human labels |
 | [adr/](adr) | Technical decisions and their reasons |
 | [PROGRESS.md](PROGRESS.md) | Working log, stage by stage |
 | [BACKLOG.md](BACKLOG.md) | Ideas left out on purpose |

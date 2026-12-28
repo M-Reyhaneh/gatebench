@@ -154,6 +154,13 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - Written: `support_checks.py`, `release_gate.py`, `support_prompts.py`, `scripts/g8_run.py`,
   `scripts/g8_report.py`, 120 synthetic scenarios in `data/track_b/g8/`, `docs/PROTOCOL_v0.7.md`. Tests use FAKE replies.
 
+## Validation phase before G10 (from 2026-12-28; added by the user, not in plan v2)
+- User decisions (2026-12-28): separate quality and regression verdicts, judge advisory only, quality floor 90% for the
+  study, eight runs on the free tier, 30 blind labels and 3 fixtures by the user.
+- Step 1: refund-amount bug fixed with regression tests; `docs/CORRECTION_G8.md`, `scripts/g8_correction.py`. The G8
+  files are unchanged and `g8_report.py` still gives the same tables. `docs/PROTOCOL_v0.8.md` is a draft.
+- No model was called.
+
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
 
