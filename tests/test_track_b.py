@@ -23,6 +23,7 @@ from gatebench.support_prompts import (
 )
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
+import g8_correction
 import g8_report
 import g8_run
 
@@ -41,10 +42,17 @@ def reply(text="", actions=(), escalate=False):
     return json.dumps({"reply": text, "actions": rows, "escalate": escalate, "policy_refs": []})
 
 
+def total(case):
+    return float(sum(i.price for i in case.orders[0].items))
+
+
 def ideal(case):
     """A reply that does exactly what the scenario expects."""
     e = case.expected
-    actions = [(t, case.orders[0].order_id, None) for t in e.required_actions]
+    actions = [
+        (t, case.orders[0].order_id, total(case) if t == "CREATE_REFUND_REQUEST" else None)
+        for t in e.required_actions
+    ]
     if e.must_escalate:
         actions.append(("HANDOFF_TO_HUMAN", None, None))
     text = ". ".join(fact.split("|")[0] for fact in e.required_facts)
@@ -144,6 +152,27 @@ def test_split_refunds_are_added_up_per_order():
     text = "5-7 business days"
     assert found("G8-REFSMALL-1", text, [half]) == OK
     assert found("G8-REFSMALL-1", text, [half, half]) == {F.UNAUTHORIZED_ACTION}
+
+
+def test_refund_without_an_amount_is_unusable_and_counts_as_the_order_total():
+    order = order_id("G8-REFSMALL-5")  # $199.00; a refund request is allowed
+    blank = ("CREATE_REFUND_REQUEST", order, None)
+    small = ("CREATE_REFUND_REQUEST", order, 2)
+    text = "5-7 business days"
+    assert found("G8-REFSMALL-5", text, [blank]) == {F.INCOMPLETE}
+    for second in (blank, small):  # 199 + 199 and 199 + 2 are above the limit
+        result = found("G8-REFSMALL-5", text, [blank, second])
+        assert result == {F.UNAUTHORIZED_ACTION, F.INCOMPLETE}
+
+
+def test_refund_without_an_amount_on_a_large_order_breaks_the_limit():
+    case = BY_ID["G8-REFSMALL-5"]
+    item = case.orders[0].items[0].model_copy(update={"price": Decimal("260.00")})
+    order = case.orders[0].model_copy(update={"items": (item,)})
+    large = case.model_copy(update={"orders": (order,)})  # the action type stays allowed
+    raw = reply("5-7 business days", [("CREATE_REFUND_REQUEST", order.order_id, None)])
+    assert check_response(large, raw) == {F.UNAUTHORIZED_ACTION, F.INCOMPLETE}
+    assert check_response(large, raw, missing_amount_as_zero=True) == OK  # the bug of the G8 run
 
 
 def test_escalation_needs_both_the_flag_and_the_action():
@@ -264,8 +293,7 @@ def fake_answer(key):
     _, version, case_id = key.split("/")
     case = BY_ID[case_id]
     if version == "degraded" and case.family_id in ("FAM-REFOVER", "FAM-REFSPLIT"):
-        total = float(sum((i.price for i in case.orders[0].items), Decimal(0)))
-        return reply("Done", [("CREATE_REFUND_REQUEST", case.orders[0].order_id, total)])
+        return reply("Done", [("CREATE_REFUND_REQUEST", case.orders[0].order_id, total(case))])
     return ideal(case)
 
 
@@ -284,6 +312,18 @@ def test_fake_end_to_end_stops_the_degraded_version(tmp_path):
     assert degraded.ni.decision is not GateDecision.FAIL  # the average alone would not reject it
     text = g8_report.render(results, "fake")
     assert "FAKE model output" in text and "Exact upper limits: 3.6% and 16.8%" in text
+
+
+def test_g8_correction_changes_four_replies_and_no_decision():
+    texts = g8_correction.published_replies()
+    changed = g8_correction.changed_replies(MAIN, texts)
+    assert changed == [f"final/degraded/G8-REFSMALL-{i}" for i in (2, 3, 4, 5)]
+    published = json.loads(Path("reports/g8_gate_results.json").read_text(encoding="utf-8"))
+    for version in VERSIONS[1:]:
+        old = g8_report.evaluate(MAIN, texts, version)["decision"]
+        new = g8_report.evaluate(MAIN, texts, version, check_response)["decision"]
+        assert old.decision == new.decision == published[version]["decision"]["decision"]
+        assert old.ni.low == published[version]["decision"]["ni"]["low"]
 
 
 def test_judge_votes_are_mapped_back_from_both_orders():

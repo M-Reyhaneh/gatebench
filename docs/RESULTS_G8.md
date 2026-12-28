@@ -1,5 +1,8 @@
 # Stage G8: the release gate on real outputs (2026-12-28)
 
+> Later note: a bug in the checks affects 4 replies and no decision; see [CORRECTION_G8.md](CORRECTION_G8.md).
+> The page below is unchanged.
+
 **REAL model outputs, fictional shop.** Rules, prompts, checks and scenarios were in git before the run
 (`PROTOCOL_v0.7.md`, commit `15cfc99`). Tables: `reports/g8_gate_results.md`. All replies and judgments:
 `reports/g8_replies.jsonl`.

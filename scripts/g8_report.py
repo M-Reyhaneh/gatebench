@@ -2,6 +2,8 @@
 
 Usage: uv run python scripts/g8_report.py
 Writes reports/g8_gate_results.md, reports/g8_gate_results.json and the raw replies next to them.
+It reproduces the published tables, with the refund-amount bug; scripts/g8_correction.py has the
+corrected numbers.
 """
 
 from __future__ import annotations
@@ -9,6 +11,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from dataclasses import asdict, replace
+from functools import partial
 from pathlib import Path
 
 from g8_run import LOG_PATH, VERSIONS, ambiguous, answers, load_cases, read_log
@@ -21,6 +24,7 @@ from gatebench.support_prompts import parse_support_verdict
 
 REPORTS = Path("reports")
 BASE = Thresholds()
+PUBLISHED_CHECK = partial(check_response, missing_amount_as_zero=True)
 # Fixed before the run (protocol v0.7 section 5). None changes the decision that counts.
 SENSITIVITY = {
     "protocol": BASE,
@@ -37,11 +41,11 @@ SENSITIVITY = {
 
 
 def case_results(
-    cases: list[SupportCase], texts: dict[str, str], candidate: str
+    cases: list[SupportCase], texts: dict[str, str], candidate: str, check=PUBLISHED_CHECK
 ) -> list[CaseResult]:
     def findings(version: str, case: SupportCase):
         text = texts.get(f"final/{version}/{case.case_id}")
-        return None if text is None else check_response(case, text)
+        return None if text is None else check(case, text)
 
     return [
         CaseResult(c.case_id, c.family_id, findings("baseline", c), findings(candidate, c))
@@ -70,8 +74,10 @@ def judged_cases(
     return result
 
 
-def evaluate(cases: list[SupportCase], texts: dict[str, str], candidate: str) -> dict:
-    results = case_results(cases, texts, candidate)
+def evaluate(
+    cases: list[SupportCase], texts: dict[str, str], candidate: str, check=PUBLISHED_CHECK
+) -> dict:
+    results = case_results(cases, texts, candidate, check)
     judged = judged_cases(cases, texts, candidate)
     return {
         "results": results,

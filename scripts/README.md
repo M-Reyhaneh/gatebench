@@ -15,4 +15,5 @@ not published.
 | `g72_report.py` | G7.2 | compares the arms | no, stored runs |
 | `g8_run.py` | G8 | runs one phase of the Track B demo: dev, smoke, final or judge | yes |
 | `g8_report.py` | G8 | gate decisions and sensitivity table from the final run | no, stored runs |
+| `g8_correction.py` | G8 | effect of the refund-amount bug, from the published replies | no, published replies |
 | `g9_gate_simulation.py` | G9 | simulates the release rule | no, random draws |
