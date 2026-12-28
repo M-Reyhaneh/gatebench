@@ -17,6 +17,7 @@ gatebench = "gatebench.cli:main"
 
 [dependency-groups]
 dev = [
+    "gatebench-core",
     "matplotlib>=3.11.2",
     "pytest>=8",
     "ruff>=0.6",
@@ -30,8 +31,14 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/gatebench"]
 
+[tool.uv.workspace]
+members = ["packages/gatebench-core"]
+
+[tool.uv.sources]
+gatebench-core = { workspace = true }
+
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "packages/gatebench-core/tests"]
 addopts = "-ra --strict-markers"
 markers = [
     "live: requires a running local inference server (deselected by default)",

@@ -159,6 +159,12 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
   study, eight runs on the free tier, 30 blind labels and 3 fixtures by the user.
 - Step 1: refund-amount bug fixed with regression tests; `docs/CORRECTION_G8.md`, `scripts/g8_correction.py`. The G8
   files are unchanged and `g8_report.py` still gives the same tables. `docs/PROTOCOL_v0.8.md` is a draft.
+- Step 2, material before the engine: 14 result tables with expected decisions in
+  `packages/gatebench-core/tests/fixtures/decisions.json`, 13 edited replies and 6 dev scenarios in
+  `data/track_b/validation/`, the eight versions in `validation_prompts.py`.
+- Step 2, engine: `packages/gatebench-core` (standard library only). It gives the expected answer for the user's 3 and
+  Claude's 14 result tables. One rule was added while writing the tables: a critical failure fails also in an incomplete or
+  small test.
 - No model was called.
 
 ## Later gates (planned; see brief section 10)

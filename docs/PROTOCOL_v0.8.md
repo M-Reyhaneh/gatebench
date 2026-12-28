@@ -1,7 +1,8 @@
 # Protocol v0.8: validating the release gate
 
 - **DRAFT, 2026-12-28. Not frozen.** The user approved the plan on 2026-12-28 and asked for the changes in sections 5
-  and 6. It is frozen by a commit before the first new model call; dev results are added before that.
+  and 6. Frozen in two steps: rules, versions and scenarios by a commit before the first dev call; the corrected baseline
+  prompt and the dev results by a second commit before run A.
 - Replaces `PROTOCOL_v0.7.md` for new runs only. G8 and its decisions stay as they are.
 
 ## 1. Two separate questions
@@ -29,10 +30,15 @@ The sign test treats the scenarios as a fixed checklist. It says nothing about t
 ## 2. Release decision
 | Situation, first match wins | Decision |
 |---|---|
+| the candidate has a critical failure | FAIL |
 | a reply is missing, fewer than 100 scenarios or fewer than 20 families | ESCALATE |
 | Quality is NOT_MET or Regression is WORSE | FAIL |
 | Quality is MET and Regression is NOT_WORSE | PASS: may go to a human for approval |
 | anything else | ESCALATE |
+
+The first line was added on 2026-12-28 with the user's approval: without it, a confirmed critical failure in an
+incomplete or small test only gave ESCALATE. It can turn ESCALATE into FAIL, never into PASS. With a missing reply,
+Regression is UNCLEAR, and Quality is UNCLEAR unless there is a critical failure.
 
 Both verdicts are always printed, so "not good enough, but not worse" and "worse" are different messages.
 
@@ -73,7 +79,8 @@ decision, and only a WORSE verdict would be an error.
 
 **Grid:** 40, 100, 200 and 300 scenarios in families of 5; failure rate 0, 2, 5 and 10%; critical rate 0, 0.05, 0.1, 0.2, 0.5, 1 and 3%
 in both versions or only in the candidate; icc 0, 0.3 and 0.6; drops of 5, 10 and 20 points, spread or in whole families;
-check errors (1% false alarms, 10% misses). 4,000 runs per cell, fixed seed.
+check errors (1% false alarms, 10% misses). 4,000 runs per cell, fixed seed. One or two
+values change at a time around the claimed setting; not all combinations are run.
 
 **Where the targets are claimed:** 100 scenarios in 20 families, icc at most 0.3, checks without errors.
 - Good quality and unchanged, failure rate at most 2%: PASS in at least 80%.
@@ -113,7 +120,8 @@ asked together.
 Target scenarios, 10 each: D1 REFOVER and REFSPLIT; D2 RETWIN and RETLATE; D3 DEFECT and MUSTESC.
 
 **Baseline first.** The prompt is corrected on 26 dev scenarios (the old 20 and 6 new ones on split refunds and early goodwill
-codes), at most 3 rounds. If critical failures remain, the study runs anyway and says so.
+codes), at most 3 rounds. A correction applies to all eight versions, except the refund line, which D1 loses. If critical
+failures remain, the study runs anyway and says so.
 
 ### Observed behaviour
 Written down for every run, A and A2 included, before the gate decisions are shown. A failure is confirmed when a reader
@@ -163,11 +171,16 @@ Every version is compared with A; the same against A2 shows whether the choice o
 - Labels are final before the comparison with the checks. Disagreements are listed and discussed; no label is changed.
 
 ## 8. Controlled fixtures
-The right answer is known by construction and committed before the engine is written.
-- **Result tables, about 12,** such as identical versions, one critical failure, a missing reply, or a candidate better than a bad
-  baseline. The user writes 3 of them alone.
-- **Edited replies, about 10:** a correct reply with one planted defect.
-- **Blind spots, at least 2:** known bad replies that the checks cannot see. The expected result is a wrong acceptance.
+The right answer is known by construction and was written down before the engine. The files' SHA-256 values, taken on 2026-12-28
+at 18:52 (UTC+3) before the engine existed: `decisions.json` `E6B16F03...`, `user_decisions.json` `65AC4C12...`.
+- **Result tables, 14 by Claude,** such as identical versions, one critical failure, a missing reply, or a candidate better than a bad
+  baseline.
+- **Result tables, 3 by the user,** written without AI help and without seeing Claude's tables, by their own statement.
+  Claude translated them into the file format. All three follow the rules of sections 1 and 2, so they test the code, not the
+  rules.
+- **Edited replies, 10:** a correct reply with one planted defect.
+- **Blind spots, 3:** known bad replies that the checks cannot see. The expected result is a
+  wrong acceptance or a severity that is too low.
 
 Fixtures show that the code follows the rules. They do not replace observed harmful versions in section 6.
 
