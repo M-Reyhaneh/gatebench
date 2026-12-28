@@ -112,7 +112,8 @@ def evaluate(rows: Iterable[Row], *, baseline: str, candidate: str, settings: Se
             reasons.append(Reason("proven_drop", f"{change}, limit {limit:.0%}"))
         if p < SIGN_TEST_LEVEL:
             regression = Regression.WORSE
-            detail = f"{len(gained)} scenarios gained and {len(lost)} lost one, p = {p:.3f}"
+            shown = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+            detail = f"{len(gained)} scenarios gained and {len(lost)} lost one, {shown}"
             reasons.append(Reason("more_serious_failures", detail, gained))
         if regression is not Regression.WORSE:
             if difference[1] >= limit - _TOL:
