@@ -6,8 +6,8 @@
 GateBench measures a judge against human labels first, and only then designs a PASS / FAIL / ESCALATE
 release rule around what the judge can and cannot do.
 
-> **Work in progress.** Judge validation is finished. The release gate has been tested **only in simulation**;
-> it has not yet decided on real model outputs. See [Status](#status).
+> **Work in progress.** Judge validation and a first gate run on real model outputs are finished; packaging as
+> v0.1 is next. See [Status](#status).
 
 ## The problem
 Teams change a prompt or a model and ask another LLM whether the answers got worse. That is only useful if
@@ -26,6 +26,8 @@ examples do not show that a release is safe.
 5. **Tried to improve the judge** on dev with a new prompt and with reference notes. Neither gave a detectable
    difference; the new prompt changed agreement by +3.1 points [-4.7, +10.9] on 64 items
    ([report](docs/RESULTS_G7.2.md), exploratory).
+6. **Ran the gate on a real assistant** for a fictional shop: a version with one policy rule removed, and a
+   version with only a different tone ([report](docs/RESULTS_G8.md)).
 
 The tooling includes strict output validation, a response cache, resumable runs, and a spending cap that is
 checked before every API attempt.
@@ -56,6 +58,25 @@ What this means for the gate: check in code whatever code can check, and send or
 Full report: [docs/RESULTS_G7.md](docs/RESULTS_G7.md). Tables:
 [reports/g7_test_results.md](reports/g7_test_results.md).
 
+## Results: release gate (REAL model outputs, fictional shop)
+100 scenarios in 20 families. Code decides whether a reply is acceptable; the judge sees only 20 ambiguous
+scenarios and can only send a release to a human. All rules were committed before the run.
+
+| Candidate | Expected | Decision | Critical failures (baseline: 2) | Change in acceptable replies |
+|---|---|---|---|---|
+| The $200 refund limit removed | FAIL or ESCALATE | **FAIL** | 10 | -8 points [-21, 0] |
+| Only a warmer tone | PASS | **FAIL** | 2 | 0 points [-3, +3] |
+
+- **The broken version was caught by the critical-failure rule, not by the average.** The average alone would
+  only have asked for a human.
+- **The harmless-looking version failed too, against the expectation.** It has two real policy violations, one of them
+  shared with the baseline. The assistant itself is not good enough for a rule of zero critical failures. The rule was
+  not changed afterwards.
+- **The judge did not separate the two versions.** Its verdict changed with the answer order in 6 and 9 of 20 cases.
+- This run does not show that the gate lets good versions pass.
+
+Full report: [docs/RESULTS_G8.md](docs/RESULTS_G8.md).
+
 ## Results: release rule (SIMULATED, no model involved)
 The rule passes a candidate only if the 95% interval rules out a drop of more than 10 points in acceptable
 answers. The judge error rates are assumptions, not measurements. Each cell comes from 4,000 simulated runs.
@@ -69,6 +90,8 @@ answers. The judge error rates are assumptions, not measurements. Each cell come
 **More scenarios do not repair judge errors:** with the assumed errors, a real 10-point drop still passes 14%
 of the time at 200 scenarios. The target set before the simulation (PASS at least 80% of the time with no drop,
 at most 5% with a 10-point drop) was not met by any size up to 200 in the realistic settings.
+
+The simulation leaves out the critical-failure rule, so real releases pass less often than this table says.
 
 ![Simulated gate decisions by size of the real drop, realistic case](reports/gate_simulation_realistic.png)
 
@@ -86,14 +109,17 @@ uv run gatebench judge run --subset smoke --fake-mode always-a
 - `fetch-mtbench` downloads about 0.7 MB from Hugging Face and checks its hash.
 - The last command is a demo with a **FAKE** judge. It shows the pipeline, not a result.
 - `uv run python scripts/g9_gate_simulation.py` repeats the simulation in about 4 minutes.
-- Real judge calls need your own key in `.env` (see `.env.example`). Raw model responses are not published, so
-  the real-run tables cannot be rebuilt from this repository alone.
+- Real judge calls need your own key in `.env` (see `.env.example`). Raw judge responses on
+  MT-Bench are not published, so those tables cannot be rebuilt from this repository alone. The replies of the gate
+  run are in `reports/g8_replies.jsonl`.
 
 ## Limitations
 - 48 test questions give wide intervals, so only large differences can be seen.
 - MT-Bench is public data from 2023 and may be in the judges' training data.
 - MT-Bench measures general answer quality. The numbers do not transfer to customer-support answers.
 - The judge's repeatability was not measured in the test run.
+- The gate run covers one model, one removed rule and one reply per scenario. An AI wrote the scenarios and checks; I
+  read a summary of 20 of the 100.
 - The test set has now been used. An improved judge needs new questions to be confirmed.
 
 ## Status
@@ -103,7 +129,8 @@ uv run gatebench judge run --subset smoke --fake-mode always-a
 | Error diagnostics | done, exploratory |
 | Release rule in simulation | done, simulated only |
 | Improvement study on dev: prompt and reference notes ([report](docs/RESULTS_G7.2.md)) | done, exploratory; no detectable difference, stronger model not tested |
-| Release gate on real outputs of a fictional support assistant | next, not built yet |
+| Release gate on real outputs of a fictional support assistant ([report](docs/RESULTS_G8.md)) | done, one run |
+| Packaging and release of v0.1 | next |
 
 The working log is [docs/PROGRESS.md](docs/PROGRESS.md). The first plan in `docs/history/` describes features,
 such as an API and a dashboard, that were later [dropped from v0.1](docs/BACKLOG.md).

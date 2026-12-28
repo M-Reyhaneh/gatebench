@@ -3,7 +3,8 @@
 Read these first:
 1. [RESULTS_G7.md](RESULTS_G7.md): how far the judge can be trusted, measured once on the test set (real run).
 2. [DIAGNOSTICS_G7.1.md](DIAGNOSTICS_G7.1.md): where and how the judge fails (exploratory).
-3. [GATE_SIMULATION.md](GATE_SIMULATION.md): how often the release rule decides correctly (simulated).
+3. [RESULTS_G8.md](RESULTS_G8.md): what the release gate decided on real outputs (real run, fictional shop).
+4. [GATE_SIMULATION.md](GATE_SIMULATION.md): how often the release rule decides correctly (simulated).
 
 | Document | What it is |
 |---|---|

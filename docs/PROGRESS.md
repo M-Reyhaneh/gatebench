@@ -6,7 +6,7 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 ## Current position
 - Track A (judge validation) is finished: the test ran once in stage G7, diagnostics followed in G7.1.
 - G7.2 (improvement study on dev) is finished: no detectable difference, see `docs/RESULTS_G7.2.md`.
-- Next: G8, the release gate on real outputs. `decide()` and the Track B checks do not exist yet.
+- G8, the release gate on real outputs, has run once: `docs/RESULTS_G8.md`. Next: G10, packaging and v0.1.
 - The P3 tables below are the first plan (2026-12-03). The stages G2 to G9 replaced it.
 
 ## P3-0 tasks
@@ -145,10 +145,12 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
   tables in `reports/g72_experiments.*`. No detectable difference from the new prompt or the reference notes; the study
   cannot name the source of improvement. E3 and E4 (stronger model) were not tested.
 
-## Plan stage G8: Track B demo (2026-12-27, in progress)
+## Plan stage G8: Track B demo (2026-12-28, status `review`; the Tutor marks stages done)
 - User approved the plan and the rule order (a proven drop fails before extra major failures escalate).
 - Dev phase done (REAL, 40 calls, $0): baseline 20/20 acceptable; judge right on 4 of 4 clear pairs, order-dependent on
-  the equal pair; one line added to the judge prompt. The final run has not started.
+  the equal pair; one line added to the judge prompt.
+- Final run done once (REAL, 380 calls, $0, interrupted by a shutdown and resumed): degraded FAIL as expected, cosmetic
+  FAIL against the expectation (2 critical failures, baseline 2). Report: `docs/RESULTS_G8.md`.
 - Written: `support_checks.py`, `release_gate.py`, `support_prompts.py`, `scripts/g8_run.py`,
   `scripts/g8_report.py`, 120 synthetic scenarios in `data/track_b/g8/`, `docs/PROTOCOL_v0.7.md`. Tests use FAKE replies.
 
