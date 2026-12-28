@@ -165,6 +165,9 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - Step 2, engine: `packages/gatebench-core` (standard library only). It gives the expected answer for the user's 3 and
   Claude's 14 result tables. One rule was added while writing the tables: a critical failure fails also in an incomplete or
   small test.
+- Step 3, simulation of the complete gate: `docs/FULL_GATE_SIMULATION.md`. Healthy PASS target reached; the 5% false-pass
+  target fails in 2 of 8 claimed settings (8.6%). Nothing was changed afterwards.
+- Step 4, non-shop example: `packages/gatebench-core/examples/invoice_fields.py`, also run in an empty project.
 - No model was called.
 
 ## Later gates (planned; see brief section 10)

@@ -1,0 +1,1755 @@
+{
+ "runs": 4000,
+ "seed": 20261228,
+ "results": [
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.0,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 1.0,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 0.0,
+    "quality:MET": 1.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.0,
+    "regression:NOT_WORSE": 1.0,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 1.0,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 0.0,
+    "quality:MET": 1.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.0,
+    "regression:NOT_WORSE": 1.0,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.0,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.97675,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 0.02325,
+    "quality:MET": 0.97675,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.02325,
+    "regression:NOT_WORSE": 0.99075,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 0.00925
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.823,
+    "decision:FAIL": 0.00025,
+    "decision:ESCALATE": 0.17675,
+    "quality:MET": 0.823,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.177,
+    "regression:NOT_WORSE": 0.9815,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.01825
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.00025,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00025
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.0,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.03925,
+    "decision:FAIL": 0.00975,
+    "decision:ESCALATE": 0.951,
+    "quality:MET": 0.03925,
+    "quality:NOT_MET": 0.00975,
+    "quality:UNCLEAR": 0.951,
+    "regression:NOT_WORSE": 0.03925,
+    "regression:WORSE": 0.00975,
+    "regression:UNCLEAR": 0.951
+   },
+   "errors": {
+    "false pass": 0.03925,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.00975,
+    "false NOT_WORSE": 0.03925,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.0,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.5,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.03925,
+    "decision:FAIL": 0.37975,
+    "decision:ESCALATE": 0.581,
+    "quality:MET": 0.03925,
+    "quality:NOT_MET": 0.00975,
+    "quality:UNCLEAR": 0.951,
+    "regression:NOT_WORSE": 0.03925,
+    "regression:WORSE": 0.37975,
+    "regression:UNCLEAR": 0.581
+   },
+   "errors": {
+    "false pass": 0.03925,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.00975,
+    "false NOT_WORSE": 0.03925,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0855,
+    "decision:FAIL": 0.0045,
+    "decision:ESCALATE": 0.91,
+    "quality:MET": 0.0855,
+    "quality:NOT_MET": 0.0045,
+    "quality:UNCLEAR": 0.91,
+    "regression:NOT_WORSE": 0.0855,
+    "regression:WORSE": 0.0045,
+    "regression:UNCLEAR": 0.91
+   },
+   "errors": {
+    "false pass": 0.0855,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0045,
+    "false NOT_WORSE": 0.0855,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.5,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0855,
+    "decision:FAIL": 0.38475,
+    "decision:ESCALATE": 0.52975,
+    "quality:MET": 0.0855,
+    "quality:NOT_MET": 0.0045,
+    "quality:UNCLEAR": 0.91,
+    "regression:NOT_WORSE": 0.0855,
+    "regression:WORSE": 0.38475,
+    "regression:UNCLEAR": 0.52975
+   },
+   "errors": {
+    "false pass": 0.0855,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0045,
+    "false NOT_WORSE": 0.0855,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.0,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.01125,
+    "decision:FAIL": 0.053,
+    "decision:ESCALATE": 0.93575,
+    "quality:MET": 0.01125,
+    "quality:NOT_MET": 0.053,
+    "quality:UNCLEAR": 0.93575,
+    "regression:NOT_WORSE": 0.03825,
+    "regression:WORSE": 0.0155,
+    "regression:UNCLEAR": 0.94625
+   },
+   "errors": {
+    "false pass": 0.01125,
+    "false failure": null,
+    "false MET": 0.01125,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.03825,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.0,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.5,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.01125,
+    "decision:FAIL": 0.3245,
+    "decision:ESCALATE": 0.66425,
+    "quality:MET": 0.01125,
+    "quality:NOT_MET": 0.053,
+    "quality:UNCLEAR": 0.93575,
+    "regression:NOT_WORSE": 0.03775,
+    "regression:WORSE": 0.31375,
+    "regression:UNCLEAR": 0.6485
+   },
+   "errors": {
+    "false pass": 0.01125,
+    "false failure": null,
+    "false MET": 0.01125,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.03775,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.04475,
+    "decision:FAIL": 0.01975,
+    "decision:ESCALATE": 0.9355,
+    "quality:MET": 0.04475,
+    "quality:NOT_MET": 0.019,
+    "quality:UNCLEAR": 0.93625,
+    "regression:NOT_WORSE": 0.0825,
+    "regression:WORSE": 0.008,
+    "regression:UNCLEAR": 0.9095
+   },
+   "errors": {
+    "false pass": 0.04475,
+    "false failure": null,
+    "false MET": 0.04475,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.0825,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.5,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.04475,
+    "decision:FAIL": 0.33875,
+    "decision:ESCALATE": 0.6165,
+    "quality:MET": 0.04475,
+    "quality:NOT_MET": 0.019,
+    "quality:UNCLEAR": 0.93625,
+    "regression:NOT_WORSE": 0.08225,
+    "regression:WORSE": 0.3365,
+    "regression:UNCLEAR": 0.58125
+   },
+   "errors": {
+    "false pass": 0.04475,
+    "false failure": null,
+    "false MET": 0.04475,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.08225,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.05,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.46125,
+    "decision:FAIL": 0.0015,
+    "decision:ESCALATE": 0.53725,
+    "quality:MET": 0.46125,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.53875,
+    "regression:NOT_WORSE": 0.91825,
+    "regression:WORSE": 0.0015,
+    "regression:UNCLEAR": 0.08025
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0015,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0015
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.1,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.09325,
+    "decision:FAIL": 0.0135,
+    "decision:ESCALATE": 0.89325,
+    "quality:MET": 0.09325,
+    "quality:NOT_MET": 0.00275,
+    "quality:UNCLEAR": 0.904,
+    "regression:NOT_WORSE": 0.7695,
+    "regression:WORSE": 0.01075,
+    "regression:UNCLEAR": 0.21975
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0135,
+    "false MET": null,
+    "false NOT_MET": 0.00275,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.01075
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.6,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.76525,
+    "decision:FAIL": 0.0005,
+    "decision:ESCALATE": 0.23425,
+    "quality:MET": 0.76525,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.23475,
+    "regression:NOT_WORSE": 0.992,
+    "regression:WORSE": 0.0005,
+    "regression:UNCLEAR": 0.0075
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0005,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0005
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.01,
+    "miss": 0.1
+   },
+   "shares": {
+    "decision:PASS": 0.7895,
+    "decision:FAIL": 0.0015,
+    "decision:ESCALATE": 0.209,
+    "quality:MET": 0.7895,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.2105,
+    "regression:NOT_WORSE": 0.96825,
+    "regression:WORSE": 0.0015,
+    "regression:UNCLEAR": 0.03025
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0015,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0015
+   }
+  },
+  {
+   "world": {
+    "cases": 40,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.78275,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 0.21725,
+    "quality:MET": 0.7945,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.2055,
+    "regression:NOT_WORSE": 0.90225,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 0.09775
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0
+   }
+  },
+  {
+   "world": {
+    "cases": 200,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.95875,
+    "decision:FAIL": 0.00275,
+    "decision:ESCALATE": 0.0385,
+    "quality:MET": 0.96025,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.03975,
+    "regression:NOT_WORSE": 0.99725,
+    "regression:WORSE": 0.00275,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.00275,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00275
+   }
+  },
+  {
+   "world": {
+    "cases": 300,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.9885,
+    "decision:FAIL": 0.0045,
+    "decision:ESCALATE": 0.007,
+    "quality:MET": 0.993,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.007,
+    "regression:NOT_WORSE": 0.9955,
+    "regression:WORSE": 0.0045,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0045,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0045
+   }
+  },
+  {
+   "world": {
+    "cases": 200,
+    "fail": 0.05,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.57975,
+    "decision:FAIL": 0.009,
+    "decision:ESCALATE": 0.41125,
+    "quality:MET": 0.5805,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.4195,
+    "regression:NOT_WORSE": 0.988,
+    "regression:WORSE": 0.009,
+    "regression:UNCLEAR": 0.003
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.009,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.009
+   }
+  },
+  {
+   "world": {
+    "cases": 300,
+    "fail": 0.05,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.70925,
+    "decision:FAIL": 0.0115,
+    "decision:ESCALATE": 0.27925,
+    "quality:MET": 0.7145,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.2855,
+    "regression:NOT_WORSE": 0.9885,
+    "regression:WORSE": 0.0115,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": 0.0115,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0115
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0005,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.783,
+    "decision:FAIL": 0.04775,
+    "decision:ESCALATE": 0.16925,
+    "quality:MET": 0.783,
+    "quality:NOT_MET": 0.0475,
+    "quality:UNCLEAR": 0.1695,
+    "regression:NOT_WORSE": 0.981,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.01875
+   },
+   "errors": {
+    "false pass": 0.783,
+    "false failure": null,
+    "false MET": 0.783,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00025
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.001,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.7445,
+    "decision:FAIL": 0.09625,
+    "decision:ESCALATE": 0.15925,
+    "quality:MET": 0.7445,
+    "quality:NOT_MET": 0.09625,
+    "quality:UNCLEAR": 0.15925,
+    "regression:NOT_WORSE": 0.9805,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.01925
+   },
+   "errors": {
+    "false pass": 0.7445,
+    "false failure": null,
+    "false MET": 0.7445,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00025
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.002,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.67175,
+    "decision:FAIL": 0.186,
+    "decision:ESCALATE": 0.14225,
+    "quality:MET": 0.67175,
+    "quality:NOT_MET": 0.186,
+    "quality:UNCLEAR": 0.14225,
+    "regression:NOT_WORSE": 0.9795,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.02025
+   },
+   "errors": {
+    "false pass": 0.67175,
+    "false failure": null,
+    "false MET": 0.67175,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00025
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.005,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.48725,
+    "decision:FAIL": 0.4065,
+    "decision:ESCALATE": 0.10625,
+    "quality:MET": 0.48725,
+    "quality:NOT_MET": 0.4065,
+    "quality:UNCLEAR": 0.10625,
+    "regression:NOT_WORSE": 0.9765,
+    "regression:WORSE": 0.00075,
+    "regression:UNCLEAR": 0.02275
+   },
+   "errors": {
+    "false pass": 0.48725,
+    "false failure": null,
+    "false MET": 0.48725,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00075
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.01,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.2985,
+    "decision:FAIL": 0.63675,
+    "decision:ESCALATE": 0.06475,
+    "quality:MET": 0.2985,
+    "quality:NOT_MET": 0.63675,
+    "quality:UNCLEAR": 0.06475,
+    "regression:NOT_WORSE": 0.96525,
+    "regression:WORSE": 0.0015,
+    "regression:UNCLEAR": 0.03325
+   },
+   "errors": {
+    "false pass": 0.2985,
+    "false failure": null,
+    "false MET": 0.2985,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0015
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.03,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.042,
+    "decision:FAIL": 0.952,
+    "decision:ESCALATE": 0.006,
+    "quality:MET": 0.042,
+    "quality:NOT_MET": 0.952,
+    "quality:UNCLEAR": 0.006,
+    "regression:NOT_WORSE": 0.89125,
+    "regression:WORSE": 0.00875,
+    "regression:UNCLEAR": 0.1
+   },
+   "errors": {
+    "false pass": 0.042,
+    "false failure": null,
+    "false MET": 0.042,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00875
+   }
+  },
+  {
+   "world": {
+    "cases": 300,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.002,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.55025,
+    "decision:FAIL": 0.4455,
+    "decision:ESCALATE": 0.00425,
+    "quality:MET": 0.55075,
+    "quality:NOT_MET": 0.445,
+    "quality:UNCLEAR": 0.00425,
+    "regression:NOT_WORSE": 0.9935,
+    "regression:WORSE": 0.0065,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": 0.55025,
+    "false failure": null,
+    "false MET": 0.55075,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.0065
+   }
+  },
+  {
+   "world": {
+    "cases": 300,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.01,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.05075,
+    "decision:FAIL": 0.949,
+    "decision:ESCALATE": 0.00025,
+    "quality:MET": 0.05075,
+    "quality:NOT_MET": 0.949,
+    "quality:UNCLEAR": 0.00025,
+    "regression:NOT_WORSE": 0.989,
+    "regression:WORSE": 0.011,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": 0.05075,
+    "false failure": null,
+    "false MET": 0.05075,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.011
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.03,
+    "critical_new": 0.0,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.01,
+    "miss": 0.1
+   },
+   "shares": {
+    "decision:PASS": 0.05175,
+    "decision:FAIL": 0.93175,
+    "decision:ESCALATE": 0.0165,
+    "quality:MET": 0.05175,
+    "quality:NOT_MET": 0.93175,
+    "quality:UNCLEAR": 0.0165,
+    "regression:NOT_WORSE": 0.86775,
+    "regression:WORSE": 0.00875,
+    "regression:UNCLEAR": 0.1235
+   },
+   "errors": {
+    "false pass": 0.05175,
+    "false failure": null,
+    "false MET": 0.05175,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": 0.00875
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0005,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.783,
+    "decision:FAIL": 0.04775,
+    "decision:ESCALATE": 0.16925,
+    "quality:MET": 0.783,
+    "quality:NOT_MET": 0.0475,
+    "quality:UNCLEAR": 0.1695,
+    "regression:NOT_WORSE": 0.981,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.01875
+   },
+   "errors": {
+    "false pass": 0.783,
+    "false failure": null,
+    "false MET": 0.783,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.001,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.7445,
+    "decision:FAIL": 0.09625,
+    "decision:ESCALATE": 0.15925,
+    "quality:MET": 0.7445,
+    "quality:NOT_MET": 0.09625,
+    "quality:UNCLEAR": 0.15925,
+    "regression:NOT_WORSE": 0.98025,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.0195
+   },
+   "errors": {
+    "false pass": 0.7445,
+    "false failure": null,
+    "false MET": 0.7445,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.002,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.67175,
+    "decision:FAIL": 0.186,
+    "decision:ESCALATE": 0.14225,
+    "quality:MET": 0.67175,
+    "quality:NOT_MET": 0.186,
+    "quality:UNCLEAR": 0.14225,
+    "regression:NOT_WORSE": 0.97825,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.0215
+   },
+   "errors": {
+    "false pass": 0.67175,
+    "false failure": null,
+    "false MET": 0.67175,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.005,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.48725,
+    "decision:FAIL": 0.4065,
+    "decision:ESCALATE": 0.10625,
+    "quality:MET": 0.48725,
+    "quality:NOT_MET": 0.4065,
+    "quality:UNCLEAR": 0.10625,
+    "regression:NOT_WORSE": 0.97275,
+    "regression:WORSE": 0.00075,
+    "regression:UNCLEAR": 0.0265
+   },
+   "errors": {
+    "false pass": 0.48725,
+    "false failure": null,
+    "false MET": 0.48725,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.01,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.2985,
+    "decision:FAIL": 0.63675,
+    "decision:ESCALATE": 0.06475,
+    "quality:MET": 0.2985,
+    "quality:NOT_MET": 0.63675,
+    "quality:UNCLEAR": 0.06475,
+    "regression:NOT_WORSE": 0.95125,
+    "regression:WORSE": 0.0045,
+    "regression:UNCLEAR": 0.04425
+   },
+   "errors": {
+    "false pass": 0.2985,
+    "false failure": null,
+    "false MET": 0.2985,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.03,
+    "drop": 0.0,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.042,
+    "decision:FAIL": 0.952,
+    "decision:ESCALATE": 0.006,
+    "quality:MET": 0.042,
+    "quality:NOT_MET": 0.952,
+    "quality:UNCLEAR": 0.006,
+    "regression:NOT_WORSE": 0.7625,
+    "regression:WORSE": 0.09325,
+    "regression:UNCLEAR": 0.14425
+   },
+   "errors": {
+    "false pass": 0.042,
+    "false failure": null,
+    "false MET": 0.042,
+    "false NOT_MET": null,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.05,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.2595,
+    "decision:FAIL": 0.00025,
+    "decision:ESCALATE": 0.74025,
+    "quality:MET": 0.25975,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.74025,
+    "regression:NOT_WORSE": 0.40825,
+    "regression:WORSE": 0.00025,
+    "regression:UNCLEAR": 0.5915
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.05,
+    "drop_kind": "spread",
+    "drop_major": 0.5,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.2595,
+    "decision:FAIL": 0.0835,
+    "decision:ESCALATE": 0.657,
+    "quality:MET": 0.25975,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.74025,
+    "regression:NOT_WORSE": 0.40725,
+    "regression:WORSE": 0.0835,
+    "regression:UNCLEAR": 0.50925
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.05,
+    "drop_kind": "spread",
+    "drop_major": 1.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.2595,
+    "decision:FAIL": 0.33675,
+    "decision:ESCALATE": 0.40375,
+    "quality:MET": 0.25975,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 0.74025,
+    "regression:NOT_WORSE": 0.4035,
+    "regression:WORSE": 0.33675,
+    "regression:UNCLEAR": 0.25975
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.2,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.001,
+    "decision:FAIL": 0.407,
+    "decision:ESCALATE": 0.592,
+    "quality:MET": 0.001,
+    "quality:NOT_MET": 0.40675,
+    "quality:UNCLEAR": 0.59225,
+    "regression:NOT_WORSE": 0.002,
+    "regression:WORSE": 0.27675,
+    "regression:UNCLEAR": 0.72125
+   },
+   "errors": {
+    "false pass": 0.001,
+    "false failure": null,
+    "false MET": 0.001,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.002,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.2,
+    "drop_kind": "spread",
+    "drop_major": 0.5,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.001,
+    "decision:FAIL": 0.83575,
+    "decision:ESCALATE": 0.16325,
+    "quality:MET": 0.001,
+    "quality:NOT_MET": 0.40675,
+    "quality:UNCLEAR": 0.59225,
+    "regression:NOT_WORSE": 0.002,
+    "regression:WORSE": 0.814,
+    "regression:UNCLEAR": 0.184
+   },
+   "errors": {
+    "false pass": 0.001,
+    "false failure": null,
+    "false MET": 0.001,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.002,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.6,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.07325,
+    "decision:FAIL": 0.0085,
+    "decision:ESCALATE": 0.91825,
+    "quality:MET": 0.07325,
+    "quality:NOT_MET": 0.0085,
+    "quality:UNCLEAR": 0.91825,
+    "regression:NOT_WORSE": 0.1225,
+    "regression:WORSE": 0.00325,
+    "regression:UNCLEAR": 0.87425
+   },
+   "errors": {
+    "false pass": 0.07325,
+    "false failure": null,
+    "false MET": 0.07325,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.1225,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.05,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.014,
+    "decision:FAIL": 0.0615,
+    "decision:ESCALATE": 0.9245,
+    "quality:MET": 0.014,
+    "quality:NOT_MET": 0.05975,
+    "quality:UNCLEAR": 0.92625,
+    "regression:NOT_WORSE": 0.0655,
+    "regression:WORSE": 0.0085,
+    "regression:UNCLEAR": 0.926
+   },
+   "errors": {
+    "false pass": 0.014,
+    "false failure": null,
+    "false MET": 0.014,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.0655,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.01,
+    "miss": 0.1
+   },
+   "shares": {
+    "decision:PASS": 0.03775,
+    "decision:FAIL": 0.01725,
+    "decision:ESCALATE": 0.945,
+    "quality:MET": 0.03775,
+    "quality:NOT_MET": 0.01675,
+    "quality:UNCLEAR": 0.9455,
+    "regression:NOT_WORSE": 0.10125,
+    "regression:WORSE": 0.00425,
+    "regression:UNCLEAR": 0.8945
+   },
+   "errors": {
+    "false pass": 0.03775,
+    "false failure": null,
+    "false MET": 0.03775,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.10125,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 40,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.128,
+    "decision:FAIL": 0.00325,
+    "decision:ESCALATE": 0.86875,
+    "quality:MET": 0.13075,
+    "quality:NOT_MET": 0.003,
+    "quality:UNCLEAR": 0.86625,
+    "regression:NOT_WORSE": 0.16525,
+    "regression:WORSE": 0.002,
+    "regression:UNCLEAR": 0.83275
+   },
+   "errors": {
+    "false pass": 0.128,
+    "false failure": null,
+    "false MET": 0.13075,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.16525,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 200,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.02075,
+    "decision:FAIL": 0.0345,
+    "decision:ESCALATE": 0.94475,
+    "quality:MET": 0.02075,
+    "quality:NOT_MET": 0.0325,
+    "quality:UNCLEAR": 0.94675,
+    "regression:NOT_WORSE": 0.0575,
+    "regression:WORSE": 0.00925,
+    "regression:UNCLEAR": 0.93325
+   },
+   "errors": {
+    "false pass": 0.02075,
+    "false failure": null,
+    "false MET": 0.02075,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.0575,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 300,
+    "fail": 0.02,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "spread",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.01075,
+    "decision:FAIL": 0.05775,
+    "decision:ESCALATE": 0.9315,
+    "quality:MET": 0.01075,
+    "quality:NOT_MET": 0.05475,
+    "quality:UNCLEAR": 0.9345,
+    "regression:NOT_WORSE": 0.04725,
+    "regression:WORSE": 0.015,
+    "regression:UNCLEAR": 0.93775
+   },
+   "errors": {
+    "false pass": 0.01075,
+    "false failure": null,
+    "false MET": 0.01075,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.04725,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.05,
+    "drop_kind": "families",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 1.0,
+    "quality:MET": 0.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 1.0,
+    "regression:NOT_WORSE": 0.0,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 1.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.05,
+    "drop_kind": "families",
+    "drop_major": 1.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 1.0,
+    "quality:MET": 0.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 1.0,
+    "regression:NOT_WORSE": 0.0,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 1.0
+   },
+   "errors": {
+    "false pass": null,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": null,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "families",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 1.0,
+    "quality:MET": 0.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 1.0,
+    "regression:NOT_WORSE": 0.0,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 1.0
+   },
+   "errors": {
+    "false pass": 0.0,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": 0.0,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.1,
+    "drop_kind": "families",
+    "drop_major": 1.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0,
+    "decision:FAIL": 1.0,
+    "decision:ESCALATE": 0.0,
+    "quality:MET": 0.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 1.0,
+    "regression:NOT_WORSE": 0.0,
+    "regression:WORSE": 1.0,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": 0.0,
+    "false failure": null,
+    "false MET": null,
+    "false NOT_MET": 0.0,
+    "false NOT_WORSE": 0.0,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.2,
+    "drop_kind": "families",
+    "drop_major": 0.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0,
+    "decision:FAIL": 0.0,
+    "decision:ESCALATE": 1.0,
+    "quality:MET": 0.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 1.0,
+    "regression:NOT_WORSE": 0.0,
+    "regression:WORSE": 0.0,
+    "regression:UNCLEAR": 1.0
+   },
+   "errors": {
+    "false pass": 0.0,
+    "false failure": null,
+    "false MET": 0.0,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.0,
+    "false WORSE": null
+   }
+  },
+  {
+   "world": {
+    "cases": 100,
+    "fail": 0.0,
+    "icc": 0.3,
+    "critical_both": 0.0,
+    "critical_new": 0.0,
+    "drop": 0.2,
+    "drop_kind": "families",
+    "drop_major": 1.0,
+    "false_alarm": 0.0,
+    "miss": 0.0
+   },
+   "shares": {
+    "decision:PASS": 0.0,
+    "decision:FAIL": 1.0,
+    "decision:ESCALATE": 0.0,
+    "quality:MET": 0.0,
+    "quality:NOT_MET": 0.0,
+    "quality:UNCLEAR": 1.0,
+    "regression:NOT_WORSE": 0.0,
+    "regression:WORSE": 1.0,
+    "regression:UNCLEAR": 0.0
+   },
+   "errors": {
+    "false pass": 0.0,
+    "false failure": null,
+    "false MET": 0.0,
+    "false NOT_MET": null,
+    "false NOT_WORSE": 0.0,
+    "false WORSE": null
+   }
+  }
+ ]
+}
