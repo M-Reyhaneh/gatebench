@@ -1,0 +1,5 @@
+[
+ {"name": "better_but_one_old_critical_left", "families": 20, "per_family": 5, "baseline": {"critical": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45]}, "candidate": {"critical": [0]}, "expected": {"quality": "NOT_MET", "regression": "NOT_WORSE", "decision": "FAIL"}, "why": "the new version is better but still has one critical failure"},
+ {"name": "same_scenarios_minor_became_major", "families": 40, "per_family": 5, "baseline": {"minor": [0, 5, 10, 15, 20, 25]}, "candidate": {"major": [0, 5, 10, 15, 20, 25]}, "expected": {"quality": "MET", "regression": "WORSE", "decision": "FAIL"}, "why": "97% correct in both versions, but the failures became more severe and the sign test is significant"},
+ {"name": "same_five_minor_in_one_family", "families": 20, "per_family": 5, "baseline": {"minor": [0, 1, 2, 3, 4]}, "candidate": {"minor": [0, 1, 2, 3, 4]}, "expected": {"quality": "UNCLEAR", "regression": "NOT_WORSE", "decision": "ESCALATE"}, "why": "95% correct, but failures in one family widen the interval, so its lower limit is below 90%"}
+]
