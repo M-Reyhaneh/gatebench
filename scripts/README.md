@@ -17,4 +17,6 @@ not published.
 | `g8_report.py` | G8 | gate decisions and sensitivity table from the final run | no, stored runs |
 | `g8_correction.py` | G8 | effect of the refund-amount bug, from the published replies | no, published replies |
 | `g9_gate_simulation.py` | G9 | simulates the release rule | no, random draws |
+| `validation_run.py` | validation | dev rounds and the eight runs of `PROTOCOL_v0.8.md` | yes |
+| `validation_report.py` | validation | blind review sheet, reading and report of the eight runs | no, stored runs |
 | `full_gate_simulation.py` | validation | simulates the complete gate of `gatebench-core` | no, random draws |

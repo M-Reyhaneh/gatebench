@@ -168,6 +168,8 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - Step 3, simulation of the complete gate: `docs/FULL_GATE_SIMULATION.md`. Healthy PASS target reached; the 5% false-pass
   target fails in 2 of 8 claimed settings (8.6%). Nothing was changed afterwards.
 - Step 4, non-shop example: `packages/gatebench-core/examples/invoice_fields.py`, also run in an empty project.
+- Step 5: `scripts/validation_run.py` and `scripts/validation_report.py` written and tested with FAKE replies before any
+  real call. Order: run, blind sheet, reading, labels, report.
 - No model was called.
 
 ## Later gates (planned; see brief section 10)
