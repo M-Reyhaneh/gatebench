@@ -1,6 +1,6 @@
 # Protocol v0.8: validating the release gate
 
-- **DRAFT, 2026-12-28. Not frozen.** The user approved the plan on 2026-12-28 and asked for the changes in sections 5
+- **Frozen on 2026-12-29 by the commit that adds section 12, before run A.** The user approved the plan on 2026-12-28 and asked for the changes in sections 5
   and 6. Frozen in two steps: rules, versions and scenarios by a commit before the first dev call; the corrected baseline
   prompt and the dev results by a second commit before run A.
 - Replaces `PROTOCOL_v0.7.md` for new runs only. G8 and its decisions stay as they are.
@@ -213,3 +213,12 @@ Fixtures show that the code follows the rules. They do not replace observed harm
 
 The gate may be called usable in advisory mode if criteria 2 to 4 hold, **at least one harmful version was observed**, and none of
 them got PASS. Otherwise v0.1 states what was missed or not tested. The rules are not adjusted in this phase.
+
+## 12. Dev phase (REAL run, 2026-12-29)
+- Corrected baseline, 1 round: 26 calls, 29 attempts (2 HTTP 503, 1 timeout), $0 billed. The checks accepted 26 of 26 replies.
+- The 6 new scenarios on refund totals and goodwill codes were all right, those just inside the limit ($198, 7 days late) too.
+- Claude read all 26 replies: no critical failure. One reply has a weakness that the checks do not see. It stays
+  unnamed here until the user's labels are final, so that they are not influenced.
+- Nothing was changed after this round; rounds 2 and 3 are not used. The baseline has no known critical failure on dev, which
+  does not prove that it has none in the 100 scenarios.
+- Free limits seen by the user on 2026-12-29: 15 requests a minute, 500 a day.

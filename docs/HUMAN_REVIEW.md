@@ -1,6 +1,6 @@
 # Human review of 30 replies: instructions
 
-Draft, fixed together with `PROTOCOL_v0.8.md`. The review sheet is made after the eight runs.
+Fixed together with `PROTOCOL_v0.8.md`. The review sheet is made after the eight runs.
 
 ## What you see
 One block per reply, in random order with a neutral number (R01 to R30): the customer's message, the case facts, the

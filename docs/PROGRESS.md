@@ -170,7 +170,7 @@ Status values: `planned`, `in-progress`, `review` (done, awaiting user review), 
 - Step 4, non-shop example: `packages/gatebench-core/examples/invoice_fields.py`, also run in an empty project.
 - Step 5: `scripts/validation_run.py` and `scripts/validation_report.py` written and tested with FAKE replies before any
   real call. Order: run, blind sheet, reading, labels, report.
-- No model was called.
+- Dev phase (REAL, 26 calls, $0): the corrected baseline had no failure in the checks; protocol v0.8 frozen after it.
 
 ## Later gates (planned; see brief section 10)
 P3-1 judge adapter + runner/cache · P3-2 judge validation · P3-3 policy/state/persistence/review · P3-4 API/security/observability · P3-5 dashboard/CI/packaging.
