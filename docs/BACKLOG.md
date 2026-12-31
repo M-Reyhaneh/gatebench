@@ -35,5 +35,8 @@ expanding the current stage.
 - (G8) Repeat replies per scenario, so that a new critical failure can be told from noise; only then discuss a rule
   that compares critical failures with the baseline. Any such rule needs new scenarios.
 - (G8) Add the critical-failure rule to the G9 simulation.
+- (Validation) Several replies per risky scenario, reported as a rate.
+- (Validation) Check every number a reply states (days, amounts, percentages) against the policy in every scenario.
+- (Validation) Accept `final_sale` with an underscore in the fact check; show the shipping method on the review sheet.
 - (G9) Simulate judge errors that are shared inside a family, and other family sizes.
 - (G9) Compare the percentile bootstrap with an interval suited to few families.

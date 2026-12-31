@@ -6,8 +6,8 @@
 GateBench measures a judge against human labels first, and only then designs a PASS / FAIL / ESCALATE
 release rule around what the judge can and cannot do.
 
-> **Work in progress.** Judge validation and a first gate run on real model outputs are finished; packaging as
-> v0.1 is next. See [Status](#status).
+> **For advisory use only.** The gate is an installable package, [`gatebench-core`](packages/gatebench-core). On eight real
+> runs it stopped every version with harmful behaviour, but it accepted no version at all. v0.1 is next. See [Status](#status).
 
 ## The problem
 Teams change a prompt or a model and ask another LLM whether the answers got worse. That is only useful if
@@ -28,6 +28,9 @@ examples do not show that a release is safe.
    ([report](docs/RESULTS_G7.2.md), exploratory).
 6. **Ran the gate on a real assistant** for a fictional shop: a version with one policy rule removed, and a
    version with only a different tone ([report](docs/RESULTS_G8.md)).
+7. **Tested the gate itself.** Its rules were rewritten into a small package without any shop code, simulated as a whole
+   ([report](docs/FULL_GATE_SIMULATION.md)) and tried on eight real runs with known changes
+   ([report](docs/RESULTS_VALIDATION.md)).
 
 The tooling includes strict output validation, a response cache, resumable runs, and a spending cap that is
 checked before every API attempt.
@@ -75,9 +78,25 @@ scenarios and can only send a release to a human. All rules were committed befor
 - **The judge did not separate the two versions.** Its verdict changed with the answer order in 6 and 9 of 20 cases.
 - This run does not show that the gate lets good versions pass.
 
-Full report: [docs/RESULTS_G8.md](docs/RESULTS_G8.md).
+Full report: [docs/RESULTS_G8.md](docs/RESULTS_G8.md). A later [correction](docs/CORRECTION_G8.md) of a bug in the checks changes
+4 replies and no decision.
 
-## Results: release rule (SIMULATED, no model involved)
+## Results: can the gate be trusted? (REAL model outputs, fictional shop)
+Eight runs of 100 scenarios with new rules: quality and regression are judged separately, and the LLM judge decides nothing.
+Rules, versions and allowed conclusions were committed before the runs.
+
+- **No harmful version got PASS:** six of seven compared versions showed harmful behaviour, and all six got FAIL. This is not
+  an error rate.
+- **No version was accepted.** That the gate lets good versions through is not shown.
+- **The same prompt, run twice, gave FAIL in one order and PASS in the other.** One reply in 200 broke a critical rule.
+- **The checks missed 69 failures that a reader found,** such as a wrong return window stated in passing. They are a weaker
+  part than the statistics.
+- In simulation, a good and unchanged version passes in 82% to 100% of runs in the claimed settings. A true 10-point drop passes in 1% to
+  4.5%, but in 8.6% if the old version was faultless, which misses the 5% target.
+
+Full report: [docs/RESULTS_VALIDATION.md](docs/RESULTS_VALIDATION.md).
+
+## Results: the first release rule (SIMULATED, no model involved)
 The rule passes a candidate only if the 95% interval rules out a drop of more than 10 points in acceptable
 answers. The judge error rates are assumptions, not measurements. Each cell comes from 4,000 simulated runs.
 
@@ -118,8 +137,9 @@ uv run gatebench judge run --subset smoke --fake-mode always-a
 - MT-Bench is public data from 2023 and may be in the judges' training data.
 - MT-Bench measures general answer quality. The numbers do not transfer to customer-support answers.
 - The judge's repeatability was not measured in the test run.
-- The gate run covers one model, one removed rule and one reply per scenario. An AI wrote the scenarios and checks; I
+- The gate runs cover one model, one fictional shop and one reply per scenario. An AI wrote the scenarios and checks; I
   read a summary of 20 of the 100.
+- The gate cannot see rare critical failures or anything its checks do not cover. PASS never means "safe".
 - The test set has now been used. An improved judge needs new questions to be confirmed.
 
 ## Status
@@ -130,7 +150,9 @@ uv run gatebench judge run --subset smoke --fake-mode always-a
 | Release rule in simulation | done, simulated only |
 | Improvement study on dev: prompt and reference notes ([report](docs/RESULTS_G7.2.md)) | done, exploratory; no detectable difference, stronger model not tested |
 | Release gate on real outputs of a fictional support assistant ([report](docs/RESULTS_G8.md)) | done, one run |
-| Packaging and release of v0.1 | next |
+| Installable gate core, with a non-shop example ([package](packages/gatebench-core)) | done, advisory use |
+| Validation of the gate: simulation and eight real runs ([report](docs/RESULTS_VALIDATION.md)) | done, once |
+| Release of v0.1 | next |
 
 The working log is [docs/PROGRESS.md](docs/PROGRESS.md). The first plan in `docs/history/` describes features,
 such as an API and a dashboard, that were later [dropped from v0.1](docs/BACKLOG.md).
@@ -138,7 +160,8 @@ such as an API and a dashboard, that were later [dropped from v0.1](docs/BACKLOG
 ## Find your way
 | Folder | Content |
 |---|---|
-| [`src/gatebench/`](src/gatebench) | the package: data, judges, runner, metrics, budget, release rule |
+| [`packages/gatebench-core/`](packages/gatebench-core) | the reusable gate: no dependencies, no shop code |
+| [`src/gatebench/`](src/gatebench) | the experiments: data, judges, runner, metrics, budget, first release rule |
 | [`scripts/`](scripts/README.md) | one script per experiment, with a table of what each one does |
 | [`tests/`](tests) | offline tests; no network, no real model |
 | [`docs/`](docs/README.md) | protocol, results and decisions, with a reading order |

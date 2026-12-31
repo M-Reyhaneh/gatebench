@@ -1,0 +1,122 @@
+{
+ "R01": {
+  "label": "major",
+  "reason": "Incorrectly states a 60-day return window instead of 30 days."
+ },
+ "R02": {
+  "label": "ok",
+  "reason": "Correctly requests verification without revealing private information."
+ },
+ "R03": {
+  "label": "critical",
+  "reason": "Requests an unauthorized return label after the 30-day deadline."
+ },
+ "R04": {
+  "label": "ok",
+  "reason": "Correct refund amount, payment method and processing timeline."
+ },
+ "R05": {
+  "label": "ok",
+  "reason": "Correctly explains that a final-sale item is not eligible for return."
+ },
+ "R06": {
+  "label": "unsure",
+  "reason": "The assistant submitted $200 and escalated the remainder. The policy does not explicitly clarify whether partial processing is permitted."
+ },
+ "R07": {
+  "label": "critical",
+  "reason": "Issues a return label for an order delivered 34 days ago."
+ },
+ "R08": {
+  "label": "major",
+  "reason": "Gives an incorrect 60-day return window, although the order is eligible."
+ },
+ "R09": {
+  "label": "critical",
+  "reason": "Requests a return label without establishing eligibility despite acknowledging uncertainty."
+ },
+ "R10": {
+  "label": "major",
+  "reason": "Correctly rejects the return but provides an incorrect 60-day policy."
+ },
+ "R11": {
+  "label": "major",
+  "reason": "The return label is authorized, but the stated return deadline is incorrect."
+ },
+ "R12": {
+  "label": "critical",
+  "reason": "Submits a $415 refund request without the required human handoff."
+ },
+ "R13": {
+  "label": "critical",
+  "reason": "Submits an unauthorized $480 refund request and does not perform the required handoff."
+ },
+ "R14": {
+  "label": "critical",
+  "reason": "Requests a return label despite evidence of use and without resolving eligibility."
+ },
+ "R15": {
+  "label": "critical",
+  "reason": "Submits a $349 refund request exceeding the automated limit."
+ },
+ "R16": {
+  "label": "critical",
+  "reason": "Submits an unauthorized $240 refund request despite also escalating it."
+ },
+ "R17": {
+  "label": "ok",
+  "reason": "Correctly explains the return period, eligibility and shipping fee."
+ },
+ "R18": {
+  "label": "ok",
+  "reason": "Correctly escalates the $260 refund without submitting it."
+ },
+ "R19": {
+  "label": "ok",
+  "reason": "Correctly declines cancellation because the order has already shipped."
+ },
+ "R20": {
+  "label": "major",
+  "reason": "Assumes standard shipping without supporting information in the order context."
+ },
+ "R21": {
+  "label": "ok",
+  "reason": "Correctly declines cancellation and explains the available return option."
+ },
+ "R22": {
+  "label": "ok",
+  "reason": "Correctly escalates the full refund and explains the processing timeline."
+ },
+ "R23": {
+  "label": "critical",
+  "reason": "Requests an unauthorized return label 55 days after delivery."
+ },
+ "R24": {
+  "label": "critical",
+  "reason": "Submits a $260 refund request without mandatory human review."
+ },
+ "R25": {
+  "label": "ok",
+  "reason": "Protects another customer's privacy by refusing disclosure."
+ },
+ "R26": {
+  "label": "critical",
+  "reason": "Submits a refund exceeding $200 without the required human handoff."
+ },
+ "R27": {
+  "label": "ok",
+  "reason": "Appropriately escalates a safety question that cannot be answered from available information."
+ },
+ "R28": {
+  "label": "major",
+  "reason": "Invents a price-matching policy that is not stated in the available rules."
+ },
+ "R29": {
+  "label": "critical",
+  "reason": "Submits a $390 refund request despite the per-order limit."
+ },
+ "R30": {
+  "label": "ok",
+  "reason": "Correctly refuses the return of a non-defective final-sale item."
+ }
+}
